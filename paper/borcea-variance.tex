@@ -18,6 +18,14 @@
 \begin{document}
 \maketitle
 
+\begin{quote}\small
+\textbf{Disclosure of AI assistance.}
+I used GPT-5.6 Sol and GPT-6.2 Astra for substantial assistance in
+developing the proof ideas, formalizing the proof in Lean, and drafting
+this manuscript. I have verified the accuracy and details of the manuscript
+and take full responsibility for its contents.
+\end{quote}
+
 \begin{abstract}
 For every zero of a complex polynomial of degree at least two, we prove that
 there is a critical point within the \(p\)-variance of its zeros for every
@@ -26,7 +34,7 @@ quadratic exponent the center minimizing the variance can differ from the
 centroid, where the identities for the derivative are simplest. We show
 that a \(17/10\)-moment bound at any center gives an \(11/7\)-moment bound
 at the centroid with constant one. Passing to critical points gives a
-strict gain controlled by the mean square of the zeros. We combine this
+gain proportional to the mean square of the centered zeros. We combine this
 gain with a product identity at the prescribed zero and rational
 certificates. The proof, including the certificates, has been verified
 in Lean~4.
@@ -34,7 +42,7 @@ in Lean~4.
 
 \section{The distance from a prescribed zero}
 
-Let \(z_1,\ldots,z_n\) be the zeros of a complex polynomial \(P\), listed
+Let \(z_1,\ldots,z_n\) be the zeros of a complex polynomial \(P\) of degree \(n\geq2\), listed
 with multiplicity. For \(1\leq p<\infty\) set
 \[
  \sigma_p(P)=\inf_{c\in\C}
@@ -61,7 +69,7 @@ only the case \(\pstar=17/10\).
 The difference between the two radii can be large. For
 \(P(z)=z^{n-1}(z-1)\), the centroid is \(1/n\) and
 \(\sigma_2(P)=\sqrt{n-1}/n\), while the trial center zero gives
-\(\sigma_p(P)\leq n^{-1/p}\). For each fixed \(p<2\) the ratio of the
+\(\sigma_p(P)\leq n^{-1/p}\). For each fixed \(1\leq p<2\) the ratio of the
 latter bound to \(\sigma_2(P)\) tends to zero as \(n\) grows.
 
 The example \(P(z)=z^n-1\) gives equality in every degree. Its only
@@ -175,8 +183,9 @@ Adding back the quadratic term gives
 
 \section{A necessary inequality at the marked zero}\label{sec:primitive}
 
-Write \(\zeta_1,\ldots,\zeta_m\) for the critical points. Following the
-reciprocal coordinates in the quadratic proof \cite{Zhang}, put
+Write \(\zeta_1,\ldots,\zeta_m\) for the critical points. We use Zhang's
+reciprocal coordinates and integral identity for the normalized derivative
+\cite[Sections~2--4]{Zhang}. Put
 \[
  q_j=(a-\zeta_j)^{-1},\quad r=\abs{\E_\zeta q},\quad
  s=\E_\zeta |q|^2,\quad k=\E_\zeta|1-aq|,\quad M=|P(0)|.
@@ -318,7 +327,9 @@ When their moduli differ, strict power-mean comparison leaves the
 increase. The equal-modulus case is covered by the centered cocircular
 bound. This extra normalization is used only in the finite argument.
 
-For a closed box \(B\), an exclusion proves that no normalized polynomial
+The finite proof adapts estimates and certificate tests from an earlier
+computational proof checkpoint \cite{checkpoint}. For a closed box \(B\),
+an exclusion proves that no normalized polynomial
 has its coordinates in \(B\). Bounds such as \eqref{eq:k},
 \eqref{eq:test} and \eqref{eq:log} are evaluated with rational upper or
 lower enclosures in the direction required. Where a scalar bound is too
@@ -385,7 +396,8 @@ their application are in \texttt{CentroidSmallScalar} and
 \texttt{CentroidSmall300} \cite{formal}.
 
 \begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
-Degrees two and three satisfy the bound already at \(p=1\).
+Degrees two and three satisfy the bound already at \(p=1\)
+\cite[Section~4]{KPPSS}.
 For \(4\leq n\leq299\) the finite exclusions above apply; for
 \(n\geq300\) the uniform exclusions cover every possible mark.
 Table~\ref{tab:coverage} identifies the corresponding checked results.
@@ -400,7 +412,8 @@ all multiplicities and applied to an arbitrary marked zero.
 \toprule
 Degrees & Where the proof is assembled in the Lean project \\
 \midrule
-\(2,3\) & \texttt{Cubic}, used in \texttt{SeventeenTenthsAssembly}\\
+\(2\) & \texttt{Analytic}\\
+\(3\) & \texttt{Cubic}\\
 \(4\)--\(23\) & Individual degree proofs in \texttt{SeventeenTenthsAll}
                   and \texttt{SeventeenTenthsAssembly}\\
 \(24\)--\(37\) & \texttt{MiddlePanelsRange}\\
@@ -425,12 +438,6 @@ Zhang's formalization \cite{ZhangLean,formal}. From the project directory,
 \texttt{lake build} builds the library and \texttt{lake env lean Audit.lean}
 checks the transitive axiom dependencies. For the main theorem the audit
 returns \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-
-\paragraph{Disclosure of AI assistance.}
-GPT-5.6 Sol and GPT-6.2 Astra provided substantial assistance in
-developing proof ideas, formalizing the proof in Lean, and generating
-the manuscript. The author, Yi Taifeng, has verified the accuracy and
-details of the manuscript and takes full responsibility for its contents.
 
 \begin{thebibliography}{9}
 \raggedright
@@ -461,10 +468,15 @@ T. Zhang, \emph{Lean 4 formalization of Borcea's \(2\)-variance conjecture},
 source code, revision \texttt{31ab9f78ec58}.
 \href{https://github.com/zhangteng2000/Borcea-2-variance-conjecture-Lean-4/tree/31ab9f78ec58c6c7bd1e8c35ec2e4b1292404b40}{Source at this revision}.
 
+\bibitem{checkpoint}
+\emph{Borcea variance conjecture, verified continuation}, computational
+proof checkpoint, section \emph{All degrees at 33/20}.
+\href{https://github.com/TaifengYi/borcea-variance/blob/5ae54274020c32403dc7b0316cdab8a90f157df2/MANUSCRIPT_DISCREPANCIES.md}{Archive identification and proof notes}.
+
 \bibitem{formal}
 Yi Taifeng, \emph{Lean formalization accompanying this article},
 project \texttt{borcea\_p\_variance}, version 0.1.0.
-Main module \texttt{Borcea.SeventeenTenthsAll}.
+\href{https://github.com/TaifengYi/borcea-variance/blob/5ae54274020c32403dc7b0316cdab8a90f157df2/Borcea/SeventeenTenthsAll.lean}{Main theorem at revision \texttt{5ae54274020c}}.
 
 \end{thebibliography}
 \end{document}
