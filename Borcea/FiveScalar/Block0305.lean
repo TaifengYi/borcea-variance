@@ -1,0 +1,18 @@
+import Borcea.LowDegreeScalarInputs
+import Borcea.FiveScalar.Tables
+
+namespace Borcea.LowDegreeCover.FiveScalar
+
+open FiniteCells
+
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+
+private def tree : Tree := lowDegreeTree%
+  "4324 4324 40026771691 r 4324 s 5828 40026773195 r 5828 s m 4324 a r 4324 s 4612 4612 4612 4612 a r 4612 s 4644 4644 4644 a r 4644 s m 4612 a r 4612 s m 4324 a 40026771691 40026771691 r 4324 s 40026773195 40026773195 r 5828 s m 4324 a 624955627 624955627 r 4324 s 626005707 626005707 r 5828 s m 40841515243 349180139 r 4324 s 40841516747 627054283 r 5828 s m a r 4324 s 113309651463 4612 a 113309651467 113885319691"
+  "a r 4612 s 113309651495 4644 a 113309651499 113309652779 5924 s m 113885319723 a r 4644 s m 4612 a 629150219 629150219 r 4612 s 628101675 628101675 r 4644 s m 40841515531 350229003 r 4612 s 630198827 630198827 r 4644 s m a r 4612 s m 4324 4324 4324 a r 4335 s 4612 4612 4612 a r 4623 s m a r"
+
+theorem tile305 : Covered ⟨⟨(45/32),(95/64)⟩,⟨(3/4),(13/16)⟩,⟨(25/32),(13/16)⟩,⟨(3/4),(7/8)⟩⟩ :=
+  Covered.of_checks tables tree _ (by decide +kernel)
+
+end Borcea.LowDegreeCover.FiveScalar

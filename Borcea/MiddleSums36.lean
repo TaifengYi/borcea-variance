@@ -1,0 +1,6 @@
+import Borcea.MiddleSums36Part0
+import Borcea.MiddleSums36Part1
+import Borcea.MiddleSums36Part2
+import Borcea.MiddleSums36Part3
+import Borcea.MiddleSums36Part4
+import Borcea.MiddleSums36Part5

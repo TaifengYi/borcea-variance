@@ -1,0 +1,19 @@
+import Borcea.LowDegreeGeneralInputs
+import Borcea.Degree6Ordinary.Table
+import Borcea.SixScalar.Tables
+
+namespace Borcea.LowDegreeCover.SixScalar
+
+open FiniteCells
+
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+
+private def tree : Tree := lowDegreeTree%
+  "7859794346030 7859794346030 r 7859794346030 s 7876974227502 8074542727214 m 7859794358318 a 7859794358318 r 4206596 7859794358318 r s m 7808254738478 7808254750766 4206597 r 4206596 s m a 4194309 r 4194319 s 8134672257070 8134672257070 s 8143262249006 4255748 s m 7885564153902 8151852183694 m a 7885564153902 r 4198404 7885564153902 r s 4251652 4251652 a 8160442114094 r 4251652 s 4272132 4272132 a 9904198856750 r 4272132 s m 8169032048686 4251652 s 4272132 9929968660526 r 4272132 s m a 8169032048686 r 4251652 8160442114094 4251652 a r s m 4198404 4198404 a 4198405 r"
+  "4198404 s 4251652 4251652 a 4251653 r 4251652 s m a 4198405 r 4198415 s m"
+
+theorem tile201 : DegreeCovered 5 ⟨⟨(25/16),(15/8)⟩,⟨(3/4),1⟩,⟨(3/4),1⟩,⟨0,1⟩⟩ :=
+  DegreeCovered.of_checks (by decide) (by decide) tables Degree6Ordinary.table tree _ (by decide +kernel)
+
+end Borcea.LowDegreeCover.SixScalar

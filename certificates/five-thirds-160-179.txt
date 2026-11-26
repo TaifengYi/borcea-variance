@@ -1,0 +1,40 @@
+5/3 finite register, degrees 160 through 179
+Native results; kernel proof pending.
+
+Supplemental run on 2026-11-25, Windows x86-64. The supplied 5/3 register ends at 159.
+All 20 degrees passed with 24,632 leaves and a maximum depth of 28.
+
+Working directory    Formalization
+Compiler             Zig 0.14.1 C++ driver
+Build and run commands (PowerShell)
+$env:ZIG_GLOBAL_CACHE_DIR = Join-Path (Get-Location) '.lake/degree148-export/zig-global'
+$env:ZIG_LOCAL_CACHE_DIR = Join-Path (Get-Location) '.lake/degree148-export/zig-local'
+& '../../Kaggle project/run30/runtime/zig-x86_64-windows-0.14.1/zig.exe' c++ -std=c++20 -O3 -fno-fast-math -ffp-contract=off ../Borcea_Lean/modules/current/exponents/certificate/simple.cpp -o .lake/degree148-export/simple-five-thirds.exe
+.\.lake\degree148-export\simple-five-thirds.exe 5 3 160 179
+
+SHA256, unmodified simple.cpp          7501a5a5e3dedf50242867faba96a95a4f14a28db6491ad843d9b57ccf82fe89
+SHA256, adjacent dyadic.hpp            f376580a37a9e109fec0cf8e9ac4af49d538268efdf69fcbb92898927055e91c
+SHA256, executable from this build     1567a323f7af836f2358e82b28ec8add03517a7ee0250af7433b6fec1476e1eb
+
+Verifier output
+PASS n 160 leaves 1264 depth 25 1:2 2:1 3:238 4:102 5:6 7:221 10:217 12:3 14:468 17:6
+PASS n 161 leaves 1268 depth 25 1:2 2:1 3:238 4:102 5:6 7:221 10:217 12:3 14:472 17:6
+PASS n 162 leaves 1267 depth 25 1:2 2:1 3:230 4:99 5:6 7:228 10:217 12:3 14:475 17:6
+PASS n 163 leaves 1259 depth 25 1:2 2:1 3:230 4:99 5:6 7:227 10:221 12:3 14:464 17:6
+PASS n 164 leaves 1251 depth 26 1:2 2:1 3:229 4:100 5:6 7:213 10:221 12:3 14:469 17:7
+PASS n 165 leaves 1249 depth 26 1:2 2:1 3:235 4:97 5:6 7:205 10:222 12:3 14:472 17:6
+PASS n 166 leaves 1247 depth 26 1:2 2:1 3:234 4:96 5:6 7:207 10:223 12:3 14:469 17:6
+PASS n 167 leaves 1223 depth 26 1:2 2:1 3:230 4:94 5:6 7:192 10:223 12:3 14:468 17:4
+PASS n 168 leaves 1234 depth 27 1:2 2:1 3:233 4:97 5:6 7:193 10:223 12:3 14:471 17:5
+PASS n 169 leaves 1244 depth 28 1:2 2:1 3:227 4:100 5:6 7:193 10:223 12:3 14:475 17:14
+PASS n 170 leaves 1244 depth 28 1:2 2:1 3:223 4:99 5:6 7:194 10:223 12:3 14:477 17:16
+PASS n 171 leaves 1244 depth 28 1:2 2:1 3:220 4:97 5:6 7:195 10:223 12:3 14:482 17:15
+PASS n 172 leaves 1222 depth 28 1:2 2:1 3:222 4:98 5:6 7:177 10:223 12:3 14:476 17:14
+PASS n 173 leaves 1223 depth 28 1:2 2:1 3:218 4:99 5:6 7:178 10:223 12:3 14:480 17:13
+PASS n 174 leaves 1217 depth 28 1:2 2:1 3:219 4:97 5:6 7:179 10:221 12:3 14:475 17:14
+PASS n 175 leaves 1201 depth 28 1:2 2:1 3:218 4:92 5:6 7:179 10:220 12:3 14:467 17:13
+PASS n 176 leaves 1206 depth 28 1:2 2:1 3:217 4:94 5:6 7:181 10:221 12:3 14:468 17:13
+PASS n 177 leaves 1214 depth 28 1:2 2:1 3:221 4:94 5:6 7:182 10:222 12:3 14:470 17:13
+PASS n 178 leaves 1182 depth 28 1:2 2:1 3:218 4:92 5:6 7:166 10:222 12:3 14:458 17:14
+PASS n 179 leaves 1173 depth 28 1:2 2:1 3:217 4:91 5:6 7:166 10:203 12:3 14:470 17:14
+

@@ -1,0 +1,21 @@
+import Borcea.SmallBank15.Physical
+
+namespace Borcea.LowDegreeCover.SmallBank15
+
+open FiniteCells FiniteExclusions
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem part050_ok : part050.test checkLeaf=true := by decide +kernel
+theorem part051_ok : part051.test checkLeaf=true := by decide +kernel
+theorem part052_ok : part052.test checkLeaf=true := by decide +kernel
+theorem part053_ok : part053.test checkLeaf=true := by decide +kernel
+theorem part054_ok : part054.test checkLeaf=true := by decide +kernel
+theorem part055_ok : part055.test checkLeaf=true := by decide +kernel
+theorem part056_ok : part056.test checkLeaf=true := by decide +kernel
+theorem part057_ok : part057.test checkLeaf=true := by decide +kernel
+theorem part058_ok : part058.test checkLeaf=true := by decide +kernel
+theorem part059_ok : part059.test checkLeaf=true := by decide +kernel
+
+end Borcea.LowDegreeCover.SmallBank15

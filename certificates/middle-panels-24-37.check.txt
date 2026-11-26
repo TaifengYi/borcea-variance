@@ -1,0 +1,98 @@
+.lake/MiddleRuntime24.txt
+24 0 boxes 3793 failed 0, geometry true, guards true
+24 1/2 boxes 335 failed 0, geometry true, guards true
+24 1/4 boxes 264 failed 0, geometry true, guards true
+24 1/8 boxes 307 failed 0, geometry true, guards true
+24 1/16 boxes 365 failed 0, geometry true, guards true
+24 1/32 boxes 418 failed 0, geometry true, guards true
+.lake/MiddleRuntime37.txt
+37 0 boxes 1462 failed 0, geometry true, guards true
+37 1/2 boxes 170 failed 0, geometry true, guards true
+37 1/4 boxes 162 failed 0, geometry true, guards true
+37 1/8 boxes 187 failed 0, geometry true, guards true
+37 1/16 boxes 190 failed 0, geometry true, guards true
+37 1/32 boxes 203 failed 0, geometry true, guards true
+.lake/MiddleRuntime36.txt
+36 0 boxes 1483 failed 0, geometry true, guards true
+36 1/2 boxes 176 failed 0, geometry true, guards true
+36 1/4 boxes 165 failed 0, geometry true, guards true
+36 1/8 boxes 191 failed 0, geometry true, guards true
+36 1/16 boxes 201 failed 0, geometry true, guards true
+36 1/32 boxes 208 failed 0, geometry true, guards true
+.lake/MiddleRuntime35.txt
+35 0 boxes 1519 failed 0, geometry true, guards true
+35 1/2 boxes 180 failed 0, geometry true, guards true
+35 1/4 boxes 168 failed 0, geometry true, guards true
+35 1/8 boxes 188 failed 0, geometry true, guards true
+35 1/16 boxes 203 failed 0, geometry true, guards true
+35 1/32 boxes 211 failed 0, geometry true, guards true
+.lake/MiddleRuntime34.txt
+34 0 boxes 1558 failed 0, geometry true, guards true
+34 1/2 boxes 189 failed 0, geometry true, guards true
+34 1/4 boxes 170 failed 0, geometry true, guards true
+34 1/8 boxes 191 failed 0, geometry true, guards true
+34 1/16 boxes 207 failed 0, geometry true, guards true
+34 1/32 boxes 221 failed 0, geometry true, guards true
+.lake/MiddleRuntime33.txt
+33 0 boxes 1596 failed 0, geometry true, guards true
+33 1/2 boxes 194 failed 0, geometry true, guards true
+33 1/4 boxes 180 failed 0, geometry true, guards true
+33 1/8 boxes 202 failed 0, geometry true, guards true
+33 1/16 boxes 209 failed 0, geometry true, guards true
+33 1/32 boxes 224 failed 0, geometry true, guards true
+.lake/MiddleRuntime32.txt
+32 0 boxes 1622 failed 0, geometry true, guards true
+32 1/2 boxes 200 failed 0, geometry true, guards true
+32 1/4 boxes 183 failed 0, geometry true, guards true
+32 1/8 boxes 210 failed 0, geometry true, guards true
+32 1/16 boxes 221 failed 0, geometry true, guards true
+32 1/32 boxes 237 failed 0, geometry true, guards true
+.lake/MiddleRuntime31.txt
+31 0 boxes 1697 failed 0, geometry true, guards true
+31 1/2 boxes 232 failed 0, geometry true, guards true
+31 1/4 boxes 188 failed 0, geometry true, guards true
+31 1/8 boxes 207 failed 0, geometry true, guards true
+31 1/16 boxes 222 failed 0, geometry true, guards true
+31 1/32 boxes 248 failed 0, geometry true, guards true
+.lake/MiddleRuntime30.txt
+30 0 boxes 1704 failed 0, geometry true, guards true
+30 1/2 boxes 245 failed 0, geometry true, guards true
+30 1/4 boxes 195 failed 0, geometry true, guards true
+30 1/8 boxes 215 failed 0, geometry true, guards true
+30 1/16 boxes 239 failed 0, geometry true, guards true
+30 1/32 boxes 273 failed 0, geometry true, guards true
+.lake/MiddleRuntime29.txt
+29 0 boxes 1839 failed 0, geometry true, guards true
+29 1/2 boxes 260 failed 0, geometry true, guards true
+29 1/4 boxes 200 failed 0, geometry true, guards true
+29 1/8 boxes 228 failed 0, geometry true, guards true
+29 1/16 boxes 250 failed 0, geometry true, guards true
+29 1/32 boxes 303 failed 0, geometry true, guards true
+.lake/MiddleRuntime28.txt
+28 0 boxes 2019 failed 0, geometry true, guards true
+28 1/2 boxes 267 failed 0, geometry true, guards true
+28 1/4 boxes 227 failed 0, geometry true, guards true
+28 1/8 boxes 251 failed 0, geometry true, guards true
+28 1/16 boxes 293 failed 0, geometry true, guards true
+28 1/32 boxes 334 failed 0, geometry true, guards true
+.lake/MiddleRuntime27.txt
+27 0 boxes 2221 failed 0, geometry true, guards true
+27 1/2 boxes 271 failed 0, geometry true, guards true
+27 1/4 boxes 244 failed 0, geometry true, guards true
+27 1/8 boxes 277 failed 0, geometry true, guards true
+27 1/16 boxes 322 failed 0, geometry true, guards true
+27 1/32 boxes 374 failed 0, geometry true, guards true
+.lake/MiddleRuntime26.txt
+26 0 boxes 2458 failed 0, geometry true, guards true
+26 1/2 boxes 305 failed 0, geometry true, guards true
+26 1/4 boxes 258 failed 0, geometry true, guards true
+26 1/8 boxes 288 failed 0, geometry true, guards true
+26 1/16 boxes 349 failed 0, geometry true, guards true
+26 1/32 boxes 402 failed 0, geometry true, guards true
+.lake/MiddleRuntime25.txt
+25 0 boxes 2859 failed 0, geometry true, guards true
+25 1/2 boxes 331 failed 0, geometry true, guards true
+25 1/4 boxes 263 failed 0, geometry true, guards true
+25 1/8 boxes 300 failed 0, geometry true, guards true
+25 1/16 boxes 369 failed 0, geometry true, guards true
+25 1/32 boxes 401 failed 0, geometry true, guards true

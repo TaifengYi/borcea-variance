@@ -1,0 +1,117 @@
+import Borcea.FastSixTail.Geometry
+
+namespace Borcea.LowDegreeCover.FastSixTail
+open FiniteCells FastCover
+
+set_option maxRecDepth 32000
+set_option maxHeartbeats 0
+
+theorem included114 : check (fun j => (bank.get j).region) tree114 region114 = true := by decide +kernel
+theorem included115 : check (fun j => (bank.get j).region) tree115 region115 = true := by decide +kernel
+theorem included116 : check (fun j => (bank.get j).region) tree116 region116 = true := by decide +kernel
+theorem included117 : check (fun j => (bank.get j).region) tree117 region117 = true := by decide +kernel
+theorem included118 : check (fun j => (bank.get j).region) tree118 region118 = true := by decide +kernel
+theorem included119 : check (fun j => (bank.get j).region) tree119 region119 = true := by decide +kernel
+theorem included120 : check (fun j => (bank.get j).region) tree120 region120 = true := by decide +kernel
+theorem included121 : check (fun j => (bank.get j).region) tree121 region121 = true := by decide +kernel
+theorem included122 : check (fun j => (bank.get j).region) tree122 region122 = true := by decide +kernel
+theorem included123 : check (fun j => (bank.get j).region) tree123 region123 = true := by decide +kernel
+theorem included124 : check (fun j => (bank.get j).region) tree124 region124 = true := by decide +kernel
+theorem included125 : check (fun j => (bank.get j).region) tree125 region125 = true := by decide +kernel
+theorem included126 : check (fun j => (bank.get j).region) tree126 region126 = true := by decide +kernel
+theorem included127 : check (fun j => (bank.get j).region) tree127 region127 = true := by decide +kernel
+theorem included128 : check (fun j => (bank.get j).region) tree128 region128 = true := by decide +kernel
+theorem included129 : check (fun j => (bank.get j).region) tree129 region129 = true := by decide +kernel
+theorem included130 : check (fun j => (bank.get j).region) tree130 region130 = true := by decide +kernel
+theorem included131 : check (fun j => (bank.get j).region) tree131 region131 = true := by decide +kernel
+theorem included132 : check (fun j => (bank.get j).region) tree132 region132 = true := by decide +kernel
+theorem included133 : check (fun j => (bank.get j).region) tree133 region133 = true := by decide +kernel
+theorem included134 : check (fun j => (bank.get j).region) tree134 region134 = true := by decide +kernel
+theorem included135 : check (fun j => (bank.get j).region) tree135 region135 = true := by decide +kernel
+theorem included136 : check (fun j => (bank.get j).region) tree136 region136 = true := by decide +kernel
+theorem included137 : check (fun j => (bank.get j).region) tree137 region137 = true := by decide +kernel
+theorem included138 : check (fun j => (bank.get j).region) tree138 region138 = true := by decide +kernel
+theorem included139 : check (fun j => (bank.get j).region) tree139 region139 = true := by decide +kernel
+theorem included140 : check (fun j => (bank.get j).region) tree140 region140 = true := by decide +kernel
+theorem included141 : check (fun j => (bank.get j).region) tree141 region141 = true := by decide +kernel
+theorem included142 : check (fun j => (bank.get j).region) tree142 region142 = true := by decide +kernel
+theorem included143 : check (fun j => (bank.get j).region) tree143 region143 = true := by decide +kernel
+theorem included144 : check (fun j => (bank.get j).region) tree144 region144 = true := by decide +kernel
+theorem included145 : check (fun j => (bank.get j).region) tree145 region145 = true := by decide +kernel
+theorem included146 : check (fun j => (bank.get j).region) tree146 region146 = true := by decide +kernel
+theorem included147 : check (fun j => (bank.get j).region) tree147 region147 = true := by decide +kernel
+theorem included148 : check (fun j => (bank.get j).region) tree148 region148 = true := by decide +kernel
+theorem included149 : check (fun j => (bank.get j).region) tree149 region149 = true := by decide +kernel
+theorem included150 : check (fun j => (bank.get j).region) tree150 region150 = true := by decide +kernel
+theorem included151 : check (fun j => (bank.get j).region) tree151 region151 = true := by decide +kernel
+theorem included152 : check (fun j => (bank.get j).region) tree152 region152 = true := by decide +kernel
+theorem included153 : check (fun j => (bank.get j).region) tree153 region153 = true := by decide +kernel
+theorem included154 : check (fun j => (bank.get j).region) tree154 region154 = true := by decide +kernel
+theorem included155 : check (fun j => (bank.get j).region) tree155 region155 = true := by decide +kernel
+theorem included156 : check (fun j => (bank.get j).region) tree156 region156 = true := by decide +kernel
+theorem included157 : check (fun j => (bank.get j).region) tree157 region157 = true := by decide +kernel
+theorem included158 : check (fun j => (bank.get j).region) tree158 region158 = true := by decide +kernel
+theorem included159 : check (fun j => (bank.get j).region) tree159 region159 = true := by decide +kernel
+theorem included160 : check (fun j => (bank.get j).region) tree160 region160 = true := by decide +kernel
+theorem included161 : check (fun j => (bank.get j).region) tree161 region161 = true := by decide +kernel
+theorem included162 : check (fun j => (bank.get j).region) tree162 region162 = true := by decide +kernel
+theorem included163 : check (fun j => (bank.get j).region) tree163 region163 = true := by decide +kernel
+theorem included164 : check (fun j => (bank.get j).region) tree164 region164 = true := by decide +kernel
+theorem included165 : check (fun j => (bank.get j).region) tree165 region165 = true := by decide +kernel
+theorem included166 : check (fun j => (bank.get j).region) tree166 region166 = true := by decide +kernel
+theorem included167 : check (fun j => (bank.get j).region) tree167 region167 = true := by decide +kernel
+theorem included168 : check (fun j => (bank.get j).region) tree168 region168 = true := by decide +kernel
+theorem included169 : check (fun j => (bank.get j).region) tree169 region169 = true := by decide +kernel
+theorem included170 : check (fun j => (bank.get j).region) tree170 region170 = true := by decide +kernel
+theorem included171 : check (fun j => (bank.get j).region) tree171 region171 = true := by decide +kernel
+theorem included172 : check (fun j => (bank.get j).region) tree172 region172 = true := by decide +kernel
+theorem included173 : check (fun j => (bank.get j).region) tree173 region173 = true := by decide +kernel
+theorem included174 : check (fun j => (bank.get j).region) tree174 region174 = true := by decide +kernel
+theorem included175 : check (fun j => (bank.get j).region) tree175 region175 = true := by decide +kernel
+theorem included176 : check (fun j => (bank.get j).region) tree176 region176 = true := by decide +kernel
+theorem included177 : check (fun j => (bank.get j).region) tree177 region177 = true := by decide +kernel
+theorem included178 : check (fun j => (bank.get j).region) tree178 region178 = true := by decide +kernel
+theorem included179 : check (fun j => (bank.get j).region) tree179 region179 = true := by decide +kernel
+theorem included180 : check (fun j => (bank.get j).region) tree180 region180 = true := by decide +kernel
+theorem included181 : check (fun j => (bank.get j).region) tree181 region181 = true := by decide +kernel
+theorem included182 : check (fun j => (bank.get j).region) tree182 region182 = true := by decide +kernel
+theorem included183 : check (fun j => (bank.get j).region) tree183 region183 = true := by decide +kernel
+theorem included184 : check (fun j => (bank.get j).region) tree184 region184 = true := by decide +kernel
+theorem included185 : check (fun j => (bank.get j).region) tree185 region185 = true := by decide +kernel
+theorem included186 : check (fun j => (bank.get j).region) tree186 region186 = true := by decide +kernel
+theorem included187 : check (fun j => (bank.get j).region) tree187 region187 = true := by decide +kernel
+theorem included188 : check (fun j => (bank.get j).region) tree188 region188 = true := by decide +kernel
+theorem included189 : check (fun j => (bank.get j).region) tree189 region189 = true := by decide +kernel
+theorem included190 : check (fun j => (bank.get j).region) tree190 region190 = true := by decide +kernel
+theorem included191 : check (fun j => (bank.get j).region) tree191 region191 = true := by decide +kernel
+theorem included192 : check (fun j => (bank.get j).region) tree192 region192 = true := by decide +kernel
+theorem included193 : check (fun j => (bank.get j).region) tree193 region193 = true := by decide +kernel
+theorem included194 : check (fun j => (bank.get j).region) tree194 region194 = true := by decide +kernel
+theorem included195 : check (fun j => (bank.get j).region) tree195 region195 = true := by decide +kernel
+theorem included196 : check (fun j => (bank.get j).region) tree196 region196 = true := by decide +kernel
+theorem included197 : check (fun j => (bank.get j).region) tree197 region197 = true := by decide +kernel
+theorem included198 : check (fun j => (bank.get j).region) tree198 region198 = true := by decide +kernel
+theorem included199 : check (fun j => (bank.get j).region) tree199 region199 = true := by decide +kernel
+theorem included200 : check (fun j => (bank.get j).region) tree200 region200 = true := by decide +kernel
+theorem included201 : check (fun j => (bank.get j).region) tree201 region201 = true := by decide +kernel
+theorem included202 : check (fun j => (bank.get j).region) tree202 region202 = true := by decide +kernel
+theorem included203 : check (fun j => (bank.get j).region) tree203 region203 = true := by decide +kernel
+theorem included204 : check (fun j => (bank.get j).region) tree204 region204 = true := by decide +kernel
+theorem included205 : check (fun j => (bank.get j).region) tree205 region205 = true := by decide +kernel
+theorem included206 : check (fun j => (bank.get j).region) tree206 region206 = true := by decide +kernel
+theorem included207 : check (fun j => (bank.get j).region) tree207 region207 = true := by decide +kernel
+theorem included208 : check (fun j => (bank.get j).region) tree208 region208 = true := by decide +kernel
+theorem included209 : check (fun j => (bank.get j).region) tree209 region209 = true := by decide +kernel
+theorem included210 : check (fun j => (bank.get j).region) tree210 region210 = true := by decide +kernel
+theorem included211 : check (fun j => (bank.get j).region) tree211 region211 = true := by decide +kernel
+theorem included212 : check (fun j => (bank.get j).region) tree212 region212 = true := by decide +kernel
+theorem included213 : check (fun j => (bank.get j).region) tree213 region213 = true := by decide +kernel
+theorem included214 : check (fun j => (bank.get j).region) tree214 region214 = true := by decide +kernel
+theorem included215 : check (fun j => (bank.get j).region) tree215 region215 = true := by decide +kernel
+theorem included216 : check (fun j => (bank.get j).region) tree216 region216 = true := by decide +kernel
+theorem included217 : check (fun j => (bank.get j).region) tree217 region217 = true := by decide +kernel
+theorem included218 : check (fun j => (bank.get j).region) tree218 region218 = true := by decide +kernel
+theorem included219 : check (fun j => (bank.get j).region) tree219 region219 = true := by decide +kernel
+theorem included220 : check (fun j => (bank.get j).region) tree220 region220 = true := by decide +kernel
+
+end Borcea.LowDegreeCover.FastSixTail

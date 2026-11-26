@@ -1,0 +1,19 @@
+import Borcea.SmallTwentyOne.Tables
+import Borcea.SmallFiniteChecks
+import Borcea.CriticalRayDegreeTwentyOne
+import Borcea.Degree21Ordinary.Table
+
+namespace Borcea.LowDegreeCover.SmallTwentyOne
+
+open FiniteCells FiniteExclusions
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+private def tree83 : Tree := lowDegreeTree%
+  "4194308 6972078306549864566955729485831 4194308 a r 4194308 s 4202500 m 4194308 a 6972078306549864566955729485831 7051306469082580152222606163975 a 6972078306549864566955729485831 7051306469082580152222606163975 a r 4194308 4194308 a 6972078306549864566955729485831 7051306469082580152222606163975 a r s 4202500 m 7130534631615295737489499619335 4194308 a 7130534631615295737489499619335 7209762794148011322756376297479 a r 4194308 4194308 4194308 a r s 4202500 m a r 4194308 4194308 4194308 4194308 a r 4194308 s 4202500 m 4194308 a r s 6972387786265470362869825541134"
+  "m 4194308 4194308 a 4194308 4194308 a 4194308 4194308 4194308 a r 4194308 s 4210692 m 4194308 a r 4194308 s 4202500 m 4194308 4194308 4194308 a r 4194308 s 4202500 m a r 4194308 s 4198404 m a"
+theorem tile83 : SmallCovered 20 ⟨⟨(25/16),(15/8)⟩,⟨(1/4),(3/8)⟩,⟨(1/2),(5/8)⟩,⟨0,(1/2)⟩⟩ :=
+  SmallCovered.of_finiteChecks (by decide) (by decide) tables Degree21Ordinary.table CriticalRayCertificate.DegreeTwentyOne.lookup tree83 _ (by decide +kernel)
+
+end Borcea.LowDegreeCover.SmallTwentyOne

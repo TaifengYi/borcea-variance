@@ -1,0 +1,12 @@
+import Borcea.FiveScalar.Power000
+import Borcea.FiveScalar.Power001
+import Borcea.FiveScalar.Power002
+
+namespace Borcea.LowDegreeCover.FiveScalar
+
+open FiniteCells
+
+def powerLookup (k : ℕ) : PowerRow :=
+  (if k<39 then (if k<19 then (if k<9 then (if k<4 then (if k<2 then (if k<1 then power0 else power1) else (if k<3 then power2 else power3)) else (if k<6 then (if k<5 then power4 else power5) else (if k<7 then power6 else (if k<8 then power7 else power8)))) else (if k<14 then (if k<11 then (if k<10 then power9 else power10) else (if k<12 then power11 else (if k<13 then power12 else power13))) else (if k<16 then (if k<15 then power14 else power15) else (if k<17 then power16 else (if k<18 then power17 else power18))))) else (if k<29 then (if k<24 then (if k<21 then (if k<20 then power19 else power20) else (if k<22 then power21 else (if k<23 then power22 else power23))) else (if k<26 then (if k<25 then power24 else power25) else (if k<27 then power26 else (if k<28 then power27 else power28)))) else (if k<34 then (if k<31 then (if k<30 then power29 else power30) else (if k<32 then power31 else (if k<33 then power32 else power33))) else (if k<36 then (if k<35 then power34 else power35) else (if k<37 then power36 else (if k<38 then power37 else power38)))))) else (if k<59 then (if k<49 then (if k<44 then (if k<41 then (if k<40 then power39 else power40) else (if k<42 then power41 else (if k<43 then power42 else power43))) else (if k<46 then (if k<45 then power44 else power45) else (if k<47 then power46 else (if k<48 then power47 else power48)))) else (if k<54 then (if k<51 then (if k<50 then power49 else power50) else (if k<52 then power51 else (if k<53 then power52 else power53))) else (if k<56 then (if k<55 then power54 else power55) else (if k<57 then power56 else (if k<58 then power57 else power58))))) else (if k<69 then (if k<64 then (if k<61 then (if k<60 then power59 else power60) else (if k<62 then power61 else (if k<63 then power62 else power63))) else (if k<66 then (if k<65 then power64 else power65) else (if k<67 then power66 else (if k<68 then power67 else power68)))) else (if k<74 then (if k<71 then (if k<70 then power69 else power70) else (if k<72 then power71 else (if k<73 then power72 else power73))) else (if k<76 then (if k<75 then power74 else power75) else (if k<77 then power76 else (if k<78 then power77 else power78)))))))
+
+end Borcea.LowDegreeCover.FiveScalar
