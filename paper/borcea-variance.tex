@@ -761,6 +761,7 @@ depends on how far along the segment the integral extends.
 \paragraph{Intermediate drift.}
 Take $0<\underline{\rho}\le\rho\le\overline{\rho}\le7/20$, and write
 $L(u)=m^{-1}\sum_j|1-uq_j|$ for $0\le u\le a$.
+We use the lower endpoint for $u_0$ and $\beta$ and the upper endpoint for the tail constant $H$.
 The initial slope controls $L$ up to $u_0=\underline{\rho}a$.
 For $u\le u_0$, the mean square of the factors is at most
 $1-u\underline{\rho}as$, so $L(u)\le1-u\underline{\rho}as/2$.
@@ -854,16 +855,14 @@ The three statements below, in namespace \code{Borcea}, appear in
 theorem polynomial_seventeenTenths \symbol{123}p : \(\mathbb{R}\)\symbol{125} (hp : 17/10 \(\le\) p)
     \symbol{123}P : Polynomial \(\mathbb{C}\)\symbol{125} (hn : 2 \(\le\) P.natDegree) \symbol{123}a : \(\mathbb{C}\)\symbol{125} (ha : P.IsRoot a) :
     \(\exists\) w : \(\mathbb{C}\), P.derivative.IsRoot w \(\wedge\) dist a w \(\le\) \(\mathop{\sqcap}\) c : \(\mathbb{C}\),
-      ((P.roots.map (fun b => dist b c ^ p)).sum / (P.natDegree : \(\mathbb{R}\))) ^ p\textsuperscript{\(-1\)} :=
-  polynomial_seventeenTenths_of_range seventeenTenthsRange hp hn ha
+      ((P.roots.map (fun b => dist b c ^ p)).sum / (P.natDegree : \(\mathbb{R}\))) ^ p\textsuperscript{\(-1\)}
 \end{alltt}}
 
 {\footnotesize\begin{alltt}
 theorem polynomial_endpoint_from300 \symbol{123}p : \(\mathbb{R}\)\symbol{125} (hp : 1 \(\le\) p) \symbol{123}P : Polynomial \(\mathbb{C}\)\symbol{125}
     (hn : 300 \(\le\) P.natDegree) \symbol{123}a : \(\mathbb{C}\)\symbol{125} (ha : P.IsRoot a) :
     \(\exists\) w : \(\mathbb{C}\), P.derivative.IsRoot w \(\wedge\) dist a w \(\le\) \(\mathop{\sqcap}\) c : \(\mathbb{C}\),
-      ((P.roots.map (fun b => dist b c ^ p)).sum / (P.natDegree : \(\mathbb{R}\))) ^ p\textsuperscript{\(-1\)} :=
-  polynomial_endpoint_from_cutoff hp hn ha
+      ((P.roots.map (fun b => dist b c ^ p)).sum / (P.natDegree : \(\mathbb{R}\))) ^ p\textsuperscript{\(-1\)}
 \end{alltt}}
 
 {\footnotesize\begin{alltt}
@@ -973,10 +972,11 @@ two bounds quoted in the text.
 The project uses Lean~4.34.0-rc2. Its Lake manifest pins mathlib and
 Zhang's quadratic formalization~\cite{ZhangLean}. The three theorems
 and \eqref{eq:curvature} (\code{CenterTransferCurvature.lean}) use only
-\code{propext}, \code{Classical.choice} and \code{Quot.sound}. The archive
-includes the audits for Theorems~\ref{th:all} and~\ref{th:end} and for
-\eqref{eq:curvature}. For Theorem~\ref{th:three}, import \code{Borcea.ThreeSites}
-and run \code{\#print axioms Borcea.polynomial\_three\_sites}.
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}. The archive's
+\code{verification} directory contains the axiom reports for
+Theorems~\ref{th:all} and~\ref{th:end} (\code{ManuscriptAudit.log}),
+Theorem~\ref{th:three} (\href{https://github.com/TaifengYi/borcea-variance/blob/0f4a8b6525e5071e78ca4e81b66328371fe57094/verification/ThreeSitesAudit.log}{\code{ThreeSitesAudit.log}}) and
+\eqref{eq:curvature} (\code{CenterTransferCurvature.log}).
 
 \section{The first moment for three distinct zeros}\label{app:three}
 
@@ -1067,9 +1067,9 @@ with real or complex coefficients, \emph{Amer. Math. Monthly} \textbf{93}
 \bibitem{formal}
 Yi Taifeng, \emph{Lean sources for Borcea's variance conjecture below the quadratic exponent}, electronic supplement to this article, 2026.
 \url{https://github.com/TaifengYi/borcea-variance}, revision
-\code{71a72973be53}, archive
-\href{https://github.com/TaifengYi/borcea-variance/blob/71a72973be536e93604f8c22a7c80ca0ac53de41/paper/borcea-variance-lean.zip}{\code{borcea-variance-lean.zip}}.
-The enclosed \href{https://github.com/TaifengYi/borcea-variance/blob/71a72973be536e93604f8c22a7c80ca0ac53de41/MANUSCRIPT_DISCREPANCIES.md}{\code{MANUSCRIPT\_DISCREPANCIES.md}} identifies the earlier
+\code{0f4a8b6525e5}, archive
+\href{https://github.com/TaifengYi/borcea-variance/blob/0f4a8b6525e5071e78ca4e81b66328371fe57094/paper/borcea-variance-lean.zip}{\code{borcea-variance-lean.zip}}.
+The enclosed \href{https://github.com/TaifengYi/borcea-variance/blob/0f4a8b6525e5071e78ca4e81b66328371fe57094/MANUSCRIPT_DISCREPANCIES.md}{\code{MANUSCRIPT\_DISCREPANCIES.md}} identifies the earlier
 \emph{All degrees at $33/20$} certificate collection and records the corrections
 used in the present proof.
 \bibitem{TaoHigh}
