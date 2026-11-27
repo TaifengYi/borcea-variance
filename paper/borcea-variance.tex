@@ -17,6 +17,7 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\Rea}{\operatorname{Re}}
 \newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\proofsource}[2]{\href{https://github.com/TaifengYi/borcea-variance/blob/1ba536b8eaaf88470c1aedd34143f50c1741c026/Borcea/#1.lean}{#2}}
 \hypersetup{pdftitle={Borcea's variance conjecture below the quadratic exponent},pdfauthor={Yi Taifeng}}
 \title{Borcea's variance conjecture below the quadratic exponent}
 \author{Yi Taifeng}
@@ -86,6 +87,13 @@ Here $F(0)=1$. Its other endpoint and its integral have different meanings:
  aP'(a)\int_0^1F(t)\,dt=-P(0),\qquad |P'(a)|=nD.
 \end{equation}
 The middle equality follows by integrating $P'$ and using $P(a)=0$.
+The same product $F$ appears in Tao's exposition of Mazur's proof of
+Sendov's conjecture. His two origin identities evaluate $P(0)$ and
+$P'(0)$ in terms of $F$ \cite[Lemma~6]{Tao}. In the unit-disk problem
+each ordinary zero has modulus at most one. Here the hypothesis
+controls a mean distance, and individual zeros can be much farther
+away. The change of center in Section~\ref{sec:centroid} and the median
+bound in Section~\ref{sec:median} supply the estimates at the origin.
 Since $F_j(t)=F(t)+atq_jF_j(t)$, integration of $-F'$ gives
 \begin{equation}\label{eq:id}
  1=F(1)+am\mu\int_0^1 F(t)\,dt
@@ -125,7 +133,27 @@ For these exponents $C(x,y)\le1$. With $b=x^{1/7}$ and $d=y^{1/7}$ the required 
 \[
  (bd)^9(b^4+d^4)^{17}(b^{10}+d^{10})^{11}\le(b^7+d^7)^{28}.
 \]
-To check it, put $w=(b-d)^2$ and $v=bd$. Substitution of $(b+d)^2=w+4v$ expresses the difference as a polynomial in $w,v$ with nonnegative coefficients. The expansion is checked over the integers in \code{SeventeenTenths}~\cite{formal}. Averaging the pair estimates and using $e/p<1$ now gives $\E_z|z|^e\le(\E_z|z-c|^p)^{e/p}$.
+For a short integer check assume $b\ge d>0$ by symmetry and put
+$b/d=1+t$. By homogeneity, it suffices to expand
+\[
+ ((1+t)^7+1)^{28}
+ -(1+t)^9((1+t)^4+1)^{17}((1+t)^{10}+1)^{11}.
+\]
+The coefficients of $t^0$ through $t^3$ vanish and all 193 remaining
+coefficients are positive. Here is the complete check in Python.
+{\small
+\begin{verbatim}
+from math import comb
+for k in range(197):
+    left = sum(comb(28,i)*comb(7*i,k) for i in range(29))
+    right = sum(comb(17,i)*comb(11,j)*comb(9+4*i+10*j,k)
+                for i in range(18) for j in range(12))
+    assert left == right if k < 4 else left > right
+\end{verbatim}
+}
+Since $t\ge0$, this proves the polynomial inequality. Averaging the
+pair estimates and using $e/p<1$ now gives
+$\E_z|z|^e\le(\E_z|z-c|^p)^{e/p}$.
 \end{proof}
 
 Why does $11/7$ appear? For any $p>1$ let $p'=p/(p-1)$ and use the same two-point coefficient $C(x,y)$ with exponent $e>0$. A trial center on the segment between the two sites attains equality in H\"older when $A/B=(y/x)^{1/(p-1)}$. Thus $C$ is the exact cost of moving the moment to the centroid on this pair. Set $x=(1+t)/2$, $y=(1-t)/2$. The function $L(t)=\log C(x,y)$ is even and $L(0)=0$. Since the second derivative of $\log(((1+t)^r+(1-t)^r)/2)$ at zero is $r(r-1)$, the three factors give
@@ -181,7 +209,19 @@ $5,9/2,4,7/2,13/4,63/20$, respectively, in the six ranges with upper
 endpoints $20,32,60,100,140,299$. Thus $[0,5]\times[0,1]^3$ contains
 every finite-degree counterexample under consideration.
 
-The certificates divide this box into closed regions. Each terminal
+One can already see how two coordinates work together in degree 19.
+Since $D^{-1}\le s^{m/2}$, the same Jensen estimate gives the necessary
+condition
+\[
+  n^{2/m}\le \frac{n}{m}\,s(U+a^2).
+\]
+For $M\ge1/2$, $a\le1$, $s\le3/5$, the right side is at most
+$(19/18)(3/5)(20/19+1)=13/10$, and $(13/10)^9<19$.
+This excludes a whole box, including radii that the preceding
+degree-19 test could not reach. The coordinate $|\mu|$ is free
+throughout this example.
+
+The certificates divide the parameter space into closed regions. Each terminal
 region comes with an inequality that holds throughout it. For example,
 if the lower endpoint of $|\mu|$, squared, exceeds the upper endpoint
 of $s$, there is no reciprocal family in the region. A second test
@@ -217,7 +257,7 @@ This proves Theorem~\ref{th:all} below degree $300$. Theorem~\ref{th:end} will s
 
 \section{What the geometric median controls}\label{sec:median}
 
-At $p=1$ choose a minimizing center, a geometric median. Such a center exists because the sum of distances is continuous and tends to infinity at infinity. Translate it to zero and divide all lengths by $\sigma_1(P)$. This radius is positive in a counterexample, since otherwise all zeros coincide. Now $\E_z|z|=1$ and each critical point is still at distance greater than one from the mark. Rotate so that the mark is $a\ge0$. The median balances the directions from the origin to the zeros. This gives the following bound on $P$ and, as we show in Appendix~\ref{app:bounds}, forces $a>0$ and $a^2ms>7$.
+At $p=1$ choose a minimizing center, a geometric median. Such a center exists because the sum of distances is continuous and tends to infinity at infinity. Translate it to zero and divide all lengths by $\sigma_1(P)$. This radius is positive in a counterexample, since otherwise all zeros coincide. Now $\E_z|z|=1$ and each critical point is still at distance greater than one from the mark. Rotate so that the mark is $a\ge0$. The median balances the directions from the origin to the zeros. This gives the following bound on $P$. In the degree range $n\ge300$ of Theorem~\ref{th:end}, it also forces $a>0$ and $a^2ms>7$ by Appendix~\ref{app:mass}.
 
 \begin{proposition}\label{prop:median}
 In the median normalization the monic polynomial satisfies
@@ -227,16 +267,45 @@ In the median normalization the monic polynomial satisfies
 In particular, if $n\ge300$, then $|F(1)|\le 33/(20\sqrt n\,D)<1/10$.
 \end{proposition}
 \begin{proof}
-Rotate $w$ to the positive real axis and put $b=|w|$. Write $r_i=|z_i|$. At each nonzero site let $x_i$ be the real part of $z_i/r_i$. At sites with $r_i=0$ we may choose $x_i\in[-1,1]$ so that $\sum_i x_i=0$. At a nonzero site the gradient of distance contributes a unit vector. At a zero site its subgradient ranges over the unit disk. Minimality gives a choice of subgradients whose sum is zero. Projecting on the real axis gives the stated $x_i$. We also have $\sum_i(r_i-1)=0$. The scalar estimate used in \code{MedianMajorant}~\cite{formal} is, for $r\ge0$, $|x|\le1$ and $0\le b\le6/25$,
+Rotate $w$ to the positive real axis and put $b=|w|$, $r_i=|z_i|$.
+At a nonzero site take $x_i=\Rea(z_i/r_i)$. At a zero site the
+subgradient of the distance function ranges over the unit disk.
+Minimality of the sum of distances permits a choice of subgradients
+summing to zero. Projecting onto the real axis, and using the
+normalization of the mean radius, gives the two cancellations
 \[
- r^2+b^2-2brx\le(1+b^2)
-             \exp\!\left(\frac{2(r-1-bx)}{1+b^2}\right).
+   \sum_i x_i=0,\qquad \sum_i(r_i-1)=0 .
 \]
-The left side is a squared distance. On multiplying over the zeros, both sums in the exponent vanish. Hence $|P(w)|^2\le(1+b^2)^n$, including when one of the factors vanishes. Cauchy's estimate on the circle of radius $1/\sqrt n$ now gives
+Here $|x_i|\le1$ also at the zero sites. Put $K=1+b^2$. We need a
+bound on one squared distance whose exponent is linear in these two
+quantities. For $r\ge0$ and $|x|\le1$ we claim that
+\begin{equation}\label{eq:median-scalar}
+ Q:=r^2+b^2-2brx\ \le\ K\exp\!\bigl(2(r-1-bx)/K\bigr)
+ \qquad (0\le b\le 6/25).
+\end{equation}
+For $r\ge1/9$ and $Q>0$, apply $\log y\le y-1$ to $y=Q/(rK)$.
+After cancellation of the terms in $x$, it suffices to prove
+\[
+   b^2(r-1)^2\le Kr(r-1-\log r).
+\]
+The right side is at least $Kr(\sqrt r-1)^2$, since
+$\log\sqrt r\le\sqrt r-1$. Now $\sqrt r+1\le4\sqrt r$ and
+$16b^2\le K$ on the stated disk. For $0\le r\le1/9$ one can check
+the two signs directly. If $x\le0$, then $Q\le(1/9+6/25)^2<e^{-2}$.
+If $x\ge0$, then $Q\le(1/9)^2+(6/25)^2<e^{-2(1+6/25)}$.
+In each case the last exponential is a lower bound for the right
+side of \eqref{eq:median-scalar}. The case $Q=0$ is immediate.
+
+Multiplication over the zeros now cancels the exponent and gives
+$|P(w)|^2\le K^n$. The rational radius $6/25$ makes the scalar
+estimates simultaneous. For the derivative at the median we need
+only the smaller circle of radius $1/\sqrt n$. Cauchy's estimate gives
 \[
  |P'(0)|\le \sqrt n(1+1/n)^{n/2}\le e^{1/2}\sqrt n.
 \]
-Divide by $|P'(a)|=nD$ and use $e^{1/2}<33/20$, $D>1$.
+Divide by $|P'(a)|=nD$. The rational upper bound $33/20$ rounds
+$\sqrt e$ upwards by less than $0.0013$. At $n=300$ it gives
+$|F(1)|<0.096$ even using only $D>1$.
 \end{proof}
 
 Thus $|P'(0)|\le e^{1/2}\sqrt n$ at the median, while $|P'(a)|=nD>n$ at the prescribed zero. There is a second use for the first-moment normalization. By convex majorization for the norm,
@@ -291,18 +360,95 @@ Summing the exponents and using \eqref{eq:chord} gives the exponent in \eqref{eq
 
 The substitution $x=at\sqrt W$ gives $a^2Wt\,dt=x\,dx$. This is why a uniform quadrature is possible even as the natural $t$-scale changes with $s$. On each interval $[\ell,h]$ of the $x$-axis, an upper bound $V$ for $G/W$ contributes at most $(h^2-\ell^2)V/2$. The proof clips the intervals at $a\sqrt W$. A bound for $\sqrt W$ from below on each parameter box controls $u=x/\sqrt W$. A rational upper enclosure of each exponential in \eqref{eq:gauss}--\eqref{eq:decay} gives an upper bound for the entire interval.
 
-For instance, the box containing $21/10\le a\le9/4$, $13/50\le\rho\le7/20$ gives $\sqrt W\ge7.038$. Taking 64 equal intervals from $0$ to $16$ and one last interval from $16$ to $46$, the sum of the rounded upper bounds is at most $724782/10^6$. On all 36 boxes the upper bound is strictly below $89/100$. This contradicts \eqref{eq:floor} on the stated annulus. The values in this example are rational numbers from the last box of \code{EndpointOuterChordRows7}~\cite{formal}.
+Here is the arithmetic for the box $2.01875\le a\le2.25$,
+$0.258333\le\rho\le0.35$. Appendix~\ref{app:cuts} gives
+$\sqrt W\ge X_0=7.038$. To reproduce a panel $[\ell,h]$, put
+$u_*=\min(2.25,h/X_0)$ and $g=0.258333\cdot2.01875\cdot X_0$.
+Then $u\le u_*$ and $\rho a\sqrt W\ge g$. From \eqref{eq:decay}
+one may use $(9/2)e^{-C}$ throughout the panel, where
+\[
+ C=\frac{(.5-.35)\ell^2}{1+u_*}
+     +\frac{g\ell}{(1+u_*)^2}\max\{0,1-u_*/2.01875\}.
+\]
+If $g\ell-h^2/2\ge0$, also take the minimum with
+$(33/20)\exp(-g\ell+h^2/2)$ from \eqref{eq:gauss}. Section~\ref{sec:verify}
+specifies the rational upper enclosure of each exponential.
+Use intervals of width $1/4$ up to $x=16$ and one final interval
+ending at $46$ (indeed $a\sqrt W<2.25\sqrt{400}<46$). Round each
+panel contribution \emph{up} to the next multiple of $10^{-6}$.
+The bounds on the five successive groups, in these units, are
+\[
+\begin{array}{c|rrrrr}
+ x &[0,4]&[4,8]&[8,12]&[12,16]&[16,46]\\ \hline
+ \text{upper bound in millionths}
+   &409835&181224&82712&17905&33106
+\end{array}
+\]
+Thus the integral is at most $0.724782$. The comparison value in
+\eqref{eq:floor} is $1-0.10-0.01=0.89$. This box clears it by
+$0.165218$. Across the 36 boxes the largest recorded upper bound
+is $0.884580$, on $1.353907\le a\le1.382813$,
+$0.178125\le\rho\le0.189583$. The smallest margin certified by
+these totals is therefore $0.005420$. These margins measure slack
+in the integral estimates on this annulus. The formal rows and their
+common subdivision are included in the supplement~\cite{formal}.
 
 \section{Covering the possible marks}\label{sec:close}
 
-In median coordinates a violation in any degree $n\ge300$ would have $a<9/4$ and $\rho>1/6$. For $300\le n\le1001$ it would also have $a>1/5$. Appendix~\ref{app:bounds} derives these restrictions and identifies the rational tests they require. In particular the derivative modulus must initially decrease along the segment, since $(\log|F|)'(0)=-am\Rea\mu$.
+Suppose the mark violates the first-moment bound. We follow it through
+the proof in the lowest degree range, $300\le n\le400$. Large radii
+are excluded by estimates on the exterior of the median disk. Small
+radii are excluded by comparing $P$ and $P'$ near the median.
+When the real drift is small, a quadratic bound on the factors of $F$
+gives decay along the segment. Appendix~\ref{app:cuts} gives these
+three exclusions. They leave
+\[
+     1/5<a<9/4,\qquad \rho>1/6 .
+\]
+The sign matters. The initial logarithmic slope is
+$(\log|F|)'(0)=-\rho Y$, so the product starts by decreasing. How
+long that decrease controls the integral depends on $a$ and $\rho$.
 
-In the inner interval $1/5\le a\le19/50$, a useful freedom is to stop the integral at $T<1$. Put $w=a(1-T)$. The first two terms of the truncated version of \eqref{eq:id} combine \emph{before} taking absolute values. The resulting necessary inequality is
+\paragraph{Near the median.}
+For $1/5\le a\le19/50$ we can stop the integral at $T<1$. Put $w=a(1-T)$. The first two terms of the truncated version of \eqref{eq:id} combine \emph{before} taking absolute values. The resulting necessary inequality is
 \begin{equation}\label{eq:partial}
  1\le\frac{|P'(w)-m\mu P(w)|}{nD}
                 +a^2\int_0^T tG(t)\,dt .
 \end{equation}
-This follows from $aP'(a)\int_0^T F=-P(w)$ and $F(T)=P'(w)/P'(a)$. Stopping early shortens the integral at the cost of moving the two boundary values away from the median. Estimating their combination preserves cancellation. The mass $Y=a^2W$ occurs both as a prefactor and in an exponential. On a parameter interval, a term $Y e^{-cY}$ with $c>0$ is largest at an endpoint or at $Y=1/c$. Maximizing this one function avoids combining a large prefactor with the slow decay belonging to a different value of $Y$. The inner certificates use these two observations, together with bounds on $D^{-1}$, to put the right side of \eqref{eq:partial} strictly below one. They exclude the whole inner interval for $\rho\ge1/6$ in degrees $300$ through $1001$.
+This follows from $aP'(a)\int_0^T F=-P(w)$ and $F(T)=P'(w)/P'(a)$.
+Moving $T$ towards zero shortens the integral and moves $w$ farther
+from the median, where the bound on $P$ is weaker. A single choice of
+$T$ on a box must pay for both effects. In the integrand the mass $Y$
+appears in terms of the form $Y e^{-cY}$. For $c>0$ the maximum
+on a mass interval occurs at an endpoint or at $1/c$. Keeping this
+dependence can be decisive. The worked example in
+Appendix~\ref{app:cuts} has just $96$ millionths to spare with the
+stored bounds. A direct Cauchy estimate there shows how much of that
+apparent tightness comes from the allowance for the boundary term.
+The truncated estimates exclude $1/5\le a\le19/50$ for $\rho\ge1/6$
+through degree $1001$.
+
+\paragraph{Farther from the median.}
+For $a\ge19/50$ the real drift determines which estimate to use.
+If $\rho\ge7/20$, the first bound of \eqref{eq:gauss} has exponent
+$-Yt(\rho-t/2)$. It gives decay as long as $t<2\rho$.
+The high-drift tests can exploit that initial interval in the stopped
+identity by bounding $|F(T)|$, $m|\mu P(w)|/(nD)$, and the integral to $T$
+on the same box. A box may also be empty since
+$(\Rea\mu)^2\le s$ requires $\rho^2a^2s\le1$.
+
+For $1/6\le\rho\le7/20$, one needs more information where this
+exponent changes sign. On the two short radius intervals up to $1/2$,
+the mean-distance inequality in Appendix~\ref{app:cuts} gives
+$s\ge(9/10)^2$ up to $2/5$ and $s\ge(43/50)^2$ from $2/5$ to
+$1/2$. These bounds narrow the mass interval in the stopped identity.
+From $1/2$ to $53/40$ the estimates also keep the angular second moment
+$j=W^{-1}\sum_k(\Im q_k)^2$. The identity
+$\Rea\sum_k q_k^2=W(1-2j)$ retains information lost in the bound
+$|\sum_k q_k^2|\le W$. The boxes track $(a,s,\rho,m,j)$ and compare
+the boundary terms and the deleted-product integral with one.
+Farther out, the chord estimate \eqref{eq:decay} suffices throughout
+the remaining annulus, as the 36-box computation shows.
 
 \begin{table}[!htb]
 \centering\small
@@ -311,9 +457,9 @@ This follows from $aP'(a)\int_0^T F=-P(w)$ and $F(T)=P'(w)/P'(a)$. Stopping earl
 Marked radius $a$ & Reciprocal ratio $\rho$ & Estimate used\\
 \midrule
 $[1/5,19/50]$    & $\rho\ge1/6$ & Truncated identity \eqref{eq:partial}\\
-$[19/50,9/4]$    & $\rho\ge7/20$ & High real drift\\
-$[19/50,2/5]$, $[2/5,1/2]$ & $[1/6,7/20]$ & Short-interval product estimates\\
-$[1/2,53/40]$    & $[1/6,7/20]$ & Bounds for the deleted products\\
+$[19/50,9/4]$    & $\rho\ge7/20$ & Initial decay and a stopping time\\
+$[19/50,2/5]$, $[2/5,1/2]$ & $[1/6,7/20]$ & Lower bounds on $s$ in \eqref{eq:partial}\\
+$[1/2,53/40]$    & $[1/6,7/20]$ & Angular second moment and product bounds\\
 $[53/40,9/4]$    & $[1/6,7/20]$ & \eqref{eq:floor}--\eqref{eq:decay} and quadrature\\
 \bottomrule
 \end{tabular}
@@ -321,13 +467,27 @@ $[53/40,9/4]$    & $[1/6,7/20]$ & \eqref{eq:floor}--\eqref{eq:decay} and quadrat
 \end{table}
 
 \begin{proof}[Completion of the proofs]
-For $300\le n\le400$, Table~\ref{tab:cases} exhausts $1/5<a<9/4$, $\rho>1/6$. The precise finite inequalities for the middle three rows are supplied by the high-drift and middle-drift certificates in \cite{formal}. For $401\le n\le1000$, the outer bounds already give $a<2/5$. The inner exclusion applies up to $19/50$, and the middle- and high-drift bounds meet on the remaining interval $[19/50,2/5]$.
+For $300\le n\le400$, take any mark that survived the preliminary
+exclusions. If $a\le19/50$ the first row of Table~\ref{tab:cases}
+excludes it. For larger $a$, the second row covers $\rho\ge7/20$.
+At smaller $\rho$ the last three rows cover contiguous radius
+intervals all the way to $9/4$. Shared endpoints belong to both
+neighboring intervals. This exhausts the possible marks.
+For $401\le n\le1000$, the outer bounds already give $a<2/5$.
+The same inner exclusion applies up to $19/50$, and the middle-
+and high-drift bounds meet on $[19/50,2/5]$.
 
-For $1001\le n\le6000$, start with the bound $a>21/200$, which \code{EndpointBridgeRadius105} proves for every normalized violation with $n\ge300$. Since $\rho>1/6$, the four inner-radius certificates with degree intervals
+For $1001\le n\le6000$, start with the bound $a>21/200$ derived in
+Appendix~\ref{app:cuts}. Since $\rho>1/6$, the four inner-radius
+certificates with degree intervals
 \[
  [1001,1501],\quad [1501,2001],\quad [2001,3501],\quad [3501,4001]
 \]
-each exclude the full closed interval $21/200\le a\le19/50$. The fifth, for $4001\le n\le6001$, starts even lower, at $1/10$, and also reaches $19/50$. These are the five \code{EndpointInnerRatio} modules numbered by the lower value of $m=n-1$ in each degree interval~\cite{formal}. Thus every $a\le19/50$ is accounted for, including $a\le1/5$. For $a>19/50$ the middle- and high-drift certificates meet at $\rho=7/20$.
+each exclude $21/200\le a\le19/50$ using segment estimates on
+subintervals of radius and drift. The fifth, for $4001\le n\le6001$, starts at
+$1/10$ and also reaches $19/50$. Thus every $a\le19/50$ is
+accounted for, including $a\le1/5$. For $a>19/50$ the middle-
+and high-drift certificates meet at $\rho=7/20$.
 
 For $n\ge6001$ the middle- and high-drift estimates together rule out $\rho\ge1/6$. The reduction has three bounded degree ranges before the final estimates, valid for every $n\ge30001$. Appendix~\ref{app:tail} gives the division and the estimates for this last range. This contradicts $\rho>1/6$. Monotonicity gives Theorem~\ref{th:end} for all $p\ge1$ and supplies the remaining degrees of Theorem~\ref{th:all}.
 \end{proof}
@@ -363,12 +523,42 @@ Lean also proves the two base cases at $p=1$. In \code{Analytic}, \code{degreeBo
 
 The finite $17/10$ estimates adapt tests from the earlier checkpoint~\cite{checkpoint}. Degrees $4$--$23$ are assembled in \code{SeventeenTenthsAssembly} and $24$--$37$ in \code{MiddlePanelsRange}. Degrees $38$--$99$ use \code{SeventeenTenthsFinite} and $100$--$299$ use \code{SeventeenTenthsVerified}. Above this finite range the proof given here invokes Theorem~\ref{th:end}. The declaration \code{polynomial\_seventeenTenths} predates the first-moment assembly and reaches the same conclusion using the earlier $17/10$ estimate in those degrees.
 
-For Theorem~\ref{th:end}, the degree-300 proof joins the result from degree 401 to Table~\ref{tab:cases}. Each numerical exclusion proves both that its boxes cover the stated parameter set and that the bound on each box applies to the polynomial. The supplement indexes the corresponding modules by row of the table.
+For Theorem~\ref{th:end}, each finite exclusion has two parts. First,
+the analytic inequalities bound the terms of the identity for every
+configuration in a closed box. Second, rational comparisons verify
+the numerical bounds and joins of adjacent boxes. For example, to
+enclose $e^{-v}$ for $v\ge0$ in the outer annulus, use
+$e^{-v/1024}\le(1+v/1024)^{-1}$, round upwards to a multiple of
+$10^{-8}$, and square ten times, rounding upwards after each square.
+The final panel contributions are rounded upwards in units of $10^{-6}$.
+Thus rounding can make an exclusion fail by enlarging the upper
+bound. A successful strict inequality applies throughout its box.
+
+The following source locations reproduce the examples.
+For the outer annulus see the
+\proofsource{EndpointOuterChordGrid}{panel formula},
+\proofsource{EndpointOuterChordRows7}{five partial sums}, and
+\proofsource{EndpointOuterChordCover}{coverage of all 36 boxes}.
+For the small-radius example see the
+\proofsource{EndpointInnerLowBank/FifthMassFlat00}{first box and its two bounds}
+and the \proofsource{EndpointFifthThrough1001}{one-fifth radius conclusion}.
+For the large-degree example see the
+\proofsource{EndpointBridgeGaussianPrice}{integral estimate} and
+\proofsource{EndpointBridgeMiddle6000}{substitution of the box endpoints}.
+The \proofsource{EndpointDegree300}{degree-300 assembly} joins
+Table~\ref{tab:cases} to the result from degree 401~\cite{formal}.
 
 The general curvature formula~\eqref{eq:curvature} has a separate Lean proof. The project uses the release candidate Lean~4.34.0-rc2, as specified in \code{lean-toolchain}. Its Lake manifest fixes the revisions of mathlib and Zhang's quadratic formalization~\cite{ZhangLean}. The transitive axiom audit of each public theorem and of the curvature formula returns only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The archive includes the transcripts and a script that reproduces the region counts in Section~\ref{sec:centroid}.
 
 \appendix
 \section{Estimates used in the exclusions}\label{app:bounds}
+
+The first estimate belongs to the centroid argument of
+Section~\ref{sec:centroid}. In median coordinates we need three
+different conclusions: enough reciprocal mass for product decay,
+enough radial dispersion to control $P(0)$, and restrictions on the
+remaining radius and drift. The last subsection uses those conclusions
+to pass from bounded degree intervals to all larger degrees.
 
 \subsection{The quadratic moment when the product is large}
 In centroid coordinates suppose $M\ge1/2$. Set $x_i=|z_i|^{19/13}$ and $k=26/19$, so that $x_i^k=|z_i|^2$. Lemma~\ref{lem:center} and the power-mean inequality give $\sum_i x_i\le n$, while $\prod_i x_i\ge2^{-19/13}$. For $L(x)=x-1-\log x$ this gives
@@ -381,7 +571,7 @@ Since $L$ is increasing on $[1,\infty)$, every $x_i<4$. Put $H(x)=x^k-1-k(x-1)$.
        \le(97/100)(19/13)\log2<1 .
 \]
 
-\subsection{The lower bound for the reciprocal mass}
+\subsection{The lower bound for the reciprocal mass}\label{app:mass}
 Put $A=\sqrt{7/m}$. We show why a violation must have $a>A$ and
 $a^2ms>7$. For $0\le b\le A$, consider the $m$ unmarked sites with
 sum of moduli $n-b$. Suppose their projected median directions have sum
@@ -464,7 +654,8 @@ The smaller radii also use bounds on $D$ to sharpen the real drift.
 The assembly in \code{EndpointLowSignedCertificates} therefore gives
 $\omega>as/4$ on the entire interval $0<a\le6$~\cite{formal}.
 
-\subsection{Where the radius and drift cutoffs come from}
+\subsection{Where the radius and drift cutoffs come from}\label{app:cuts}
+\paragraph{The outer radius.}
 For $a\ge6$, the exterior argument separates $m/a\ge350$, where a
 sector estimate gives a critical point at distance at most one,
 from $m/a<350$. In the second case $(n/a,1/a)$ lies in a bounded
@@ -479,7 +670,36 @@ the uniform outer-annulus estimate applies. These are the two
 assemblies \code{EndpointArchiveExterior300} and
 \code{EndpointOuterAnnulus300}~\cite{formal}.
 
-At the other end, on $a\le1/10$ the bounded-degree test uses
+We record the pointwise calculation behind the mass input in
+Section~\ref{sec:median}. For $a>1$ choose $\gamma\ge1$ with
+$\gamma a(a-1)\ge a+1$. Then
+\begin{equation}\label{eq:outermass}
+       m\le aW+\bigl((\gamma+1)a-1\bigr)R .
+\end{equation}
+Indeed, fix $t=|q_j|\in(0,1)$ and $x=\Rea q_j/t$. It suffices to
+prove $E=at^2+((\gamma+1)a-1)tx+\gamma|\zeta_j|-(\gamma+1)\ge0$
+and sum, using $\sum_j|\zeta_j|\le m$. Since
+$|\zeta_j|=(a^2+t^{-2}-2ax/t)^{1/2}$ is concave in $x$, the minimum
+of $E$ occurs at an endpoint of $[-1,1]$. At $x=-1$,
+$tE=(1-t)(\gamma-t)(at+1)\ge0$. At $x=1$ the two possibilities are
+\[
+ tE=\begin{cases}
+ (at-1)(t^2+(\gamma+1)t+\gamma), &at\ge1,\\
+ (1-at)(\gamma-(\gamma+1)t-t^2), &at\le1 .
+ \end{cases}
+\]
+In the second line $t\le1/a$ and
+$\gamma-(\gamma+1)/a-1/a^2\ge0$ by the choice of $\gamma$.
+On the worked box take $\gamma=1.581$. Its radius endpoints satisfy
+$1.581(2.01875)(2.01875-1)>2.25+1$. Since $R=\rho aW$,
+\eqref{eq:outermass} gives
+\[
+ W\ge\frac{299}{2.25+(2.581\cdot2.25-1)\cdot .35\cdot2.25}
+      >(7.038)^2 .
+\]
+
+\paragraph{The small radii.}
+On $a\le1/10$ the bounded-degree test uses
 $X=ma^2$ and $I=m^{-1}\sum_j(\Im q_j)^2$. The remaining rectangle
 is $16\le X\le200$, $9/40\le I\le1$: a scalar bound gives $X>16$,
 and $X\le200$ follows from $m\le20000$. A Gaussian sector estimate
@@ -502,11 +722,61 @@ The remaining intervals $[0.12,0.14]$, $[0.14,0.16]$,
 $[0.16,0.20]$ use \eqref{eq:partial}. After the moderate-drift
 exclusion the coordinates satisfy $1/6\le\rho\le3/4$ and
 $0\le D^{-1}\le1$. On the first interval a mass bound also forces
-$n\ge663$. Subdivision in these coordinates keeps the boundary
-term and integral in the same parameter range and yields $a>1/5$
-through degree $1001$ (\code{EndpointFifthThrough1001}).
+$n\ge663$. We give the mass estimate and one of the tighter
+comparisons to illustrate how these intervals are excluded.
 
-Finally suppose $\rho\le1/6$. With $1/10<a<9/4$ already known, the
+Write $v=m^{-1}\sum_j|q_j|$, so $v^2\le s$. The two inequalities
+$1-a\Rea q_j\le|\zeta_j|\,|q_j|$ and
+$1-a|q_j|\le|\zeta_j|$ follow from $\zeta_jq_j=aq_j-1$ and
+$|q_j|\le1$ (for the second, multiply $1\le(a+|\zeta_j|)|q_j|$
+out). Hence
+\[
+ (1-|q_j|)(1-a|q_j|)\le|\zeta_j|-(1-a\Rea q_j).
+\]
+Average, use $\E_\zeta|\zeta|\le1$, and apply convexity of
+$y\mapsto(1-y)(1-ay)$. This gives
+$(1-v)(1-av)\le a\Rea\mu=\rho a^2s$. In particular, if
+$a\le A$, $\rho\le U$, $0<h<1$, $Ah\le1$, and
+\begin{equation}\label{eq:trial-floor}
+       UA^2h^2<(1-h)(1-Ah),
+\end{equation}
+then $s\ge h^2$. Indeed $s<h^2$ would give $v<h$, forcing the
+opposite inequality. This explains the two moment bounds used in
+Section~\ref{sec:close}: take $U=7/20$ and $(A,h)=(2/5,9/10)$
+or $(1/2,43/50)$.
+
+Consider now the box
+\[
+ .16\le a\le .20,\quad 300\le n\le1001,\quad
+ 1/6\le\rho\le .3125,\quad 0\le D^{-1}\le .0009 .
+\]
+Here \eqref{eq:trial-floor} with $h=.984$ gives $s\ge.968$.
+Stop at $T=20/32$. In units of $10^{-6}$, the integral to
+$16/32$ costs at most $826168$ and the next four panels at most
+$59136$. For the boundary value, the disk about $w=a(1-T)$ of
+radius $.035a$ lies inside $|z|\le6/25$, since
+$.2(1-T+.035)=.082$. The signed derivative estimate on that disk,
+including the factor $D^{-1}$, gives at most $.1146$ for the first
+term of \eqref{eq:partial}. Thus a violation would require
+\[
+     1\le .114600+.826168+.059136=.999904 .
+\]
+Rounding the two bounds $.114600$ and $.885304$ to three decimal
+places would lose the strict comparison. The stored boundary allowance
+is conservative here. Indeed, on the same circle Proposition~\ref{prop:median}
+gives $|P|\le\exp(1001(.082)^2/2)<30$. Use Cauchy's estimate for
+$P'(w)$ and $|\mu|\le1$. The whole boundary term is at most
+\[
+   .0009\cdot30\left(1+\frac{1}{300\cdot .035\cdot .16}\right)<.044 .
+\]
+Even this simpler calculation leaves more than $.070$ of slack when
+combined with the recorded integral. Other boxes choose their own
+stopping point and disk. Joining their closed intervals in
+$a,n,\rho,D^{-1}$ excludes the three small annuli and proves
+$a>1/5$ through degree $1001$.
+
+\paragraph{Small real drift.}
+Suppose $\rho\le1/6$. With $1/10<a<9/4$ already known, the
 four radius bands meet at $7/25,2/5,3/2$. The first uses small-radius
 Gaussian and signed integral estimates. The next two use 159 and 283
 indexed cells, respectively. Their variables include $\sqrt W$, $R/\sqrt W$ and
@@ -520,14 +790,15 @@ $\rho\le1/6$ (\code{EndpointModerateFrom300})~\cite{formal}.
 
 Write $m=n-1$. A violation has $1/10<a<6$, $\omega>as/4$ and
 $\rho>1/6$. The last division is at $\rho=7/20$.
-The proofs for $m\ge6000$ first cover
+The estimates for $m\ge6000$ first cover
 $6000\le m<10000$, $10000\le m<15000$ and $15000\le m<30000$.
 On these three ranges the smaller radii use interpolation of $\log|F|$
 or the chord estimate, the middle ratios use Gaussian bounds for the
 deleted products, and the larger ratios use the primitive stopped short
-of the median. The two modules \code{EndpointBridgeMiddle6000} and
-\code{EndpointBridgeHigh6000} give the subdivisions and their rational
-inequalities~\cite{formal}.
+of the median. In the middle range two bounds trade places along the
+segment. The lower bound on $\rho$ controls the initial decrease.
+Its upper bound controls where a Gaussian estimate starts to decay.
+We derive the comparison on one box before giving the uniform bounds.
 
 For example, in the first degree range take $.30\le a\le .33$ and
 $.21\le\rho\le .286$. The moment bounds give $as\ge .27$,
@@ -535,15 +806,53 @@ $a^2s\ge .081$ and $s\ge .90$. In particular $Y\ge486$.
 Proposition~\ref{prop:median} bounds the derivative term by $.10$,
 and the radial product and $D^{-1}\le s^{m/2}$ bound the other boundary
 term by $.01$. Thus $I=a^2\int_0^1tG(t)\,dt$ must be at least $.89$.
-Split the integral at $t=B=.669$, and put $k=.21$,
-$c=(1-B)k^2/[2(1-k)]$ and $H=5B/(B-2\cdot .286)$. The estimates
-for the initial and final parts in \code{EndpointBridgeGaussianPrice} give
+Let $k=.21$, $U=.286$ be the two bounds on $\rho$, and split at
+$t=B=.669$. In the distance coordinate $u=at$, put $r=ka$, $d=kas$
+and $L(u)=m^{-1}\sum_j|1-uq_j|$. For $0\le u\le r$, the mean
+square of the factors is
+\[
+  1-2u\Rea\mu+u^2s\le1-ud,\qquad L(u)\le1-ud/2 .
+\]
+For $r\le u\le Ba$, convexity interpolates $L(r)\le1-rd/2$ and
+$L(a)\le1$, giving $L(u)\le1-(a-u)rd/[2(a-r)]$.
+In particular the deficit at $Ba$ is at least $g=c a^2s$, where
+$c=(1-B)k^2/[2(1-k)]$.
+
+Maclaurin's inequality and $|q_j|\le1$ give
+$G(u/a)\le m L(u)^{m-1}$. Integrate the two powers just obtained
+against $u\,du$. On $[0,r]$ extend the linear bound up to its zero
+at $2/d$ to get $4/((m+1)d^2)$. On $[r,Ba]$ bound $u$ by $a$ and
+integrate the power of the second linear function. This gives at most
+$2a(a-r)(1-g)^m/(rd)$. In particular the two parts together cost at most
+\begin{equation}\label{eq:initial-price}
+    \frac{4}{m(kas)^2}+\frac{2}{k^2s}\,e^{-(m-1)c a^2s}.
+\end{equation}
+
+On $[Ba,a]$, $R\le UaW$ gives
+$u^2W-2uR\ge(1-2U/B)u^2W$. This is the reason to choose $B>2U$.
+For $a\le1/2$ one has
+\[
+ G(u/a)\le3W\exp\bigl(-(u^2W-2uR)/5\bigr).
+\]
+Indeed $f_j=|1-uq_j|$ lies in $[1/2,3/2]$, where
+$f_j\le\exp(f_j-1-(f_j-1)^2/5)$ follows from
+$\log y\le y-1$ at $y=\sqrt{f_j}$ and $(1+\sqrt{f_j})^2\le5$.
+Sum the exponents using $L(u)\le1$ and
+$\sum_j(f_j^2-1)=u^2W-2uR$. Omitting one exponent costs a factor
+less than $3$. With $H=5B/(B-2U)$, the final integral is therefore
+at most $(3H/2)e^{-B^2Y/H}$, by integrating $3uW e^{-u^2W/H}$.
+Inserting the lower bounds on $m,as,a^2s,s$ now gives
 \[
  I\le\frac{4}{6000(.27k)^2}
     +\frac{2 e^{-5999c\cdot .081}}{.90 k^2}
-    +\frac{3H}{2}e^{-6000\cdot .081 B^2/H}<.88 .
+    +\frac{3H}{2}e^{-486 B^2/H}
+     < .208+.566+.095=.869 .
 \]
-This excludes the box. We now take $m\ge30000$.
+The bound $.869$ contradicts the required $.89$. For the last two
+numerical comparisons it suffices to use $e^x\ge\sum_{j=0}^{20}x^j/j!$
+at each positive exponent. Increasing $B$ improves the final
+Gaussian exponent but decreases $c$ in \eqref{eq:initial-price}.
+The same choice need not work on the neighboring box.
 
 \paragraph{Inner radii.}
 Suppose $m\ge30000$ and $1/10\le a\le1/5$. Applying the scalar
@@ -589,34 +898,62 @@ $I\le .74/.86$ and $I\le .71/.80$, both less than $.94$.
 \paragraph{Outer radii.}
 For $1/5\le a\le6$ the moment bounds give $as\ge1/7$ and
 $a^2s\ge .036$, so $Y\ge1080$ throughout the unbounded range.
-For $1/6\le\rho\le7/20$, put $u=at$ and split $I$ at $u=Ba$.
-The chord estimate controls the first part; the final part is bounded by
-$\int_{Ba}^a3uW e^{-u^2 W/H}\,du\le(3H/2)e^{-B^2Y/H}$.
-Four choices of $(B,H)$ suffice: $(.60,42)$ for $\rho\le.20$;
-$(.72,63)$ and $(.85,80)$ for $a\le.50$, $\rho\ge.20$ on either
-side of $\rho=.28$; and $(.80,112)$ for $a\ge.50$, $\rho\ge.20$.
-In each case $B^2Y\ge7H$ (for $a\ge.50$ use
-$a^2s\ge a^2/(1+a)^2\ge1/9$). The final integral is at most $.168$.
-The corresponding bounds for the first parts are $.44,.32,.25,.75$.
-The full product is bounded by $1/380$ and $M$ by $1/50$ in these
-cases. Even the largest sum $1/380+1/50+.75+.168$ is below one.
+For $1/6\le\rho\le7/20$ split again at $u=Ba$. Now $a$ may be as
+large as six, so $0\le f_j\le7$. The same square-root inequality
+works with denominator $14$, since $(1+\sqrt7)^2<14$. Omitting one
+factor costs at most $e^{15/14}<3$. If $\rho\le U$, the tail argument
+above works with any $H$ such that
+\[
+        B>2U,\qquad H\ge\frac{14B}{B-2U}.
+\]
+The following choices also ensure $B^2Y/H\ge7$. The last column
+bounds the integral on $0\le u\le Ba$ by the two chord integrals of
+\eqref{eq:initial-price}.
+\[
+\begin{array}{@{}cc|rr|c@{}}
+ a&\rho & B&H&\text{initial integral, at most}\\ \hline
+ {[1/5,6]} &[1/6,.20]  &.60&42 &.24+.20=.44\\
+ {[1/5,.50]}&[.20,.28] &.72&63 &.17+.15=.32\\
+ {[1/5,.50]}&[.28,.35] &.85&80 &.11+.14=.25\\
+ {[.50,6]}  &[.20,.35] &.80&112&.17+.58=.75
+\end{array}
+\]
+For example, in the first row $14B/(B-2U)=42$ and
+$.60^2\cdot1080>7\cdot42$. The last row needs the stronger
+bound $a^2s\ge a^2/(1+a)^2\ge1/9$. Since $H\le112$ and
+$e^{-7}<1/1000$, the final integral in every row is at most
+$3\cdot112/(2\cdot1000)=.168$. The full product is at most
+$1/380$ and $M\le1/50$. The largest of the four totals is
+$1/380+1/50+.75+.168<.941$, leaving more than $.059$.
 
 For $\rho\ge7/20$ put $d=\min(1/4,7as/20)$, $r=d/s$.
 Stop at $w=\varepsilon$, taking $\varepsilon=1/10$ for $s\le4/5$
-and $\varepsilon=as/20$ otherwise. The shifted primitive then requires
+and $\varepsilon=as/20$ otherwise. These choices keep the polynomial
+term $m|\mu P(\varepsilon)|/(nD)$ below $1/2$. In the first case,
+arithmetic--geometric mean gives $|P(\varepsilon)|\le(1+\varepsilon)^n$
+and $D^{-1}\le s^{m/2}$, with $(1+\varepsilon)\sqrt{s}<.99$.
+In the second case put $\eta=as/4$. Since
+$as\le a\E_j|q_j|\le1+\E_j|1-aq_j|\le2$, we have
+$\varepsilon\le1/10$. The shifted median bound gives
+$|P(\varepsilon)|\le\exp(n(2\varepsilon^2-\eta^2/8))$ since
+$\omega\ge\eta$ \cite{formal}.
+Here $\eta=5\varepsilon$ and $n\eta^2\ge30000/28^2>32$, so the
+exponent is less than $-1$. At least half of the identity must
+therefore come from the derivative and the integral. Applying the
+same chord through $r$ up to $u=a-\varepsilon$ gives
 \[
  (1-g)^m+\frac{2a^2s}{d^2}(1-g)^{m-1}+\frac4{md^2}\ge\frac12,
  \qquad g=\frac{\varepsilon rd}{2(a-r)} .
 \]
 Here $0\le g\le1$ and $d\ge1/20$. Bounding the powers by
 $e^{-(m-1)g}$ gives respective upper bounds $1/50,2/5,3/50$
-for the three terms in the displayed expression. Their sum is below
-$1/2$. The constants for the two outer cases are checked in
-\code{EndpointCompactRatioMid150} and \code{EndpointCompactRatioHigh150}
-in~\cite{formal}. Only lower bounds for $m$ enter the exponential decay
-and the $1/m$ term, so these estimates cover every $m\ge30000$.
+for the three terms in the displayed expression. Their sum is $.48$,
+below the required half. Increasing $m$ strengthens the exponential
+decay and decreases $4/(md^2)$. This is how the final estimates cover
+every $m\ge30000$ with a single lower bound on the degree.
 
-\begin{thebibliography}{9}
+\clearpage
+\begin{thebibliography}{10}
 \small\raggedright
 \bibitem{BF}
 L.~Bouthat and S.~Fallat, A proof of Borcea's quadratic variance conjecture, 2026. \href{https://arxiv.org/abs/2610.12499}{arXiv:2610.12499}.
@@ -637,6 +974,9 @@ R.~Pereira, Differentiators and the geometry of polynomials,
 \emph{Borcea variance conjecture, verified continuation}, computational proof checkpoint, section \emph{All degrees at $33/20$}. The archive is identified by its SHA-256 digest in the provenance notes accompanying~\cite{formal}.
 \bibitem{formal}
 Yi Taifeng, \emph{Lean sources for Borcea's variance conjecture below the quadratic exponent}, electronic supplement to this article, 2026. Archive \href{https://github.com/TaifengYi/borcea-variance/blob/main/paper/borcea-variance-lean.zip}{\code{borcea-variance-lean.zip}}.
+\bibitem{Tao}
+T.~Tao, \emph{A digestion of the proof of Sendov's conjecture},
+August 12, 2026. \href{https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/}{Author's exposition}.
 \bibitem{Zhang}
 T.~Zhang, Borcea's $2$-variance conjecture, 2026. \href{https://arxiv.org/abs/2610.02035}{arXiv:2610.02035}.
 \bibitem{ZhangLean}
