@@ -9,6 +9,7 @@
 \setlength{\headheight}{12pt}
 \setlength{\headsep}{18pt}
 \setlength{\footskip}{29pt}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{proposition}[lemma]{Proposition}
@@ -136,7 +137,15 @@ Here is a finite-degree calculation showing what to do when the bound for $k$ al
 \]
 The inequality is Jensen's applied to squared distances, using $\sum_i z_i=0$. For $M\ge1/2$ one has the additional bound $U\le1+1/n$ \cite{formal}. It comes from applying the convex deficit $x-1-\log x$ to $x_i=|z_i|^{19/13}$. Their sum is at most $n$ by Lemma~\ref{lem:center}, and their product is at least $2^{-19/13}$. Thus a large product restricts the radial dispersion. For $n=19$, $M\ge1/2$ and $a\le1/2$, these bounds give $19D\le(11/8)^9<19$, contradicting $D>1$. This excludes a whole region without resolving the angles of any of its points.
 
-The finite calculations may assume $U\ge1$. If $0<U<1$ and the zero moduli differ, dilation by $1/\sqrt U$ makes $U=1$ and increases the critical distances. The strict power-mean inequality at the centroid keeps the $17/10$-moment below one. Equal moduli give a centered cocircular configuration, for which the marked bound already holds~\cite{formal}. The calculations then organize the remaining configurations by $(a,|\mu|,s,M)$. Bounds on single zero or critical-point contributions supply extra information when their averages alone are insufficient. One such identity, obtained by writing $P(z)=(z-a)Q(z)$, is
+The finite calculations may assume $U\ge1$. If $0<U<1$ and the zero moduli differ, dilation by $1/\sqrt U$ makes $U=1$ and increases the critical distances. The strict power-mean inequality at the centroid keeps the $17/10$-moment below one.
+
+If all zeros have modulus $r>0$, their centroid is still zero. For every trial center $c$,
+\[
+  r^2=\bigl|\E_z[(z-c)\overline z]\bigr|\le r\,\E_z|z-c|.
+\]
+The power-mean inequality gives $\sigma_p(P)\ge r$ for $p\ge1$, and $c=0$ attains equality. After scaling by $1/r$, the desired bound is precisely Sendov's theorem for zeros on the unit circle, proved by Goodman, Rahman and Ratti~\cite{GRR} and recalled in~\cite[\S1]{KPPSS}. Lean proves the critical-point bound directly for a marked zero on the boundary of a disk containing all the zeros~\cite{formal}. If $r=0$, every zero is already critical.
+
+The remaining configurations are organized by $(a,|\mu|,s,M)$. Bounds on individual contributions give information that their averages can lose. For instance, writing $P(z)=(z-a)Q(z)$ gives
 \[
  m\mu=\frac{P''(a)}{P'(a)}
       =2\frac{Q'(a)}{Q(a)}=2\sum_{i=2}^n(a-z_i)^{-1}.
@@ -249,7 +258,13 @@ $[53/40,9/4]$    & $[1/6,7/20]$ & \eqref{eq:floor}--\eqref{eq:decay} and quadrat
 \begin{proof}[Completion of the proofs]
 For $300\le n\le400$, Table~\ref{tab:cases} exhausts $1/5<a<9/4$, $\rho>1/6$. The precise finite inequalities for the middle three rows are supplied by the high-drift and middle-drift certificates in \cite{formal}. For $401\le n\le1000$, the outer bounds already give $a<2/5$. The inner exclusion applies up to $19/50$, and the middle- and high-drift bounds meet on the remaining interval $[19/50,2/5]$.
 
-Above this range the proof uses estimates uniform in the degree. At $n\ge6001$ the outer and large-drift bounds imply $\Rea\mu<as/6$ (\code{EndpointPositiveReduction}), in contradiction with $\rho>1/6$. For $1001\le n\le6000$ the intervening certificates use the same division at $a=19/50$ and $\rho=7/20$, with bounds uniform on each degree interval. The successive unbounded statements begin at $4001$, $3501$, $2001$, $1501$ and $1001$ \cite{formal}. Thus every degree in Theorem~\ref{th:end} is covered. Monotonicity gives all $p\ge1$ there and completes Theorem~\ref{th:all} in the degrees left over from Section~\ref{sec:centroid}.
+For $1001\le n\le6000$, start with the bound $a>21/200$, which \code{EndpointBridgeRadius105} proves for every normalized violation with $n\ge300$. Since $\rho>1/6$, the four inner-radius certificates with degree intervals
+\[
+ [1001,1501],\quad [1501,2001],\quad [2001,3501],\quad [3501,4001]
+\]
+each exclude the full closed interval $21/200\le a\le19/50$. The fifth, for $4001\le n\le6001$, starts even lower, at $1/10$, and also reaches $19/50$. These are the five \code{EndpointInnerRatio} modules numbered by the lower value of $m=n-1$ in each degree interval~\cite{formal}. Thus every $a\le19/50$ is accounted for, including $a\le1/5$. For $a>19/50$ the middle- and high-drift certificates meet at $\rho=7/20$.
+
+For $n\ge6001$, \code{EndpointPositiveReduction} gives $\Rea\mu<as/6$ from the outer and large-drift bounds. This contradicts $\rho>1/6$ and completes the first-moment proof. Monotonicity gives Theorem~\ref{th:end} for all $p\ge1$ and supplies the remaining degrees of Theorem~\ref{th:all}.
 \end{proof}
 
 \section{Formal verification}\label{sec:verify}
@@ -261,16 +276,21 @@ Theorem~\ref{th:all} & \code{Borcea.polynomial\_seventeenTenths}\\
 Theorem~\ref{th:end} & \code{Borcea.polynomial\_endpoint\_from300}
 \end{tabular}
 \end{center}
-Both use the infimum over all complex centers and the multiset of roots. The finite $17/10$ estimates adapt tests from the earlier computational checkpoint~\cite{checkpoint}. The relevant degree assemblies are \code{SeventeenTenthsAssembly}, \code{MiddlePanelsRange}, \code{SeventeenTenthsFinite} and \code{SeventeenTenthsVerified}, respectively, for the four finite ranges in Section~\ref{sec:centroid}. The independent all-degree proof at $17/10$ also includes its own uniform argument from degree $300$.
+Both use the infimum over all complex centers and the multiset of roots. Lean proves the base cases at $p=1$. In \code{Analytic}, \code{degreeBound\_two\_endpoint} follows from the midpoint formula. In \code{Cubic}, a disk lemma for apolar quadratics gives \code{degreeBound\_three\_endpoint} for every cubic, including those with repeated zeros. The all-degree assembly applies monotonicity to both theorems.
+
+The finite $17/10$ estimates adapt tests from the earlier checkpoint~\cite{checkpoint}. Degrees $4$--$23$ are assembled in \code{SeventeenTenthsAssembly} and $24$--$37$ in \code{MiddlePanelsRange}. Degrees $38$--$99$ use \code{SeventeenTenthsFinite} and $100$--$299$ use \code{SeventeenTenthsVerified}. The all-degree proof at $17/10$ has its own uniform argument from degree $300$.
 
 For Theorem~\ref{th:end}, the degree-300 proof joins the result from degree 401 to Table~\ref{tab:cases}. Each numerical exclusion proves both that its boxes cover the stated parameter set and that the bound on each box applies to the polynomial. The supplement indexes the corresponding modules by row of the table.
 
 The calculation \eqref{eq:curvature} is checked separately in \code{CenterTransferCurvature}. The project pins Lean~4.34.0-rc2, mathlib and Zhang's quadratic formalization~\cite{ZhangLean}. The transitive axiom audit for both public theorems returns only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The source archive includes the dependency manifest, \code{Audit.lean}, and the audit transcript.
 
+\clearpage
 \begin{thebibliography}{9}
 \small\raggedright
 \bibitem{BF}
 L.~Bouthat and S.~Fallat, A proof of Borcea's quadratic variance conjecture, 2026. \href{https://arxiv.org/abs/2610.12499}{arXiv:2610.12499}.
+\bibitem{GRR}
+A.~W.~Goodman, Q.~I.~Rahman and J.~S.~Ratti, On the zeros of a polynomial and its derivative, \emph{Proc. Amer. Math. Soc.} \textbf{21} (1969), no.~2, 273--274. \href{https://doi.org/10.2307/2036982}{doi:10.2307/2036982}.
 \bibitem{KPPSS}
 D.~Khavinson, R.~Pereira, M.~Putinar, E.~B.~Saff and S.~Shimorin,
 Borcea's variance conjectures on the critical points of polynomials,
