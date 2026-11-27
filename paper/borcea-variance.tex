@@ -28,7 +28,7 @@
 \noindent\textbf{AI disclosure.} I used GPT-5.6 Sol and GPT-6.2 Astra for substantial assistance with proof development, Lean formalization and writing. My setup gave the models access to Visual Studio Code, Wolfram Alpha and Exa. I verified the manuscript and take responsibility for its contents.
 
 \begin{abstract}
-Let $\sigma_p(P)$ be the least $p$th mean distance of the zeros of a complex polynomial $P$ from a common center. We prove that each zero lies within $\sigma_p(P)$ of a critical point for $p\ge17/10$ in every degree $n\ge2$, and for $p\ge1$ in every degree $n\ge300$. For polynomials with at most three distinct zeros, we prove the first-moment bound in every degree by a weighted form of the cubic apolarity argument. The constant one is sharp in each degree. For general polynomials our two proofs integrate the derivative along the segment from a prescribed zero to the center. At $p=17/10$ we can take the centroid because a moment about a trial center controls the $11/7$-moment about the centroid with constant one. At $p=1$ we instead use the balance of directions at a geometric median to bound the polynomial on a disk about that median. Rational interval certificates complete the two segment arguments. All three theorems have been verified in Lean~4.
+Let $\sigma_p(P)$ be the least $p$th mean distance of the zeros of a complex polynomial $P$ from a common center. We prove that each zero lies within $\sigma_p(P)$ of a critical point for $p\ge17/10$ in every degree $n\ge2$, and for $p\ge1$ in every degree $n\ge300$. For polynomials with at most three distinct zeros, a short pen-and-paper proof gives the first-moment bound in every degree by adapting the cubic apolarity argument to arbitrary multiplicities. The constant one is sharp in each degree. For general polynomials our two proofs integrate the derivative along the segment from a prescribed zero to the center. At $p=17/10$ we can take the centroid because a moment about a trial center controls the $11/7$-moment about the centroid with constant one. At $p=1$ we instead use the balance of directions at a geometric median to bound the polynomial on a disk about that median. Rational interval certificates complete the two segment arguments. All three theorems have been verified in Lean~4.
 \end{abstract}
 \section{The distance from a prescribed zero}\label{sec:intro}
 
@@ -110,7 +110,7 @@ Table~\ref{tab:map} shows how the degree ranges in Theorems~\ref{th:all} and~\re
 Degree $n$ & Region to exclude & How the proof closes\\
 \midrule
 $2,3$ & All marked zeros, $p=1$ &
-Midpoint formula or the cubic theorem (\S\ref{sec:intro}).\\[3pt]
+At most three distinct zeros (Theorem~\ref{th:three}, Appendix~\ref{app:three}).\\[3pt]
 $4$--$299$ & Centroid, $p=17/10$.\newline
 Box in $(a,|\mu|,s,M)$. &
 Moment transfer, then a finite subdivision checked at every leaf
@@ -395,8 +395,8 @@ contradicts \eqref{eq:id}.
 Induction from the leaves to the root now excludes every point of the
 initial box. The checked trees contain $1\,499\,404$ terminal regions.
 Appendix~\ref{sec:verify} gives the count by degree and the sources
-for the inequalities and the coverage checks. With the degree-two and
-cubic base cases, this proves Theorem~\ref{th:all} for $n<300$.
+for the inequalities and the coverage checks. Theorem~\ref{th:three}
+covers $n=2,3$, completing the proof of Theorem~\ref{th:all} for $n<300$.
 
 \section{Excluding a counterexample at the median}\label{sec:close}
 
@@ -606,13 +606,13 @@ It follows that $a>b_0>0$.
 
 For $a>b_0$ we apply the estimate to these other sites after scaling them by $b_0/a$.
 If $a=n$, all these sites are zero and their scaled product of distances
-to $b_0$ is $b_0^m<n$. For $a<n$, first enlarge them by
-$\tau=(n-b_0)/(n-a)\ge1$ so that their moduli sum to $n-b_0$.
-For each $|v|=1$ the sites $v\tau z_j$ still have projected directions
-of sum in $[-1,1]$, since the entire median configuration can be rotated
-and dilated. The preceding estimate at $b=b_0$ therefore bounds
-$|\prod_{j\ne i}(b_0-v\tau z_j)|$ on the unit circle.
-The maximum modulus principle gives the same bound at $v=b_0/(a\tau)$.
+to $b_0$ is $b_0^m<n$. For $a<n$, let $v$ run over the circle
+$|v|=(n-b_0)/(n-a)\ge1$. The moduli of the sites $vz_j$, $j\ne i$,
+sum to $n-b_0$. Their projected directions still sum to a number in
+$[-1,1]$, since the entire median configuration can be rotated and
+dilated. The preceding estimate at $b=b_0$ bounds
+$|\prod_{j\ne i}(b_0-vz_j)|$ on this circle. Since $b_0/a<1$, the
+maximum modulus principle gives the same bound at $v=b_0/a$.
 In both cases $(b_0/a)^m nD<n$. The arithmetic--geometric mean inequality
 gives $(b_0/a)^m<D^{-1}\le s^{m/2}$. Squaring and taking the $m$th root
 gives $7=m b_0^2<ma^2s$.
@@ -685,13 +685,13 @@ $\gamma a(a-1)\ge a+1$. Then
        m\le aW+\bigl((\gamma+1)a-1\bigr)R .
 \end{equation}
 Fix $t=|q_j|\in(0,1)$ and $x=\Rea q_j/t$. It suffices to
-prove $E=at^2+((\gamma+1)a-1)tx+\gamma|\zeta_j|-(\gamma+1)\ge0$
+prove $J(x)=at^2+((\gamma+1)a-1)tx+\gamma|\zeta_j|-(\gamma+1)\ge0$
 and sum, using $\sum_j|\zeta_j|\le m$. Since
 $|\zeta_j|=(a^2+t^{-2}-2ax/t)^{1/2}$ is concave in $x$, the minimum
-of $E$ occurs at an endpoint of $[-1,1]$. At $x=-1$,
-$tE=(1-t)(\gamma-t)(at+1)\ge0$. At $x=1$ the two possibilities are
+of $J$ occurs at an endpoint of $[-1,1]$. At $x=-1$,
+$tJ(-1)=(1-t)(\gamma-t)(at+1)\ge0$. At $x=1$ the two possibilities are
 \[
- tE=\begin{cases}
+ tJ(1)=\begin{cases}
  (at-1)(t^2+(\gamma+1)t+\gamma), &at\ge1,\\
  (1-at)(\gamma-(\gamma+1)t-t^2), &at\le1 .
  \end{cases}
@@ -759,37 +759,37 @@ makes $Y=ma^2s$ grow linearly with $m$. The use of this fact
 depends on how far along the segment the integral extends.
 
 \paragraph{Intermediate drift.}
-Take $0<\rho_-\le\rho\le\rho_+\le7/20$, and write
+Take $0<\underline{\rho}\le\rho\le\overline{\rho}\le7/20$, and write
 $L(u)=m^{-1}\sum_j|1-uq_j|$ for $0\le u\le a$.
-The initial slope controls $L$ up to $u_0=\rho_-a$.
+The initial slope controls $L$ up to $u_0=\underline{\rho}a$.
 For $u\le u_0$, the mean square of the factors is at most
-$1-u\rho_-as$, so $L(u)\le1-u\rho_-as/2$.
+$1-u\underline{\rho}as$, so $L(u)\le1-u\underline{\rho}as/2$.
 From $u_0$ to $a$, interpolate this bound at $u_0$ with $L(a)\le1$
-by convexity. If $\rho_-<T<1$, the resulting deficit $1-L(Ta)$
+by convexity. If $\underline{\rho}<T<1$, the resulting deficit $1-L(Ta)$
 is at least $\beta a^2s$, with
-$\beta=(1-T)\rho_-^2/[2(1-\rho_-)]$.
+$\beta=(1-T)\underline{\rho}^2/[2(1-\underline{\rho})]$.
 Maclaurin's inequality gives $G(u/a)\le mL(u)^{m-1}$.
 Integrating the two linear bounds, raised to the power $m-1$,
 against $m\,u\,du$ gives
 \[
  \int_0^{Ta}uG(u/a)\,du
- \le \frac{4}{m(\rho_-as)^2}
-     +\frac{2}{\rho_-^2s}\exp\!\bigl(-(m-1)\beta a^2s\bigr).
+ \le \frac{4}{m(\underline{\rho}as)^2}
+     +\frac{2}{\underline{\rho}^2s}\exp\!\bigl(-(m-1)\beta a^2s\bigr).
 \]
 For the first term one may extend the linear bound up to its zero.
 For the second, bound $u$ by $a$ and integrate the power of the chord.
 
 The other end of the segment has a different source of decay.
-If $T>2\rho_+$, then for $u\ge Ta$,
+If $T>2\overline{\rho}$, then for $u\ge Ta$,
 \[
- u^2W-2uR\ge(1-2\rho_+/T)u^2W .
+ u^2W-2uR\ge(1-2\overline{\rho}/T)u^2W .
 \]
 For $a\le6$ the factors $f_j=|1-uq_j|$ lie in $[0,7]$ and
 $f_j\le\exp(f_j-1-(f_j-1)^2/14)$, by $\log y\le y-1$ at
 $y=\sqrt{f_j}$. Since $\sum_j f_j\le m$ and
 $\sum_j(f_j^2-1)=u^2W-2uR$, summing these exponents and deleting one
 factor gives $G(u/a)\le3W\exp(-(u^2W-2uR)/14)$.
-Writing $H=14T/(T-2\rho_+)$, we obtain a tail bound of
+Writing $H=14T/(T-2\overline{\rho})$, we obtain a tail bound of
 $(3H/2)e^{-T^2Y/H}$. Taking $T$ larger improves the tail exponent
 but weakens the initial deficit $\beta$. This is why the certificate
 chooses the split separately on each drift interval.
@@ -839,19 +839,17 @@ In Lean, \code{P.roots} is a multiset, so its sum counts roots with
 multiplicity. The infimum is over all complex centers and the
 exponent $p^{-1}$ is the reciprocal $1/p$. Exhibiting such a $w$
 is equivalent to the minimum-distance conclusion, since $P'$ has a
-finite nonempty set of zeros. The declarations can be compared with
-the \proofsource{SeventeenTenthsAll}{all-degree source} and
-\proofsource{EndpointAllP}{degree-300 source}.
-For Theorem~\ref{th:three},
-\proofsource{ThreeSites}{\code{Borcea.polynomial\_three\_sites}}
-adds the hypothesis \code{P.roots.toFinset.card}~$\le3$ and assumes
-$n\ge2$, $p\ge1$. Passing to a set counts distinct zeros only in that
-hypothesis.
+finite nonempty set of zeros. In Theorem~\ref{th:three}, the hypothesis
+\code{P.roots.toFinset.card}~$\le3$ counts distinct zeros, while
+the mean still counts them with multiplicity.
+
+The three statements below, in namespace \code{Borcea}, appear in
+\proofsource{SeventeenTenthsAll}{\code{SeventeenTenthsAll}},
+\proofsource{EndpointAllP}{\code{EndpointAllP}} and
+\proofsource{ThreeSites}{\code{ThreeSites}}, in theorem order.
 
 \noindent\begin{minipage}{\linewidth}
-The following declarations in the namespace \code{Borcea} prove
-Theorems~\ref{th:all} and~\ref{th:end}.
-
+\setlength{\topsep}{2pt}
 {\footnotesize\begin{alltt}
 theorem polynomial_seventeenTenths \symbol{123}p : \(\mathbb{R}\)\symbol{125} (hp : 17/10 \(\le\) p)
     \symbol{123}P : Polynomial \(\mathbb{C}\)\symbol{125} (hn : 2 \(\le\) P.natDegree) \symbol{123}a : \(\mathbb{C}\)\symbol{125} (ha : P.IsRoot a) :
@@ -866,6 +864,14 @@ theorem polynomial_endpoint_from300 \symbol{123}p : \(\mathbb{R}\)\symbol{125} (
     \(\exists\) w : \(\mathbb{C}\), P.derivative.IsRoot w \(\wedge\) dist a w \(\le\) \(\mathop{\sqcap}\) c : \(\mathbb{C}\),
       ((P.roots.map (fun b => dist b c ^ p)).sum / (P.natDegree : \(\mathbb{R}\))) ^ p\textsuperscript{\(-1\)} :=
   polynomial_endpoint_from_cutoff hp hn ha
+\end{alltt}}
+
+{\footnotesize\begin{alltt}
+theorem polynomial_three_sites \symbol{123}P : Polynomial \(\mathbb{C}\)\symbol{125} (hn : 2 \(\le\) P.natDegree)
+    (hsites : P.roots.toFinset.card \(\le\) 3) \symbol{123}p : \(\mathbb{R}\)\symbol{125} (hp : 1 \(\le\) p) \symbol{123}a : \(\mathbb{C}\)\symbol{125} (ha : P.IsRoot a) :
+    \(\exists\) w : \(\mathbb{C}\), P.derivative.IsRoot w \(\wedge\)
+      dist a w \(\le\) \(\mathop{\sqcap}\) c : \(\mathbb{C}\),
+        ((P.roots.map (fun b => dist b c ^ p)).sum / (P.natDegree : \(\mathbb{R}\))) ^ p\textsuperscript{\(-1\)}
 \end{alltt}}
 \end{minipage}
 
@@ -947,10 +953,11 @@ distance coordinate $x=at\sqrt W$. Take panels of width $1/4$ up
 to $x=16$, then one final panel up to $46$, which exceeds $a\sqrt W$.
 With the exact endpoints and $X_0$ from Section~\ref{sec:close},
 put $u_*=\min(a_+,x_+/X_0)$ and $g_*=\rho_-a_-X_0$ on $[x_-,x_+]$.
-The chord bound for $G/W$ is $(9/2)e^{-E}$, where
+The chord bound on this panel is
 \[
- E=\frac{(1/2-\rho_+)x_-^2}{1+u_*}
-   +\frac{g_*x_-}{(1+u_*)^2}\max\{0,1-u_*/a_-\}.
+ \frac{G}{W}\le\frac92\exp\!\left(
+ -\frac{(1/2-\rho_+)x_-^2}{1+u_*}
+ -\frac{g_*x_-}{(1+u_*)^2}\max\{0,1-u_*/a_-\}\right).
 \]
 If $g_*x_-\ge x_+^2/2$, also take the minimum with
 $(33/20)e^{-g_*x_-+x_+^2/2}$. For either exponential $e^{-y}$,
@@ -963,7 +970,13 @@ rational upper bounds on their sums. The
 \proofsource{EndpointOuterChordCover}{cover of all 36 boxes} give the
 two bounds quoted in the text.
 
-A separate file, \code{CenterTransferCurvature.lean}, proves \eqref{eq:curvature}. The project uses the release candidate Lean~4.34.0-rc2, as specified in \code{lean-toolchain}. Its Lake manifest fixes the revisions of mathlib and Zhang's quadratic formalization~\cite{ZhangLean}. Lean reports only \code{propext}, \code{Classical.choice} and \code{Quot.sound} for the three polynomial theorems and the curvature formula. The archive includes the audits of the two degree ranges and the curvature formula, as well as a script that reproduces the region counts above. To check the third statement, import \code{Borcea.ThreeSites} and evaluate \code{\#print axioms Borcea.polynomial\_three\_sites}.
+The project uses Lean~4.34.0-rc2. Its Lake manifest pins mathlib and
+Zhang's quadratic formalization~\cite{ZhangLean}. The three theorems
+and \eqref{eq:curvature} (\code{CenterTransferCurvature.lean}) use only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}. The archive
+includes the audits for Theorems~\ref{th:all} and~\ref{th:end} and for
+\eqref{eq:curvature}. For Theorem~\ref{th:three}, import \code{Borcea.ThreeSites}
+and run \code{\#print axioms Borcea.polynomial\_three\_sites}.
 
 \section{The first moment for three distinct zeros}\label{app:three}
 
@@ -1017,7 +1030,7 @@ over $d$ proves the result.
 L.~Bouthat and S.~Fallat, A proof of Borcea's quadratic variance conjecture, 2026. \href{https://arxiv.org/abs/2610.12499}{arXiv:2610.12499}.
 \bibitem{Chalebgwa}
 T.~P.~Chalebgwa, Sendov's conjecture: a note on a paper of D\'egot,
-\emph{Anal. Math.} \textbf{46} (2020), 447--463.
+\emph{Anal. Math.} \textbf{46} (2020), no.~3, 447--463.
 \href{https://doi.org/10.1007/s10476-020-0050-x}{doi:10.1007/s10476-020-0050-x}.
 \bibitem{Degot}
 J.~D\'egot, Sendov conjecture for high degree polynomials,
