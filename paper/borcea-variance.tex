@@ -253,7 +253,11 @@ energy bound on each interval. The counts omit subsidiary arithmetic
 and quadrature inside a leaf. The degree assemblies are given in
 Section~\ref{sec:verify}.
 
-This proves Theorem~\ref{th:all} below degree $300$. Theorem~\ref{th:end} will supply the remaining degrees.
+This proves Theorem~\ref{th:all} below degree $300$. In higher degrees
+Theorem~\ref{th:end} applies because $p\ge17/10$ implies $p\ge1$.
+Section~\ref{sec:verify} gives the Lean proof
+of this reduction and describes the independent centroid argument
+used by the named library theorem.
 
 \section{What the geometric median controls}\label{sec:median}
 
@@ -485,8 +489,17 @@ certificates with degree intervals
 \]
 each exclude $21/200\le a\le19/50$ using segment estimates on
 subintervals of radius and drift. The fifth, for $4001\le n\le6001$, starts at
-$1/10$ and also reaches $19/50$. Thus every $a\le19/50$ is
-accounted for, including $a\le1/5$. For $a>19/50$ the middle-
+$1/10$ and also reaches $19/50$. The difficulty near the lower end is
+that the decay is governed by $Y=ma^2s$: even a thousand critical
+points can give a modest value of $Y$ when $a$ is close to $0.1$.
+For example, on $.105\le a\le .11$ and $1000\le m\le1500$ one has
+$11.025\le ma^2\le18.15$. The first two intervals for $ma^2$,
+$[11.025,12.80625]$ and $[12.80625,14.5875]$, use stopping times
+$5/16$ and $10/24$, respectively. The stronger decay in the second
+interval allows integration farther towards the median, where the
+boundary term in \eqref{eq:partial} is easier to bound. This is one
+reason to retain the degree in the subdivision.
+For $a>19/50$ the middle-
 and high-drift certificates meet at $\rho=7/20$.
 
 For $n\ge6001$ the middle- and high-drift estimates together rule out $\rho\ge1/6$. The reduction has three bounded degree ranges before the final estimates, valid for every $n\ge30001$. Appendix~\ref{app:tail} gives the division and the estimates for this last range. This contradicts $\rho>1/6$. Monotonicity gives Theorem~\ref{th:end} for all $p\ge1$ and supplies the remaining degrees of Theorem~\ref{th:all}.
@@ -521,7 +534,46 @@ In the last two declarations \code{P.roots} is the multiset of complex zeros wit
 
 Lean also proves the two base cases at $p=1$. In \code{Analytic}, \code{degreeBound\_two\_endpoint} follows from the midpoint formula. In \code{Cubic}, a disk lemma for apolar quadratics gives \code{degreeBound\_three\_endpoint} for every cubic, including those with repeated zeros. Monotonicity then gives both cases at $p=17/10$.
 
-The finite $17/10$ estimates adapt tests from the earlier checkpoint~\cite{checkpoint}. Degrees $4$--$23$ are assembled in \code{SeventeenTenthsAssembly} and $24$--$37$ in \code{MiddlePanelsRange}. Degrees $38$--$99$ use \code{SeventeenTenthsFinite} and $100$--$299$ use \code{SeventeenTenthsVerified}. Above this finite range the proof given here invokes Theorem~\ref{th:end}. The declaration \code{polynomial\_seventeenTenths} predates the first-moment assembly and reaches the same conclusion using the earlier $17/10$ estimate in those degrees.
+The finite $17/10$ estimates adapt tests from the earlier exponent
+register described in the supplement's provenance notes~\cite{formal}.
+Degrees $4$--$23$ are assembled in \code{SeventeenTenthsAssembly}
+and $24$--$37$ in \code{MiddlePanelsRange}. Degrees $38$--$99$ use
+\code{SeventeenTenthsFinite} and $100$--$299$ use
+\code{SeventeenTenthsVerified}.
+
+\paragraph{The two proofs above degree 299.}
+In the paper, Theorem~\ref{th:end} supplies every higher degree.
+The reduction on indexed root families uses the imports
+\code{Borcea.EndpointAllP} and \code{Borcea.ExponentRange} with
+the namespace \code{Borcea} open.
+The hypothesis \code{low} is precisely the finite result proved in
+Section~\ref{sec:centroid}, together with the two base cases. The two
+branches use, respectively, Theorem~\ref{th:end} and monotonicity
+from $17/10$. The polynomial statement then follows by enumerating
+the roots with multiplicity, as in the public declaration.
+\begin{alltt}\footnotesize
+example (low : \(\forall\) n : \(\mathbb{N}\), 2 \(\le\) n \(\to\) n < 300 \(\to\) DegreeBound n (17/10)) :
+    SeventeenTenthsRange := by
+  intro n p hn hp
+  by_cases h : 300 \(\le\) n
+  \(\cdot\) exact degreeBound_endpoint_from_cutoff h (by linarith)
+  \(\cdot\) exact (low n hn (by omega)).mono (by norm_num) hp
+\end{alltt}
+
+The earlier declaration \code{polynomial\_seventeenTenths} also has
+a proof entirely in centroid coordinates. For $n\ge300$ the normalized
+trial moment at $17/10$ bounds the trial moment at $33/20$ by the
+power-mean inequality. The resulting exterior estimate forces $a<4$.
+For $a\le3/16$ the proof bounds the segment integral using the
+deficit $1-m^{-1}\sum_j|1-aq_j|$ on 48 radius intervals. For
+$3/16\le a\le4$ it uses two subdivision trees. When $M=|P(0)|\ge1/2$,
+the quadratic-moment estimate of Appendix~\ref{app:bounds} applies.
+On the other tree the boundary term benefits directly from $M\le1/2$.
+Both trees work uniformly for $m\ge299$. Thus the centroid and median
+arguments give independent proofs in these higher degrees. The
+\proofsource{SeventeenTenthsFrom300}{centroid case split} and the
+\proofsource{EndpointAllP}{first-moment theorem} can be inspected
+separately~\cite{formal}.
 
 For Theorem~\ref{th:end}, each finite exclusion has two parts. First,
 the analytic inequalities bound the terms of the identity for every
@@ -778,10 +830,25 @@ $a>1/5$ through degree $1001$.
 \paragraph{Small real drift.}
 Suppose $\rho\le1/6$. With $1/10<a<9/4$ already known, the
 four radius bands meet at $7/25,2/5,3/2$. The first uses small-radius
-Gaussian and signed integral estimates. The next two use 159 and 283
-indexed cells, respectively. Their variables include $\sqrt W$, $R/\sqrt W$ and
-$\sum_j(\Im q_j)^2/W$, bounding either the deleted products directly
-or a weighted integral using their angular moment. The last band
+Gaussian and signed integral estimates. In the next two bands the
+initial slope $-\rho Y$ alone gives too little decay on part of the
+segment. The 159 cells for $7/25\le a\le2/5$ keep both
+$R/\sqrt W$ and $j=\sum_k(\Im q_k)^2/W$. Where a bound on the
+absolute deleted products is insufficient, a cell can use
+$\Rea\sum_k q_k^2=W(1-2j)$. An upper bound $j<1/2$ gives a positive
+real quadratic coefficient in the decaying Gaussian weight. The
+weighted identity then bounds the cubic remainder left after the
+linear and quadratic terms have been accounted for.
+
+The 283 cells for $2/5\le a\le3/2$ also have to accommodate marks on
+both sides of the unit circle. Above $a=1$, \eqref{eq:outermass}
+supplies an additional lower bound on $\sqrt W$. The smaller boundary
+terms raise the lower bound on the deleted-product integral. Under a
+violation, the direct test requires this
+integral to be at least $1-.012-.578/32$, compared with
+$1-.029-.578/13$ at the inner edge of the preceding band. Each
+cell either contradicts a moment bound, beats the applicable integral
+floor, or uses the weighted identity. The last band
 uses direct and weighted integral bounds for $m\le10000$ and the
 uniform moderate-drift estimate above that cutoff. This exhausts
 $\rho\le1/6$ (\code{EndpointModerateFrom300})~\cite{formal}.
@@ -795,10 +862,19 @@ $6000\le m<10000$, $10000\le m<15000$ and $15000\le m<30000$.
 On these three ranges the smaller radii use interpolation of $\log|F|$
 or the chord estimate, the middle ratios use Gaussian bounds for the
 deleted products, and the larger ratios use the primitive stopped short
-of the median. In the middle range two bounds trade places along the
-segment. The lower bound on $\rho$ controls the initial decrease.
-Its upper bound controls where a Gaussian estimate starts to decay.
-We derive the comparison on one box before giving the uniform bounds.
+of the median. To see why the three degree ranges have different
+estimates, consider the middle ratios. For $6000\le m<10000$ the
+initial part and the Gaussian tail together must fit below the integral
+floor. The example below shows the separate costs. For $10000\le m<15000$,
+the Gaussian boxes used beyond $a=.30$ exploit the sharper bound
+$as\ge4/25$. Hence $n(as/4)^2\ge16$, and radial dispersion gives
+$|P(0)|\le e^{-4}<1/50$. For $15000\le m<30000$, the same inequality
+already follows on $1/5\le a\le6$ from the common bound $as\ge1/7$,
+since $15000/28^2>16$. Thus the last family can use a single allowance
+for this boundary term while still choosing where to split the
+integral according to $\rho$. On a given box the lower bound for
+$\rho$ controls the initial decrease and the upper bound determines
+where the Gaussian tail decays.
 
 For example, in the first degree range take $.30\le a\le .33$ and
 $.21\le\rho\le .286$. The moment bounds give $as\ge .27$,
@@ -953,7 +1029,7 @@ decay and decreases $4/(md^2)$. This is how the final estimates cover
 every $m\ge30000$ with a single lower bound on the degree.
 
 \clearpage
-\begin{thebibliography}{10}
+\begin{thebibliography}{9}
 \small\raggedright
 \bibitem{BF}
 L.~Bouthat and S.~Fallat, A proof of Borcea's quadratic variance conjecture, 2026. \href{https://arxiv.org/abs/2610.12499}{arXiv:2610.12499}.
@@ -965,18 +1041,23 @@ Borcea's variance conjectures on the critical points of polynomials,
 in \emph{Notions of Positivity and the Geometry of Polynomials}, Trends in Mathematics, Springer Basel, 2011, 283--309. \href{https://doi.org/10.1007/978-3-0348-0142-3_16}{doi:10.1007/978-3-0348-0142-3\_16}.
 \bibitem{Mazur}
 L.~Mazur, \emph{A computer-assisted proof of Sendov's conjecture}, August 5, 2026.
-\href{https://www.proofatlas.ai/papers/sendov-conjecture/SENDOV_CONJECTURE_PROOF_AUGUST_5_2026.pdf}{Author's manuscript}.
+ProofAtlas. \url{https://www.proofatlas.ai/papers/sendov-conjecture/SENDOV_CONJECTURE_PROOF_AUGUST_5_2026.pdf}.
 \bibitem{Pereira}
 R.~Pereira, Differentiators and the geometry of polynomials,
 \emph{J. Math. Anal. Appl.} \textbf{285} (2003), no.~1, 336--348.
 \href{https://doi.org/10.1016/S0022-247X(03)00465-7}{doi:10.1016/S0022-247X(03)00465-7}.
-\bibitem{checkpoint}
-\emph{Borcea variance conjecture, verified continuation}, computational proof checkpoint, section \emph{All degrees at $33/20$}. The archive is identified by its SHA-256 digest in the provenance notes accompanying~\cite{formal}.
 \bibitem{formal}
-Yi Taifeng, \emph{Lean sources for Borcea's variance conjecture below the quadratic exponent}, electronic supplement to this article, 2026. Archive \href{https://github.com/TaifengYi/borcea-variance/blob/main/paper/borcea-variance-lean.zip}{\code{borcea-variance-lean.zip}}.
+Yi Taifeng, \emph{Lean sources for Borcea's variance conjecture below the quadratic exponent}, electronic supplement to this article, 2026.
+\url{https://github.com/TaifengYi/borcea-variance}, revision
+\code{71a72973be53}, archive
+\href{https://github.com/TaifengYi/borcea-variance/blob/71a72973be536e93604f8c22a7c80ca0ac53de41/paper/borcea-variance-lean.zip}{\code{borcea-variance-lean.zip}}.
+The enclosed \href{https://github.com/TaifengYi/borcea-variance/blob/71a72973be536e93604f8c22a7c80ca0ac53de41/MANUSCRIPT_DISCREPANCIES.md}{\code{MANUSCRIPT\_DISCREPANCIES.md}} identifies the earlier
+\emph{All degrees at $33/20$} register and records the corrections
+used in adapting its certificates.
 \bibitem{Tao}
 T.~Tao, \emph{A digestion of the proof of Sendov's conjecture},
-August 12, 2026. \href{https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/}{Author's exposition}.
+August 12, 2026. \emph{What's new}.
+\url{https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/}.
 \bibitem{Zhang}
 T.~Zhang, Borcea's $2$-variance conjecture, 2026. \href{https://arxiv.org/abs/2610.02035}{arXiv:2610.02035}.
 \bibitem{ZhangLean}
