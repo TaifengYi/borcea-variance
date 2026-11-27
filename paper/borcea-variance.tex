@@ -332,6 +332,8 @@ each exclude the full closed interval $21/200\le a\le19/50$. The fifth, for $400
 For $n\ge6001$ the middle- and high-drift estimates together rule out $\rho\ge1/6$. The reduction has three bounded degree ranges before the final estimates, valid for every $n\ge30001$. Appendix~\ref{app:tail} gives the division and the estimates for this last range. This contradicts $\rho>1/6$. Monotonicity gives Theorem~\ref{th:end} for all $p\ge1$ and supplies the remaining degrees of Theorem~\ref{th:all}.
 \end{proof}
 
+The cutoff $n=300$ is where the verified exclusions first cover every case in this proof. Individual estimates have different margins. The Cauchy estimate in the proof of Proposition~\ref{prop:median} gives $|F(1)|<\sqrt{e/n}<1/10$ already for $n\ge272$. For the other boundary term in \eqref{eq:id}, the proof of \eqref{eq:floor} uses the numerical inequality $e^{-n/32}<10^{-4}$, which holds at $n=295$ and fails at $n=294$. To lower the cutoff one must also control the integral for every marked radius and drift ratio left by the exclusions in the additional degrees.
+
 \section{Formal verification}\label{sec:verify}
 
 The following are the declarations in namespace \code{Borcea} in the companion sources~\cite{formal}. We reproduce the statement of each theorem up to the start of its proof and the complete definition of the variance on an indexed root family.
