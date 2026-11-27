@@ -1,11 +1,12 @@
 # Borcea variance bounds
 
-Let P be a complex polynomial of degree n, and let σ be the least pth mean distance of its zeros from a common complex center, counting multiplicity. Borcea's bound says that every zero of P lies within distance σ of a critical point. This project proves the bound in two ranges.
+Let P be a complex polynomial of degree n, and let σ be the least pth mean distance of its zeros from a common complex center, counting multiplicity. Borcea's bound says that every zero of P lies within distance σ of a critical point. This project proves the following cases.
 
 | Result | Degrees | Real exponents | Public Lean theorem |
 | --- | --- | --- | --- |
 | Theorem 1 | n ≥ 2 | p ≥ 17/10 | [`Borcea.polynomial_seventeenTenths`](Borcea/SeventeenTenthsAll.lean) |
 | Theorem 2 | n ≥ 300 | p ≥ 1 | [`Borcea.polynomial_endpoint_from300`](Borcea/EndpointAllP.lean) |
+| Theorem 3 (at most three distinct zeros) | n ≥ 2 | p ≥ 1 | [`Borcea.polynomial_three_sites`](Borcea/ThreeSites.lean) |
 
 **Borcea’s variance conjecture below the quadratic exponent** · [Read the paper (PDF)](paper/borcea-variance.pdf) · [LaTeX source](paper/borcea-variance.tex) · [Overleaf project](paper/borcea-variance-overleaf.zip) · [Lean supplement and audit logs (ZIP)](paper/borcea-variance-lean.zip)
 
@@ -27,6 +28,8 @@ lake env lean CenterTransferCurvature.lean
 ```
 
 The audit checks both degree and exponent ranges and the transitive axiom dependencies of 133,972 imported project theorems. Its allowlist contains `propext`, `Classical.choice` and `Quot.sound`. The last command separately checks the second derivative that explains the exponent 11/7 in the change of center. [Theorem audit](verification/ManuscriptAudit.log) · [Degree-300 kernel replay](verification/EndpointReplay300.log) · [Curvature proof](CenterTransferCurvature.lean)
+
+For Theorem 3, `lake env lean verification/ThreeSitesAudit.lean` prints the same three axioms. [Theorem 3 audit transcript](verification/ThreeSitesAudit.log)
 
 ## Provenance
 
