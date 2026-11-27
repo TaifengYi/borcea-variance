@@ -8,6 +8,13 @@ example : ∀ (n : ℕ) (p : ℝ), 2 ≤ n → (17 : ℝ) / 10 ≤ p → Borcea.
 
 example : Borcea.seventeenTenthsRemainingDegrees = ∅ := rfl
 
+example : Borcea.EndpointRangeFrom Borcea.endpointDegreeCutoff := Borcea.endpointRangeFrom_cutoff
+
+example : Borcea.EndpointRangeFrom 300 := Borcea.endpointRangeFrom_cutoff
+
+#print axioms Borcea.endpointRangeFrom_cutoff
+#print axioms Borcea.polynomial_endpoint_from_cutoff
+#print axioms Borcea.polynomial_endpoint_from300
 #print axioms Borcea.seventeenTenthsRange
 #print axioms Borcea.polynomial_seventeenTenths
 

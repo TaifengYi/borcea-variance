@@ -6,7 +6,7 @@ namespace Borcea
 
 open BorceaVariance
 
-private theorem centroid_factor_point (a : ℝ) (ha : 0≤a) (z : ℂ)
+theorem centroid_factor_point (a : ℝ) (ha : 0≤a) (z : ℂ)
     (hfar : 1≤‖(a:ℂ)-z‖) :
     let q := ((a:ℂ)-z)⁻¹
     a^2*‖q‖^2 ≤ 2*a*z.re + 4*a*‖z‖ + 2 - (4*a+2)*(‖z‖*‖q‖) := by

@@ -63,9 +63,10 @@ private theorem exterior_full_primitive_small {n : ℕ} (hn : 2 ≤ n) (z : Fin 
 
 /-- Multiplying the physical Gaussian integral by sqrt(W) recovers the
 standardized half-Gaussian in L=M/sqrt(W) and c=Q/W. -/
-private theorem sector_rescale (M Q : ℂ) {W : ℝ} (hW : 0<W) (hM : 0 ≤ M.re)
+theorem sector_rescale (M Q : ℂ) {W : ℝ} (hW : 0<W) (hM : 0 ≤ M.re)
     (hQ : (81/100)*W ≤ Q.re) (hN : ‖Q‖ ≤ W)
-    (sector : ∀ L c : ℂ, 0 ≤ L.re → (81/100:ℝ) ≤ c.re → ‖c‖ ≤ 1 →
+    (sector : ∀ L c : ℂ, L = M/(Real.sqrt W:ℂ) → c = Q/(W:ℂ) →
+      0 ≤ L.re → (81/100:ℝ) ≤ c.re → ‖c‖ ≤ 1 →
       (89/100:ℝ) ≤ (1+‖L‖)*‖∫ t : ℝ in Ioi 0,
         Complex.exp (-(t:ℂ)*L-((t^2/2:ℝ):ℂ)*c)‖) :
     (89/100:ℝ) ≤ (Real.sqrt W+‖M‖)*‖∫ u : ℝ in Ioi 0,
@@ -82,7 +83,7 @@ private theorem sector_rescale (M Q : ℂ) {W : ℝ} (hW : 0<W) (hM : 0 ≤ M.re
     dsimp only [C]; rw [Complex.div_ofReal_re,le_div_iff₀ hW]; exact hQ
   have hcn : ‖C‖≤1 := by
     dsimp only [C]; rw [norm_div,Complex.norm_real,Real.norm_of_nonneg hW.le,div_le_one hW]; exact hN
-  have hh := sector L C hl hcr hcn
+  have hh := sector L C rfl rfl hl hcr hcn
   have hscale := integral_comp_mul_left_Ioi' G 0 hv
   simp only [mul_zero,Complex.real_smul] at hscale
   have hp (u : ℝ) : G (v*u) = Complex.exp (-(u:ℂ)*M-((u^2/2:ℝ):ℂ)*Q) := by
@@ -97,14 +98,21 @@ private theorem sector_rescale (M Q : ℂ) {W : ℝ} (hW : 0<W) (hM : 0 ≤ M.re
     add_mul,one_mul,div_mul_cancel₀ _ hv.ne'] at hh
   exact hh
 
-/-- The whole radius-six high-ratio packet, including its positive- and
-low-drift branches, using the scalar half-Gaussian sector estimate. -/
-theorem exterior_radial_six_of_sector
-    (sector : ∀ L c : ℂ, 0 ≤ L.re → (81/100:ℝ) ≤ c.re → ‖c‖ ≤ 1 →
-      (89/100:ℝ) ≤ (1+‖L‖)*‖∫ t : ℝ in Ioi 0,
-        Complex.exp (-(t:ℂ)*L-((t^2/2:ℝ):ℂ)*c)‖)
+/-- The drift and quadratic coefficient in the standardized Gaussian at the mark. -/
+noncomputable def exteriorGaussianParameters {n : ℕ} (z : Fin n → ℂ) (a : ℝ) : ℂ × ℂ :=
+  let s := (rootPoly z).derivative.roots.map (fun w => ((a:ℂ)-w)⁻¹)
+  let W := (s.map (fun q => ‖q‖^2)).sum
+  (s.sum / (Real.sqrt W:ℂ), (s.map (fun q => q^2)).sum / (W:ℂ))
+
+/-- The exterior argument needs a Gaussian estimate only at the parameter
+pair determined by these roots. -/
+theorem exterior_radial_six_of_local_sector
     {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) (i : Fin n) {a : ℝ} (ha : 6 ≤ a)
-    (hmark : z i = (a:ℂ)) (hK : 350 ≤ ((n:ℝ)-1)/a) (ht : ∑ j, ‖z j‖ = n) :
+    (hmark : z i = (a:ℂ)) (hK : 350 ≤ ((n:ℝ)-1)/a) (ht : ∑ j, ‖z j‖ = n)
+    (sector : ∀ L c : ℂ, (L,c) = exteriorGaussianParameters z a →
+      0 ≤ L.re → (81/100:ℝ) ≤ c.re → ‖c‖ ≤ 1 →
+      (89/100:ℝ) ≤ (1+‖L‖)*‖∫ t : ℝ in Ioi 0,
+        Complex.exp (-(t:ℂ)*L-((t^2/2:ℝ):ℂ)*c)‖) :
     ∃ w : ℂ, (rootPoly z).derivative.eval w=0 ∧ dist (z i) w ≤ 1 := by
   classical
   by_contra! hnone
@@ -180,7 +188,8 @@ theorem exterior_radial_six_of_sector
   simp_rw [← heq] at hbt
   have hg := exterior_gaussian_tail M Q hw0 hp hQ hVW
   change V*‖∫ u : ℝ in Ioi h,F u‖ ≤ _ at hg
-  have hfull := sector_rescale M Q hWp hp hQ hQN sector
+  have hfull := sector_rescale M Q hWp hp hQ hQN
+    (fun L C hl hc => sector L C (by rw [hl,hc]; rfl))
   change _ ≤ V*‖∫ u : ℝ in Ioi 0,F u‖ at hfull
   have hB : Continuous B := continuous_family s
   have hF : Continuous F := by dsimp [F]; fun_prop
@@ -207,5 +216,16 @@ theorem exterior_radial_six_of_sector
   nlinarith only [hfull,mul_le_mul_of_nonneg_left htri hV0,hg,hloc,hphys,hbt,
     mul_le_mul_of_nonneg_right hVK (norm_nonneg (∫ u : ℝ in 0..a,B u)),
     mul_le_mul_of_nonneg_right hVK (norm_nonneg (∫ u : ℝ in h..a,B u))]
+
+/-- The whole radius-six high-ratio packet, including its positive- and
+low-drift branches, using the scalar half-Gaussian sector estimate. -/
+theorem exterior_radial_six_of_sector
+    (sector : ∀ L c : ℂ, 0 ≤ L.re → (81/100:ℝ) ≤ c.re → ‖c‖ ≤ 1 →
+      (89/100:ℝ) ≤ (1+‖L‖)*‖∫ t : ℝ in Ioi 0,
+        Complex.exp (-(t:ℂ)*L-((t^2/2:ℝ):ℂ)*c)‖)
+    {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) (i : Fin n) {a : ℝ} (ha : 6 ≤ a)
+    (hmark : z i = (a:ℂ)) (hK : 350 ≤ ((n:ℝ)-1)/a) (ht : ∑ j, ‖z j‖ = n) :
+    ∃ w : ℂ, (rootPoly z).derivative.eval w=0 ∧ dist (z i) w ≤ 1 :=
+  exterior_radial_six_of_local_sector hn z i ha hmark hK ht (fun L c _ => sector L c)
 
 end Borcea

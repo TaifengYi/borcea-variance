@@ -54,16 +54,17 @@ private lemma marked_exp_outer {a : ℝ} (ha : 6 ≤ a) : 2*Real.exp (1-a) ≤ 1
   rw [show 1-a = -(a-1) by ring,Real.exp_neg,← div_eq_mul_inv,div_le_iff₀ (Real.exp_pos _)]
   linarith
 
-/-- A marked root at a≥6 cannot have all critical distances larger than one
-when (n−1)/a≥350 and its real reciprocal drift is at least 1/40.
-Both the segment and all integrated critical factors come from the polynomial. -/
-theorem exterior_positive_drift {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) (i : Fin n) {a : ℝ}
-    (ha : 6 ≤ a) (hmark : z i = (a:ℂ)) (hK : 350 ≤ ((n:ℝ)-1)/a)
-    (hmean : ∑ j, ‖z j‖ = n)
-    (hdrift : (((n:ℝ)-1)/a)/40 ≤ ((rootPoly z).derivative.roots.map
-      (fun v => (((a:ℂ)-v)⁻¹).re)).sum) :
+/-- A weighted bound on each singly omitted integral excludes an exterior violation. -/
+theorem exterior_positive_of_omitted_bound_300 {n : ℕ} (hN : 300≤n) (z : Fin n → ℂ) (i : Fin n) {a : ℝ}
+    (ha : 6 ≤ a) (hmark : z i = (a:ℂ)) (hmean : ∑ j, ‖z j‖ = n)
+    (htest : (∀ w, (rootPoly z).derivative.eval w=0 → 1 ≤ dist (a:ℂ) w) →
+      ∀ w ∈ (rootPoly z).derivative.roots,
+      (((rootPoly z).derivative.roots.map (fun t => ‖((a:ℂ)-t)⁻¹‖^2)).sum) *
+        ‖∫ u : ℝ in 0..a,(u:ℂ)*(((rootPoly z).derivative.roots.erase w).map
+          (fun t => 1-(u:ℂ)/((a:ℂ)-t))).prod‖ ≤ 9831/10000) :
     ∃ w : ℂ, (rootPoly z).derivative.eval w = 0 ∧ dist (z i) w ≤ 1 := by
   classical
+  have hn : 2≤n := by omega
   by_contra! hnone
   have sep (w : ℂ) (hw : (rootPoly z).derivative.eval w = 0) : 1 ≤ dist (a:ℂ) w := by
     simpa [hmark] using (hnone w hw).le
@@ -104,24 +105,22 @@ theorem exterior_positive_drift {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) (i 
   have hmass : (∑ j, ‖q j‖^2) = C := hs (fun w => ‖((a:ℂ)-w)⁻¹‖^2)
   have hO (j : Fin m) : C*‖∫ u : ℝ in 0..a, J j u‖ ≤ 9831/10000 := by
     simp_rw [hjp]
-    exact exterior_phase_integral hn z ha hK hmean sep hdrift (v j) (hv j)
+    exact htest sep (v j) (hv j)
   have hterm : ‖∑ j, q j^2*(∫ u : ℝ in 0..a, J j u)‖ ≤ 9831/10000 := by
     apply (norm_sum_le _ _).trans
     simp only [norm_mul,norm_pow]
     apply (Finset.sum_le_sum (fun j _ => mul_le_mul_of_nonneg_left
       ((le_div_iff₀ hc).mpr (by simpa only [mul_comm C] using hO j)) (sq_nonneg ‖q j‖))).trans
     rw [← Finset.sum_mul,hmass,mul_div_cancel₀ _ hc.ne']
-  have h1 : (n:ℝ)-1 ≥ 2100 := by
-    have e := (le_div_iff₀ hap).mp hK; linarith
+  have h1 : (300:ℝ) ≤ n := by exact_mod_cast hN
   have hb : ‖V a‖ ≤ 1/1000 := by
     rw [hvp]
-    have h := (exterior_bulk_radial_six (by exact_mod_cast (show 1001≤(n:ℝ) by linarith))
-      z ha (by linarith : 3/2 ≤ a) le_rfl hmean sep).1
+    have h := (exterior_bulk_decay hn z ha (by linarith : 3/2 ≤ a) le_rfl hmean sep).1
     rw [div_self hap.ne',mul_one,neg_mul,Real.exp_neg,inv_eq_one_div] at h
     apply h.trans (one_div_le_one_div_of_le (by norm_num) _)
-    have hpow := Real.sum_le_exp_of_nonneg (x:=(50:ℝ)) (by norm_num) 3
+    have hpow := Real.sum_le_exp_of_nonneg (x:=(8:ℝ)) (by norm_num) 9
     norm_num [Finset.sum_range_succ,Nat.factorial] at hpow
-    exact (by linarith : (1000:ℝ)≤Real.exp 50).trans (Real.exp_le_exp.mpr (by linarith))
+    exact (by linarith : (1000:ℝ)≤Real.exp 8).trans (Real.exp_le_exp.mpr (by linarith))
   have hq (j : Fin m) : a*‖q j‖ ≤ 1+‖v j‖ := by
     let d := ‖(a:ℂ)-v j‖
     have hd : 1 ≤ d := by simpa only [dist_eq_norm] using sep (v j) (Polynomial.isRoot_of_mem_roots (hv j))
@@ -165,5 +164,30 @@ theorem exterior_positive_drift {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) (i 
   have htri := (norm_add_le (V a + (∑ j,q j)*(∫ u : ℝ in 0..a,V u))
     (∑ j,q j^2*(∫ u : ℝ in 0..a,J j u))).trans (add_le_add_left (norm_add_le _ _) _)
   linarith only [hn1,htri,hlinear,hb,hterm]
+
+theorem exterior_positive_of_omitted_bound {n : ℕ} (hN : 2101≤n) (z : Fin n → ℂ) (i : Fin n) {a : ℝ}
+    (ha : 6 ≤ a) (hmark : z i = (a:ℂ)) (hmean : ∑ j, ‖z j‖ = n)
+    (htest : (∀ w, (rootPoly z).derivative.eval w=0 → 1 ≤ dist (a:ℂ) w) →
+      ∀ w ∈ (rootPoly z).derivative.roots,
+      (((rootPoly z).derivative.roots.map (fun t => ‖((a:ℂ)-t)⁻¹‖^2)).sum) *
+        ‖∫ u : ℝ in 0..a,(u:ℂ)*(((rootPoly z).derivative.roots.erase w).map
+          (fun t => 1-(u:ℂ)/((a:ℂ)-t))).prod‖ ≤ 9831/10000) :
+    ∃ w : ℂ, (rootPoly z).derivative.eval w = 0 ∧ dist (z i) w ≤ 1 :=
+  exterior_positive_of_omitted_bound_300 (by omega) z i ha hmark hmean htest
+
+/-- A marked root at a≥6 cannot have all critical distances larger than one
+when (n−1)/a≥350 and its real reciprocal drift is at least 1/40.
+Both the segment and all integrated critical factors come from the polynomial. -/
+theorem exterior_positive_drift {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) (i : Fin n) {a : ℝ}
+    (ha : 6 ≤ a) (hmark : z i = (a:ℂ)) (hK : 350 ≤ ((n:ℝ)-1)/a)
+    (hmean : ∑ j, ‖z j‖ = n)
+    (hdrift : (((n:ℝ)-1)/a)/40 ≤ ((rootPoly z).derivative.roots.map
+      (fun v => (((a:ℂ)-v)⁻¹).re)).sum) :
+    ∃ w : ℂ, (rootPoly z).derivative.eval w = 0 ∧ dist (z i) w ≤ 1 := by
+  have hh := (le_div_iff₀ (by linarith : 0<a)).mp hK
+  have hN : 2101≤n := by exact_mod_cast (show (2101:ℝ)≤n by linarith)
+  apply exterior_positive_of_omitted_bound hN z i ha hmark hmean
+  intro sep w hw
+  exact exterior_phase_integral hn z ha hK hmean sep hdrift w hw
 
 end Borcea

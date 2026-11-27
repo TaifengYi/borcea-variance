@@ -1,6 +1,6 @@
 # Manuscript discrepancies
 
-The source of record for the two requested bounds is `Borcea_Lean/sources/Borcea_variance_proof_checkpoint.zip`, SHA-256 `b1ef968813c4e4a093af7bd128a310ad92dec18820e4369b84dd072e6aec8080`. Its extracted text is in `Borcea_Lean/modules/current`. The following notes identify edits for a publication draft.
+I used the archive `Borcea_variance_proof_checkpoint.zip` as source material for the two bounds. Its SHA-256 digest is `b1ef968813c4e4a093af7bd128a310ad92dec18820e4369b84dd072e6aec8080`. The section “All degrees at 33/20” in its `STATE.md` describes the earlier exponent register. I record below how I handled specific differences between the checkpoint and the formalization. Paths beginning with `modules/` or `Borcea_Lean/` refer to the historical source collection.
 
 ## Degree 149 at radii 5.4 to 6
 

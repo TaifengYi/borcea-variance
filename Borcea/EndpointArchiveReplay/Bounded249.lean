@@ -1,0 +1,26 @@
+import Borcea.EndpointArchiveLight
+
+namespace Borcea.ExteriorReplay.Bounded249
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+theorem l0 : Range (window 1362750000000 1431375000000 769230769 993589743 26 9) (17/2500) true 0 139 :=
+  (join (mid:=69) (join (mid:=34) (join (mid:=17) (join (mid:=8) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=25) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=51) (join (mid:=42) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=60) (fromList (by decide +kernel)) (fromList (by decide +kernel))))) (join (mid:=104) (join (mid:=86) (join (mid:=77) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=95) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=121) (join (mid:=112) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=130) (fromList (by decide +kernel)) (fromList (by decide +kernel))))))
+
+theorem l1 : Range (window 1362750000000 1397062500000 993589743 1217948718 28 9) (17/2500) true 0 134 :=
+  (join (mid:=67) (join (mid:=33) (join (mid:=16) (fromList (by decide +kernel)) (join (mid:=24) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=50) (join (mid:=41) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=58) (fromList (by decide +kernel)) (fromList (by decide +kernel))))) (join (mid:=100) (join (mid:=83) (fromList (by decide +kernel)) (join (mid:=91) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=117) (join (mid:=108) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=125) (fromList (by decide +kernel)) (fromList (by decide +kernel))))))
+
+theorem l2 : Range (window 1397062500000 1431375000000 993589743 1217948718 27 9) (17/2500) true 0 138 :=
+  (join (mid:=69) (join (mid:=34) (join (mid:=17) (join (mid:=8) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=25) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=51) (join (mid:=42) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=60) (fromList (by decide +kernel)) (fromList (by decide +kernel))))) (join (mid:=103) (join (mid:=86) (join (mid:=77) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=94) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=120) (join (mid:=111) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=129) (fromList (by decide +kernel)) (fromList (by decide +kernel))))))
+
+theorem l3 : Range (window 1431375000000 1500000000000 769230769 993589743 25 9) (17/2500) true 0 146 :=
+  (join (mid:=73) (join (mid:=36) (join (mid:=18) (join (mid:=9) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=27) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=54) (join (mid:=45) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=63) (fromList (by decide +kernel)) (fromList (by decide +kernel))))) (join (mid:=109) (join (mid:=91) (join (mid:=82) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=100) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=127) (join (mid:=118) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=136) (fromList (by decide +kernel)) (fromList (by decide +kernel))))))
+
+theorem l4 : Range (window 1431375000000 1465687500000 993589743 1217948718 27 9) (17/2500) true 0 141 :=
+  (join (mid:=70) (join (mid:=35) (join (mid:=17) (join (mid:=8) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=26) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=52) (join (mid:=43) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=61) (fromList (by decide +kernel)) (fromList (by decide +kernel))))) (join (mid:=105) (join (mid:=87) (join (mid:=78) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=96) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=123) (join (mid:=114) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=132) (fromList (by decide +kernel)) (fromList (by decide +kernel))))))
+
+theorem l5 : Range (window 1465687500000 1500000000000 993589743 1217948718 27 9) (17/2500) true 0 144 :=
+  (join (mid:=72) (join (mid:=36) (join (mid:=18) (join (mid:=9) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=27) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=54) (join (mid:=45) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=63) (fromList (by decide +kernel)) (fromList (by decide +kernel))))) (join (mid:=108) (join (mid:=90) (join (mid:=81) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=99) (fromList (by decide +kernel)) (fromList (by decide +kernel)))) (join (mid:=126) (join (mid:=117) (fromList (by decide +kernel)) (fromList (by decide +kernel))) (join (mid:=135) (fromList (by decide +kernel)) (fromList (by decide +kernel))))))
+
+end Borcea.ExteriorReplay.Bounded249

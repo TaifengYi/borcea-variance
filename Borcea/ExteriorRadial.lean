@@ -53,6 +53,44 @@ private lemma radial_secant_slopes {a u : ℝ} (ha : 6 ≤ a) (hu : 0 ≤ u) (hu
     nlinarith only [hlog1, mul_le_mul_of_nonneg_left hlog (sq_nonneg (1+u)),
       mul_le_mul_of_nonneg_right hsq hu, mul_le_mul_of_nonneg_right ha hu, hu]
 
+
+private lemma radial_secant_slopes_late {a u : ℝ} (ha : 6≤a) (hu : 3/2≤u) (hu' : u≤23/10) :
+    let L := (Real.log (1+u)-Real.log (1-u/a))/(a+1)
+    u/(a*(a-u)) ≤ L ∧ L*(1+u)^2 ≤ (u/a)*(a+1) := by
+  have hap : 0<a := by linarith
+  have hup : 0≤u := by linarith
+  have hau : 0<a-u := by linarith
+  have hd : 0<1-u/a := sub_pos.mpr ((div_lt_one hap).mpr (by linarith))
+  have hl : 2/5*u≤Real.log (1+u) := by
+    apply le_trans _ (Real.le_log_one_add_of_nonneg hup)
+    rw [le_div_iff₀ (by linarith)]
+    nlinarith only [mul_nonneg hup (show 0≤3-u by linarith)]
+  have hnon := Real.log_nonpos hd.le (by linarith [div_nonneg hup hap.le])
+  have hlow : a+1≤(2/5)*(a*(a-u)) := by
+    nlinarith only [ha,mul_nonneg hap.le (show 0≤a-u-37/10 by linarith)]
+  have hlog : Real.log (1+u)-Real.log (1-u/a) ≤ 42/25 := by
+    rw [←Real.log_div (by linarith : 1+u≠0) hd.ne']
+    apply (Real.log_le_iff_le_exp (div_pos (by linarith) hd)).mpr
+    have h1 : u/a ≤ 23/60 := (div_le_iff₀ hap).mpr (by linarith)
+    have h2 : (1+u)/(1-u/a) ≤ 198/37 := (div_le_iff₀ hd).mpr (by linarith)
+    have hex := Real.sum_le_exp_of_nonneg (x:=42/25) (by norm_num) 9
+    norm_num [Finset.sum_range_succ,Nat.factorial] at hex
+    exact h2.trans (by linarith)
+  have hsq : (1+u)^2≤(1089/230)*u := by
+    nlinarith only [mul_nonneg (show 0≤u-10/23 by linarith) (show 0≤23/10-u by linarith)]
+  have ha2 : (42/25)*(1089/230)*a ≤ (a+1)^2 := by
+    nlinarith only [sq_nonneg (a-6),ha]
+  constructor
+  · rw [div_le_div_iff₀ (mul_pos hap hau) (by linarith)]
+    nlinarith only [mul_le_mul_of_nonneg_right hlow hup,
+      mul_le_mul_of_nonneg_right (show (2/5)*u≤Real.log (1+u)-Real.log (1-u/a) by linarith)
+        (mul_nonneg hap.le hau.le)]
+  · rw [div_mul_eq_mul_div,div_mul_eq_mul_div,div_le_div_iff₀ (by linarith) hap]
+    nlinarith only [mul_le_mul_of_nonneg_right
+      ((mul_le_mul_of_nonneg_right hlog (sq_nonneg (1+u))).trans
+        (mul_le_mul_of_nonneg_left hsq (by norm_num))) hap.le,
+      mul_le_mul_of_nonneg_right ha2 hup]
+
 private lemma radial_identity (a u : ℝ) (ha : a ≠ 0) (w : ℂ) :
     ‖(a:ℂ)-w-(u:ℂ)‖^2 = (1-u/a)*‖(a:ℂ)-w‖^2 + (u/a)*(‖w‖^2-a*(a-u)) := by
   simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_im, Complex.sub_re,
@@ -60,7 +98,7 @@ private lemma radial_identity (a u : ℝ) (ha : a ≠ 0) (w : ℂ) :
   field_simp
   ring
 
-private lemma radial_factor {a u : ℝ} (ha : 6 ≤ a) (hu : 0 ≤ u) (hu' : u ≤ 3/2)
+private lemma radial_factor {a u : ℝ} (ha : 6 ≤ a) (hu : 0 ≤ u) (hu' : u ≤ 23/10)
     (w : ℂ) (hd : 1 ≤ ‖(a:ℂ)-w‖) :
     let L := (Real.log (1+u)-Real.log (1-u/a))/(a+1)
     ‖1-(u:ℂ)/((a:ℂ)-w)‖ ≤ (1-u/a)*Real.exp (L*‖w‖) := by
@@ -77,9 +115,10 @@ private lemma radial_factor {a u : ℝ} (ha : 6 ≤ a) (hu : 0 ≤ u) (hu' : u �
   have hden : (a:ℂ)-w ≠ 0 := norm_pos_iff.mp hd0
   have hdu : d ≤ a+v := by simpa [d,v,abs_of_nonneg hap.le] using norm_sub_le (a:ℂ) w
   have hav : 0 < a+v := by linarith
-  obtain ⟨hL,hLu⟩ := radial_secant_slopes ha hu hu'
-  change u/(a*(a-u)) ≤ L at hL
-  change (1+u)^2*L ≤ 37/40*u at hLu
+  have hL : u/(a*(a-u))≤L := by
+    rcases le_total u (3/2) with h|h
+    · exact (radial_secant_slopes ha hu h).1
+    · exact (radial_secant_slopes_late ha h hu').1
   have hLpos : 0 ≤ L := (div_nonneg hu (mul_nonneg hap.le hau.le)).trans hL
   let b := ‖1-(u:ℂ)/((a:ℂ)-w)‖
   have hbp : 0 ≤ b := norm_nonneg _
@@ -126,35 +165,75 @@ private lemma radial_factor {a u : ℝ} (ha : 6 ≤ a) (hu : 0 ≤ u) (hu' : u �
         _ = (1-u/a)*Real.exp (L*(a+1)) := htop.symm
         _ ≤ _ := mul_le_mul_of_nonneg_left
           (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hlarge hLpos)) hb.le
-    · have hs : 17/20*a ≤ v := by
-        nlinarith [mul_nonneg hap.le (show 0 ≤ a/4-u by linarith)]
-      have hcoeff : L*(1+u)^2 ≤ (u/a)*(a+1+v)/2 := by
-        have h : 37/20*a ≤ a+1+v := by linarith
-        have he' : (u/a)*a = u := div_mul_cancel₀ _ hap.ne'
-        nlinarith only [mul_le_mul_of_nonneg_left h (div_nonneg hu hap.le), he',hLu]
-      have hx : b^2 ≤ (1+u)^2 - (u/a)*((a+1)^2-v^2) := by
+    · by_cases hearly : u≤3/2
+      · have hLu := (radial_secant_slopes ha hu hearly).2
+        change (1+u)^2*L ≤ 37/40*u at hLu
+        have hs : 17/20*a ≤ v := by
+          nlinarith [mul_nonneg hap.le (show 0 ≤ a/4-u by linarith)]
+        have hcoeff : L*(1+u)^2 ≤ (u/a)*(a+1+v)/2 := by
+          have h : 37/20*a ≤ a+1+v := by linarith
+          have he' : (u/a)*a = u := div_mul_cancel₀ _ hap.ne'
+          nlinarith only [mul_le_mul_of_nonneg_left h (div_nonneg hu hap.le), he',hLu]
+        have hx : b^2 ≤ (1+u)^2 - (u/a)*((a+1)^2-v^2) := by
+          have h1 : 0 ≤ b^2-(1-u/a) := by
+            apply (mul_nonneg_iff_of_pos_right (sq_pos_of_pos hd0)).mp
+            nlinarith only [he, mul_nonneg (div_nonneg hu hap.le) (by linarith : 0≤v^2-a*(a-u))]
+          have h2 := mul_nonneg h1 (show 0≤d^2-1 by nlinarith only [hd1, sq_nonneg (d-1)])
+          nlinarith only [h2, he, div_mul_cancel₀ u hap.ne', congrArg (fun x => u*x) (div_mul_cancel₀ u hap.ne'),
+            congrArg (fun x => a*x) (div_mul_cancel₀ u hap.ne')]
+        have hdiff := mul_le_mul_of_nonneg_right hcoeff (show 0 ≤ a+1-v by linarith)
+        have ht : (1+u)*(b - (1+u)) ≤ -(1+u)^2 * (L*(a+1-v)) := by
+          nlinarith only [hdiff,hx,sq_nonneg (b-(1+u))]
+        have ht' : b ≤ (1+u)*(1-L*(a+1-v)) := by
+          apply (mul_le_mul_iff_right₀ h1u).mp
+          nlinarith only [ht]
+        calc
+          b ≤ (1+u)*(1-L*(a+1-v)) := ht'
+          _ ≤ (1+u)*Real.exp (-(L*(a+1-v))) :=
+            mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp (-(L*(a+1-v)))]) h1u.le
+          _ = _ := by
+            conv_lhs => rw [← htop]
+            rw [mul_assoc, ← Real.exp_add]
+            congr 2; ring
+      · have hcoeff := (radial_secant_slopes_late ha (le_of_not_ge hearly) hu').2
+        change L*(1+u)^2 ≤ (u/a)*(a+1) at hcoeff
+        have hk := div_nonneg hu hap.le
+        have hvtop : v≤a+1 := le_of_not_ge hlarge
+        have hd2 : 1≤d^2 := by nlinarith only [hd1,sq_nonneg (d-1)]
         have h1 : 0 ≤ b^2-(1-u/a) := by
           apply (mul_nonneg_iff_of_pos_right (sq_pos_of_pos hd0)).mp
-          nlinarith only [he, mul_nonneg (div_nonneg hu hap.le) (by linarith : 0≤v^2-a*(a-u))]
-        have h2 := mul_nonneg h1 (show 0≤d^2-1 by nlinarith only [hd1, sq_nonneg (d-1)])
-        nlinarith only [h2, he, div_mul_cancel₀ u hap.ne', congrArg (fun x => u*x) (div_mul_cancel₀ u hap.ne'),
-          congrArg (fun x => a*x) (div_mul_cancel₀ u hap.ne')]
-      have hdiff := mul_le_mul_of_nonneg_right hcoeff (show 0 ≤ a+1-v by linarith)
-      have ht : (1+u)*(b - (1+u)) ≤ -(1+u)^2 * (L*(a+1-v)) := by
-        nlinarith only [hdiff,hx,sq_nonneg (b-(1+u))]
-      have ht' : b ≤ (1+u)*(1-L*(a+1-v)) := by
-        apply (mul_le_mul_iff_right₀ h1u).mp
-        nlinarith only [ht]
-      calc
-        b ≤ (1+u)*(1-L*(a+1-v)) := ht'
-        _ ≤ (1+u)*Real.exp (-(L*(a+1-v))) :=
-          mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp (-(L*(a+1-v)))]) h1u.le
-        _ = _ := by
-          conv_lhs => rw [← htop]
-          rw [mul_assoc, ← Real.exp_add]
-          congr 2; ring
+          nlinarith only [he,mul_nonneg hk (show 0≤v^2-a*(a-u) by linarith)]
+        have hx : b^2 ≤ (1+u)^2 - (u/a)*((a+1)^2-v^2) := by
+          nlinarith only [mul_nonneg h1 (sub_nonneg.mpr hd2),he,div_mul_cancel₀ u hap.ne',
+            congrArg (fun x => u*x) (div_mul_cancel₀ u hap.ne'),
+            congrArg (fun x => a*x) (div_mul_cancel₀ u hap.ne')]
+        have hb2 : (1+u)^2 ≤ (u/a)*(a+1)^2 := by
+          nlinarith only [div_mul_cancel₀ u hap.ne',congrArg (fun x => a*x) (div_mul_cancel₀ u hap.ne'),
+            mul_nonneg (show 0≤u-1 by linarith) (show 0≤a-u-1 by linarith),
+            ha,hu',hk]
+        let T := (1+u)^2-(u/a)*(a+1)*(a+1-v)
+        have hT : 0≤T := by
+          dsimp [T]
+          nlinarith only [hx,sq_nonneg b,mul_nonneg (mul_nonneg hk hv) (sub_nonneg.mpr hvtop)]
+        have hT2 : ((1+u)*b)^2≤T^2 := by
+          dsimp only [T]
+          nlinarith only [mul_le_mul_of_nonneg_left hx (sq_nonneg (1+u)),
+            mul_nonneg (mul_nonneg hk (sq_nonneg (a+1-v))) (sub_nonneg.mpr hb2)]
+        have hh := le_of_pow_le_pow_left₀ (by decide : 2≠0) hT hT2
+        have hb' : b ≤ (1+u)*(1-L*(a+1-v)) := by
+          apply (mul_le_mul_iff_right₀ h1u).mp
+          dsimp only [T] at hh
+          nlinarith only [hh,mul_le_mul_of_nonneg_right hcoeff (sub_nonneg.mpr hvtop)]
+        calc
+          b ≤ (1+u)*(1-L*(a+1-v)) := hb'
+          _ ≤ (1+u)*Real.exp (-(L*(a+1-v))) :=
+            mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp (-(L*(a+1-v)))]) h1u.le
+          _ = _ := by
+            conv_lhs => rw [←htop]
+            rw [mul_assoc,←Real.exp_add]
+            congr 2; ring
 
-private lemma radial_product {a u : ℝ} (ha : 6 ≤ a) (hu : 0 ≤ u) (hu' : u ≤ 3/2)
+private lemma radial_product {a u : ℝ} (ha : 6 ≤ a) (hu : 0 ≤ u) (hu' : u ≤ 23/10)
     (s : Multiset ℂ) (hsep : ∀ w ∈ s, 1 ≤ ‖(a:ℂ)-w‖) :
     let L := (Real.log (1+u)-Real.log (1-u/a))/(a+1)
     ‖(s.map (fun w => 1-(u:ℂ)/((a:ℂ)-w))).prod‖ ≤
@@ -178,24 +257,28 @@ private lemma radial_product {a u : ℝ} (ha : 6 ≤ a) (hu : 0 ≤ u) (hu' : u 
 
 /-- The complete local radial bound, for the full product and each single
 omission. This is the companion to `exterior_bulk_radial_six`. -/
-theorem exterior_local_radial {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) {a u : ℝ}
-    (ha : 6 ≤ a) (hu : 0 ≤ u) (hu' : u ≤ 3/2) (hmean : ∑ i, ‖z i‖ = n)
+theorem exterior_local_radial_unit {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) {a u : ℝ}
+    (ha : 6 ≤ a) (hu : 0 ≤ u) (hu' : u ≤ 23/10) (hmean : ∑ i, ‖z i‖ = n)
     (hsep : ∀ w, (rootPoly z).derivative.eval w = 0 → 1 ≤ dist (a:ℂ) w) :
     let s := (rootPoly z).derivative.roots
     let F := fun w : ℂ => 1-(u:ℂ)/((a:ℂ)-w)
-    let B := Real.exp (-(((n:ℝ)-1)/a)*(6/7)*(u-Real.log (1+u)))
+    let B := Real.exp (-(((n:ℝ)-1)/a)*(u-Real.log (1+u)))
     ‖(s.map F).prod‖ ≤ B ∧ ∀ w ∈ s, ‖((s.erase w).map F).prod‖ ≤ B/(1-u/a) := by
   classical
   let s := (rootPoly z).derivative.roots
   let m := (n:ℝ)-1
   let L := (Real.log (1+u)-Real.log (1-u/a))/(a+1)
-  let E := -(m/a)*(6/7)*(u-Real.log (1+u))
+  let E := -(m/a)*(u-Real.log (1+u))
   have hap : 0 < a := by linarith
   have hp : 0 < 1-u/a := sub_pos.mpr ((div_lt_one hap).mpr (by linarith))
   have hnR : 2 ≤ (n:ℝ) := by exact_mod_cast hn
   have hm : 0 ≤ m := by dsimp [m]; linarith
   have hL : 0 ≤ L := by
-    apply le_trans _ (radial_secant_slopes ha hu hu').1
+    have h : u/(a*(a-u))≤L := by
+      rcases le_total u (3/2) with h|h
+      · exact (radial_secant_slopes ha hu h).1
+      · exact (radial_secant_slopes_late ha h hu').1
+    apply le_trans _ h
     exact div_nonneg hu (mul_nonneg hap.le (by linarith))
   have hc : (s.card:ℝ) = m := by
     dsimp [s,m]
@@ -208,26 +291,31 @@ theorem exterior_local_radial {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) {a u 
   change (s.map norm).sum ≤ m at hnorm
   have hs (w : ℂ) (hw : w ∈ s) : 1 ≤ ‖(a:ℂ)-w‖ := by
     simpa only [dist_eq_norm] using hsep w (Polynomial.isRoot_of_mem_roots hw)
-  have hlog : u-Real.log (1+u) ≥ 0 := by linarith [Real.log_le_sub_one_of_pos (by linarith : 0 < 1+u)]
-  have hcoef : (6/7)/a ≤ 1/(a+1) := by
-    rw [div_le_div_iff₀ hap (by linarith)]; linarith
-  have hmain : Real.log (1-u/a) + L ≤ -((6/7)/a)*(u-Real.log (1+u)) := by
-    calc
-      _ = (a*Real.log (1-u/a)+Real.log (1+u))/(a+1) := by dsimp [L]; field_simp; ring
-      _ ≤ (-u+Real.log (1+u))/(a+1) := by
-        apply div_le_div_of_nonneg_right _ (by linarith)
-        nlinarith only [mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos hp) hap.le,
-          div_mul_cancel₀ u hap.ne']
-      _ ≤ _ := by
-        have h := mul_le_mul_of_nonneg_right hcoef hlog
-        rw [one_div] at h
-        rw [div_eq_inv_mul (-u+Real.log (1+u))]
-        nlinarith only [h]
-  have hbase : m*Real.log (1-u/a) + L*m ≤ E := by
+  have hau : 0<a-u := by linarith
+  have hminus : Real.log (1-u/a) ≤ -(2*u/(2*a-u)) := by
+    have h := Real.le_log_one_add_of_nonneg (div_nonneg hu hau.le)
+    rw [show 1+u/(a-u)=(1-u/a)⁻¹ by field_simp; ring,Real.log_inv] at h
+    have he : 2*(u/(a-u))/(u/(a-u)+2)=2*u/(2*a-u) := by
+      field_simp [show u/(a-u)+2≠0 by positivity,show 2*a-u≠0 by linarith]
+      <;> ring
+    linarith only [h,he]
+  have haux : a^2*(-(2*u/(2*a-u)))+(a+1)*u ≤ 2*u/(u+2) := by
+    rw [show a^2*(-(2*u/(2*a-u)))+(a+1)*u=(-(a^2*(2*u))+(a+1)*u*(2*a-u))/(2*a-u) by
+      rw [eq_div_iff (show 2*a-u≠0 by linarith),add_mul,mul_assoc (a^2),neg_mul,div_mul_cancel₀ _ (by linarith)]
+      ring]
+    apply (div_le_div_iff₀ (by linarith) (by linarith)).mpr
+    nlinarith only [mul_nonneg (show 0≤a+1 by linarith) (pow_nonneg hu 3)]
+  have hmain : Real.log (1-u/a)+L ≤ -(u-Real.log (1+u))/a := by
+    rw [show Real.log (1-u/a)+L=(a*Real.log (1-u/a)+Real.log (1+u))/(a+1) by
+      dsimp [L]; rw [eq_div_iff (show a+1≠0 by linarith)]; ring_nf; field_simp; ring]
+    apply (div_le_div_iff₀ (by linarith) hap).mpr
+    nlinarith only [mul_le_mul_of_nonneg_left hminus (sq_nonneg a),haux,Real.le_log_one_add_of_nonneg hu]
+  have hbase : m*Real.log (1-u/a)+L*m ≤ E := by
     have h := mul_le_mul_of_nonneg_left hmain hm
-    rw [div_eq_mul_inv (6/7)] at h
-    dsimp [E]; rw [div_eq_mul_inv m]
-    nlinarith only [h]
+    calc
+      _ = m*(Real.log (1-u/a)+L) := by ring
+      _ ≤ _ := h
+      _ = E := by dsimp [E]; ring
   constructor
   · apply (radial_product ha hu hu' s hs).trans (Real.exp_le_exp.mpr _)
     change (s.card:ℝ)*Real.log (1-u/a)+L*(s.map norm).sum ≤ E
@@ -248,5 +336,42 @@ theorem exterior_local_radial {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) {a u 
     have hrest : ((s.erase w).map norm).sum ≤ m := by linarith [norm_nonneg w]
     nlinarith only [mul_le_mul_of_nonneg_left hrest hL, hbase,
       congrArg (fun x => x*Real.log (1-u/a)) hc']
+
+
+theorem exterior_local_radial_extended {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) {a u : ℝ}
+    (ha : 6 ≤ a) (hu : 0 ≤ u) (hu' : u ≤ 23/10) (hmean : ∑ i, ‖z i‖ = n)
+    (hsep : ∀ w, (rootPoly z).derivative.eval w = 0 → 1 ≤ dist (a:ℂ) w) :
+    let s := (rootPoly z).derivative.roots
+    let F := fun w : ℂ => 1-(u:ℂ)/((a:ℂ)-w)
+    let B := Real.exp (-(((n:ℝ)-1)/a)*(a/(a+1))*(u-Real.log (1+u)))
+    ‖(s.map F).prod‖ ≤ B ∧ ∀ w ∈ s, ‖((s.erase w).map F).prod‖ ≤ B/(1-u/a) := by
+  obtain ⟨h,hh⟩ := exterior_local_radial_unit hn z ha hu hu' hmean hsep
+  have ha0 : 0<a := by linarith
+  have hN' : (1:ℝ)≤n := by exact_mod_cast (show 1≤n by omega)
+  have hk : 0≤((n:ℝ)-1)/a := div_nonneg (sub_nonneg.mpr hN') ha0.le
+  have hl : 0≤u-Real.log (1+u) := by linarith [Real.log_le_sub_one_of_pos (by linarith : 0<1+u)]
+  have hc : a/(a+1)≤1 := (div_le_one (by linarith)).mpr (by linarith)
+  have hcoef : -(((n:ℝ)-1)/a) ≤ -(((n:ℝ)-1)/a)*(a/(a+1)) := by nlinarith only [mul_le_mul_of_nonneg_left hc hk]
+  have he := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hcoef hl)
+  exact ⟨h.trans he,fun w hw => (hh w hw).trans (div_le_div_of_nonneg_right he
+    (sub_nonneg.mpr ((div_le_one ha0).mpr (by linarith))))⟩
+
+
+theorem exterior_local_radial {n : ℕ} (hn : 2 ≤ n) (z : Fin n → ℂ) {a u : ℝ}
+    (ha : 6 ≤ a) (hu : 0 ≤ u) (hu' : u ≤ 3/2) (hmean : ∑ i, ‖z i‖ = n)
+    (hsep : ∀ w, (rootPoly z).derivative.eval w = 0 → 1 ≤ dist (a:ℂ) w) :
+    let s := (rootPoly z).derivative.roots
+    let F := fun w : ℂ => 1-(u:ℂ)/((a:ℂ)-w)
+    let B := Real.exp (-(((n:ℝ)-1)/a)*(6/7)*(u-Real.log (1+u)))
+    ‖(s.map F).prod‖ ≤ B ∧ ∀ w ∈ s, ‖((s.erase w).map F).prod‖ ≤ B/(1-u/a) := by
+  obtain ⟨h,hh⟩ := exterior_local_radial_extended hn z ha hu (by linarith : u≤23/10) hmean hsep
+  have hap : 0<a := by linarith
+  have hc : 6/7≤a/(a+1) := (le_div_iff₀ (by linarith)).mpr (by linarith)
+  have hnR : 2≤(n:ℝ) := by exact_mod_cast hn
+  have hk : 0≤((n:ℝ)-1)/a := div_nonneg (by linarith) hap.le
+  have hl : 0≤u-Real.log (1+u) := by linarith [Real.log_le_sub_one_of_pos (by linarith : 0<1+u)]
+  have he := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonpos_left hc (neg_nonpos.mpr hk)) hl)
+  exact ⟨h.trans he, fun w hw => (hh w hw).trans (div_le_div_of_nonneg_right he
+    (sub_nonneg.mpr ((div_le_one hap).mpr (by linarith))))⟩
 
 end Borcea

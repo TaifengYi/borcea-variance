@@ -53,12 +53,12 @@ theorem critical_centroid_sum {m : ℕ} (hm : 0 < m) (z : Fin (m+1) → ℂ)
   simp only [Multiset.sum_coe,List.sum_ofFn] at hc
   linear_combination -hc
 
-theorem signed_centroid_defect {m : ℕ} (hm : 0 < m) (z : Fin (m+1) → ℂ)
+theorem signed_centroid_sum_defect {m : ℕ} (hm : 0 < m) (z : Fin (m+1) → ℂ)
     (ζ : Fin m → ℂ) (hζ : ((List.ofFn ζ : List ℂ) : Multiset ℂ) = (rootPoly z).derivative.roots)
     (a : ℝ) (hfar : ∀ j, 1 ≤ ‖(a:ℂ)-ζ j‖) :
-    let D := ∏ j, ‖(a:ℂ)-ζ j‖
     let c := (∑ j,z j)/((m:ℂ)+1)
-    (m:ℝ)*‖(a:ℂ)-c-conj (mean (reciprocalFamily a ζ))‖ ≤ D-D⁻¹ := by
+    (m:ℝ)*‖(a:ℂ)-c-conj (mean (reciprocalFamily a ζ))‖ ≤
+      ∑ j, (‖(a:ℂ)-ζ j‖-‖(a:ℂ)-ζ j‖⁻¹) := by
   let q := reciprocalFamily a ζ
   let c := (∑ j,z j)/((m:ℂ)+1)
   have hc : ∑ j,ζ j = (m:ℂ)*c := by
@@ -88,6 +88,15 @@ theorem signed_centroid_defect {m : ℕ} (hm : 0 < m) (z : Fin (m+1) → ℂ)
     simp [nsmul_eq_mul]; ring
   have h := norm_sum_le Finset.univ (fun j => (a:ℂ)-ζ j-conj (q j))
   simp only [hid,he,norm_mul,Complex.norm_natCast] at h
-  exact h.trans (reciprocal_radius_defect Finset.univ (fun j => ‖(a:ℂ)-ζ j‖) fun j _ => hfar j)
+  exact h
+
+theorem signed_centroid_defect {m : ℕ} (hm : 0 < m) (z : Fin (m+1) → ℂ)
+    (ζ : Fin m → ℂ) (hζ : ((List.ofFn ζ : List ℂ) : Multiset ℂ) = (rootPoly z).derivative.roots)
+    (a : ℝ) (hfar : ∀ j, 1 ≤ ‖(a:ℂ)-ζ j‖) :
+    let D := ∏ j, ‖(a:ℂ)-ζ j‖
+    let c := (∑ j,z j)/((m:ℂ)+1)
+    (m:ℝ)*‖(a:ℂ)-c-conj (mean (reciprocalFamily a ζ))‖ ≤ D-D⁻¹ :=
+  (signed_centroid_sum_defect hm z ζ hζ a hfar).trans
+    (reciprocal_radius_defect Finset.univ (fun j => ‖(a:ℂ)-ζ j‖) fun j _ => hfar j)
 
 end Borcea

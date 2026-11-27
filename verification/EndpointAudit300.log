@@ -1,0 +1,6 @@
+'Borcea.endpointRangeFrom_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.polynomial_endpoint_from_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.polynomial_endpoint_from300' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.seventeenTenthsRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.polynomial_seventeenTenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked the axiom dependencies of 133972 Borcea theorems.

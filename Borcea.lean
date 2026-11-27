@@ -9,6 +9,7 @@ import Borcea.CriticalBudget
 import Borcea.CriticalMass
 import Borcea.Counterexample
 import Borcea.Cubic
+import Borcea.EndpointAllP
 import Borcea.EndpointReduction
 import Borcea.ExponentRange
 import Borcea.Exterior
@@ -61,6 +62,10 @@ theorem fiveThirds_of_upperRange (h : AllDegreeUpperRange) : FiveThirdsRange :=
 continuation has separate joins at degrees 149, 170 and 180. -/
 def EndpointRangeFrom (N : ℕ) : Prop :=
   ∀ (n : ℕ) (p : ℝ), N ≤ n → 1 ≤ p → DegreeBound n p
+
+/-- All real exponents from one onward, uniformly in the polynomial and marked root. -/
+theorem endpointRangeFrom_cutoff : EndpointRangeFrom endpointDegreeCutoff :=
+  fun _ _ hn hp => degreeBound_endpoint_from_cutoff hn hp
 
 theorem degreeBound_four_seventeenTenths {p : ℝ} (hp : 17/10 ≤ p) : DegreeBound 4 p :=
   LowDegreeCover.QuarticScalar.degree_four hp

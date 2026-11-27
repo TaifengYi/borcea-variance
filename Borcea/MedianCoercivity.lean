@@ -6,11 +6,11 @@ joint product cost in the inherited signed near-median estimates. -/
 
 namespace Borcea
 
-/-- A product close to one forces small mean absolute deviation of the
-normalized radii. No logarithm is taken, including when a radius vanishes. -/
-theorem product_radial_dispersion {n : ℕ} (hn : 0 < n) (r : Fin n → ℝ)
+private theorem product_radial_dispersion_bounds {n : ℕ} (hn : 0 < n) (r : Fin n → ℝ)
     (hr : ∀ j, 0 ≤ r j) (hsum : ∑ j, r j = n) :
-    (n:ℝ)*(∏ j,r j)^2*((∑ j, |r j-1|)/(n:ℝ))^2 ≤ 2 := by
+    (n:ℝ)*(∏ j,r j)^2*((∑ j, |r j-1|)/(n:ℝ))^2 ≤ 2 ∧
+      ((∑ j, |r j-1|)/(n:ℝ))^2 ≤ 16*(1-∏ j,r j) ∧
+      (∏ j,r j)^2 ≤ Real.exp (-(n:ℝ)*((∑ j, |r j-1|)/(n:ℝ))^2/2) := by
   let t (j : Fin n) := Real.sqrt (r j)
   let u := (∑ j, t j)/(n:ℝ)
   let Ω := (∑ j, |r j-1|)/(n:ℝ)
@@ -66,10 +66,42 @@ theorem product_radial_dispersion {n : ℕ} (hn : 0 < n) (r : Fin n → ℝ)
     exact hx
   have hh₁ := mul_le_mul hM hΩ (sq_nonneg Ω) (Real.exp_pos _).le
   have hh₂ := mul_le_mul_of_nonneg_left hh₁ hnR.le
-  change (n:ℝ)*M^2*Ω^2 ≤ _
   dsimp only [x] at hx'
   rw [show -(4*(n:ℝ)*(1-u)) = -4*(n:ℝ)*(1-u) by ring] at hx'
-  linarith only [hh₂,hx']
+  have hpu : M^2 ≤ u := by
+    rw [hid]
+    apply (pow_le_pow_left₀ (Finset.prod_nonneg fun j _ => ht0 j) hprod 4).trans
+    rw [←pow_mul]
+    simpa using pow_le_pow_of_le_one hu0 hle (show 1 ≤ n*4 by omega)
+  constructor
+  · change (n:ℝ)*M^2*Ω^2 ≤ _
+    linarith only [hh₂,hx']
+  · constructor
+    · change Ω^2 ≤ 16*(1-M)
+      nlinarith only [hΩ,hpu,sq_nonneg (1-M)]
+    · apply hM.trans (Real.exp_le_exp.mpr _)
+      change -4*(n:ℝ)*(1-u) ≤ -(n:ℝ)*Ω^2/2
+      linarith only [mul_le_mul_of_nonneg_left hΩ hnR.le]
+
+/-- A product close to one forces small mean absolute deviation of the
+normalized radii. No logarithm is taken, including when a radius vanishes. -/
+theorem product_radial_dispersion {n : ℕ} (hn : 0 < n) (r : Fin n → ℝ)
+    (hr : ∀ j, 0 ≤ r j) (hsum : ∑ j, r j = n) :
+    (n:ℝ)*(∏ j,r j)^2*((∑ j, |r j-1|)/(n:ℝ))^2 ≤ 2 :=
+  (product_radial_dispersion_bounds hn r hr hsum).1
+
+/-- The squared radial deviation vanishes at least linearly in the ordinary
+product deficit. This estimate includes product equal to one. -/
+theorem radial_dispersion_le_product_deficit {n : ℕ} (hn : 0 < n) (r : Fin n → ℝ)
+    (hr : ∀ j, 0 ≤ r j) (hsum : ∑ j, r j = n) :
+    ((∑ j, |r j-1|)/(n:ℝ))^2 ≤ 16*(1-∏ j,r j) :=
+  (product_radial_dispersion_bounds hn r hr hsum).2.1
+
+/-- Exponential decay of the ordinary product in the radial deviation. -/
+theorem radial_product_exponential {n : ℕ} (hn : 0 < n) (r : Fin n → ℝ)
+    (hr : ∀ j, 0 ≤ r j) (hsum : ∑ j, r j = n) :
+    (∏ j,r j)^2 ≤ Real.exp (-(n:ℝ)*((∑ j, |r j-1|)/(n:ℝ))^2/2) :=
+  (product_radial_dispersion_bounds hn r hr hsum).2.2
 
 /-- A geometric median at zero gives an upper bound for the norm of the
 centroid using only the unsigned radial deviations. -/
