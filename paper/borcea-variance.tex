@@ -26,7 +26,7 @@
 
 \begin{document}
 \maketitle
-\noindent\textbf{AI disclosure.} I used GPT-5.6 Sol and GPT-6.2 Astra for substantial assistance with proof development, Lean formalization and writing. My setup gave the models access to Visual Studio Code, Wolfram Alpha and Exa. I verified the manuscript and take responsibility for its contents.
+\noindent\textbf{AI disclosure.} We used GPT-5.6 Sol and GPT-6.2 Astra for substantial assistance with proof development, Lean formalization and writing. The models had access to Visual Studio Code, Wolfram Alpha and Exa. The author verified the manuscript and takes responsibility for its contents.
 
 \begin{abstract}
 Let $\sigma_p(P)$ be the least $p$th mean distance of the zeros of a complex polynomial $P$ from a common center. We prove that each zero lies within $\sigma_p(P)$ of a critical point for $p\ge17/10$ in every degree $n\ge2$, and for $p\ge1$ in every degree $n\ge300$. In particular, the optimal constant at the first moment is exactly one in each degree from $300$ onward. For polynomials with at most three distinct zeros, a short pen-and-paper proof gives the first-moment bound in every degree by adapting the cubic apolarity argument to arbitrary multiplicities. Above each of these threshold exponents, equality forces the zeros to form a regular polygon or to coincide. For general polynomials our two proofs integrate the derivative along the segment from a prescribed zero to the center. At $p=17/10$ a trial moment controls the $11/7$-moment about the centroid with constant one. At $p=1$ the balance of directions at a geometric median bounds the polynomial on a disk about that median. Rational interval certificates complete the two segment arguments. The three main theorems have been verified in Lean~4.
@@ -39,7 +39,7 @@ Let $z_1,\ldots,z_n$ be the zeros of $P\in\C[z]$, counted with multiplicity. For
   \left(\frac1n\sum_{i=1}^n |z_i-c|^p\right)^{1/p},
   \qquad d_P(a)=\min_{P'(\zeta)=0}|a-\zeta|.
 \]
-Borcea asked whether $d_P(a)\le\sigma_p(P)$ at \emph{each} zero $a$ of every polynomial of degree at least two \cite[Conjecture~1]{KPPSS}. The radius is chosen once for the whole polynomial, while the critical point may depend on $a$. I ask how much of the quadratic argument survives as this common radius shrinks toward the first moment.
+Borcea asked whether $d_P(a)\le\sigma_p(P)$ at \emph{each} zero $a$ of every polynomial of degree at least two \cite[Conjecture~1]{KPPSS}. The radius is chosen once for the whole polynomial, while the critical point may depend on $a$. We ask how much of the quadratic argument survives as this common radius shrinks toward the first moment.
 
 \begin{theorem}\label{th:all}
 If $\deg P\ge2$ and $P(a)=0$, then $d_P(a)\le\sigma_p(P)$ for every real $p\ge17/10$.
@@ -95,7 +95,7 @@ This loss has no degree-independent bound. Take $P(z)=z^{n-1}(z-1)$, as in the r
  \frac{\sigma_2(P)}{\sigma_p(P)}
  \ \ge\ n^{1/p-1/2}\sqrt{1-\frac1n}\ \longrightarrow\ \infty .
 \]
-Even after normalizing $\sigma_p(P)$ to one, the centered quadratic moment can be arbitrarily large. What I want to keep from the quadratic proof is the integral of $P'$ from the prescribed zero to the center. At $17/10$ I can still use the centroid because a lower moment survives the change of center with constant one (Section~\ref{sec:centroid}). At the first moment I keep the geometric median as center. The balance of directions there bounds $P$ on a disk, just where Cauchy's estimate needs it to control the derivative at the end of the segment (Section~\ref{sec:median}).
+Even after normalizing $\sigma_p(P)$ to one, the centered quadratic moment can be arbitrarily large. From the quadratic proof we retain the integral of $P'$ from the prescribed zero to the center. At $17/10$ we can still use the centroid because a lower moment survives the change of center with constant one (Section~\ref{sec:centroid}). At the first moment we take the geometric median as center. The balance of directions there bounds $P$ on a disk, just where Cauchy's estimate needs it to control the derivative at the end of the segment (Section~\ref{sec:median}).
 
 For comparison, the quadratic proofs of Bouthat and Fallat and of Zhang use finite degree ranges through $2047$ and $100000$, respectively~\cite{BF,Zhang}. In our first-moment proof, increasing the degree strengthens the decay of the derivative along the segment. Appendix~\ref{app:tail} shows how this decay eventually gives estimates uniform in the degree. The cases left open by these theorems have at least four distinct zeros, $4\le n\le299$ and $1\le p<17/10$.
 
@@ -139,8 +139,9 @@ example and the zero-radius case give the converse.
 \end{proof}
 This gives the equality cases in the indicated ranges of Conjecture~2
 of~\cite{KPPSS}. The circle calculation is the boundary case of the
-Phelps--Rodriguez result discussed by Tao~\cite{Tao}. At $p=17/10$ the
-argument leaves degrees $4$--$299$ with at least four distinct zeros.
+Phelps--Rodriguez result discussed by Tao~\cite{Tao}. At $p=17/10$ it
+remains open whether any other equality cases occur in degrees $4$--$299$
+among polynomials with at least four distinct zeros.
 At $p=1$, the polynomial $z^{n-1}(z-1)$ above also attains equality:
 the zero $1$ has nearest critical distance $1/n$, and zero is a median.
 
@@ -470,20 +471,22 @@ including the case $r=0$.
 Lemma~\ref{lem:center} gives $a\le n^{7/11}$ and, by the
 arithmetic--geometric mean inequality, $M\le1$. Also $|\mu|^2\le s<1$.
 The exterior estimates reduce the marked radius to at most five.
-For $n\le20$ the argument uses a second zero within distance two of
-$a$. Here is why such a zero exists. The trial center $c$ satisfies
+For $n\le20$ the argument uses a second zero $b$ with $|b-a|<2$.
+To see why it exists, observe that the trial center $c$ satisfies
 $\sum_i|z_i-c|<n$ by the power-mean inequality. If every other zero
 were at least two from $a$, then $|a-c|>1$, since otherwise
-$|a-c|+(n-1)(2-|a-c|)\ge n$. On $|w-a|=1$ all $|w-z_i|\ge1$, so
+$|a-c|+(n-1)(2-|a-c|)\ge n$. On $|w-a|=1$ the reverse triangle
+inequality gives $|w-z_i|\ge |a-z_i|-1\ge1$ for $z_i\ne a$.
+The remaining factor has $|w-a|=1$, so $P(w)\ne0$ and
 \[
  \left|(w-c)\frac{P'(w)}{P(w)}-n\right|
- =\left|\sum_i\frac{z_i-c}{w-z_i}\right|<n .
+ =\left|\sum_i\frac{z_i-c}{w-z_i}\right|\le\sum_i|z_i-c|<n .
 \]
 Rouch\'e's theorem gives $(w-c)P'(w)$ as many zeros inside the circle
 as $nP(w)$, namely one. Since $c$ is outside, this contradicts the
 critical-point separation.
 
-Write $b$ for the second zero. If $a\ge5$, then $|b|\ge3$ and
+If $a\ge5$, then $|b|\ge3$ and
 $|a+b|\ge2a-|a-b|\ge8$. The remaining $n-2$ zeros sum to $-(a+b)$,
 so convexity gives, with $e=11/7$,
 \[
@@ -753,9 +756,28 @@ zeros form a convex quadrilateral, label them in cyclic order. Then
  \sigma_1(P)=\frac{|z_1-z_3|+|z_2-z_4|}{4}.
 \]
 The triangle inequality along the two diagonals gives the lower bound
-at every center, with equality at their intersection. For such a quartic
-the remaining question is whether the disk of this explicit radius
-about each vertex contains a zero of the cubic $P'$.
+at every center, with equality at their intersection.
+
+In every other configuration one can label the zeros so that $b=z_4$
+lies in the closed triangle spanned by $z_1,z_2,z_3$. Then $b$ is a
+geometric median and
+\[
+ \sigma_1(P)=\frac{|b-z_1|+|b-z_2|+|b-z_3|}{4}.
+\]
+If $b$ is repeated, pair two copies of $b$ with the remaining two zeros
+and apply the triangle inequality to each pair. Otherwise let
+$u_i=(z_i-b)/|z_i-b|$ for $1\le i\le3$. The triangle condition gives
+weights $t_i\ge0$ with $\sum_i t_i u_i=0$ and $\max_i t_i=1$:
+take barycentric weights for $b$, multiply each by $|z_i-b|$, and
+rescale. The largest weight is at most the sum of the other two, so
+$\sum_i t_i\ge2$ and
+$|\sum_i u_i|=|\sum_i(1-t_i)u_i|\le3-\sum_i t_i\le1$.
+The unit disk of subgradients of $|z-b|$ at $z=b$ can therefore balance
+the three other distance gradients, proving minimality. This also
+covers collinear zeros, where either middle zero can serve as $b$.
+The radius is thus explicit for every quartic. For four distinct zeros
+the question is whether the disk of that radius about each zero
+contains a zero of the cubic $P'$.
 
 \appendix
 \section{Estimates used in the exclusions}\label{app:bounds}
