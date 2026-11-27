@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{amsmath,amssymb,amsthm,booktabs,alltt}
 \usepackage[hidelinks]{hyperref}
 \setlength{\textwidth}{6.24in}
 \setlength{\oddsidemargin}{.13in}
@@ -24,12 +24,11 @@
 
 \begin{document}
 \maketitle
+\noindent\textbf{AI disclosure.} I used GPT-5.6 Sol and GPT-6.2 Astra for substantial assistance with proof development, Lean formalization and writing. My setup gave the models access to Visual Studio Code, Wolfram Alpha and Exa. I verified the manuscript and take responsibility for its contents.
 
 \begin{abstract}
-Let $\sigma_p(P)$ be the least $p$th mean distance of the zeros of a complex polynomial $P$ from a common center. We prove that every zero lies within $\sigma_p(P)$ of a critical point for $p\ge17/10$ in every degree $n\ge2$, and for $p\ge1$ in every degree $n\ge300$. The constant one is sharp in each degree. Two features of the zero distribution enter the proof. A $17/10$-moment about a trial center controls an $11/7$-moment about the centroid with constant one. At $p=1$, balance of directions at a geometric median instead bounds the polynomial on a disk about that median. An identity for the derivative along the segment from a prescribed zero to the chosen center turns both estimates into restrictions on the critical points. The two theorems and the rational inequalities used in their proofs have been verified in Lean~4.
+Let $\sigma_p(P)$ be the least $p$th mean distance of the zeros of a complex polynomial $P$ from a common center. We prove that each zero lies within $\sigma_p(P)$ of a critical point for $p\ge17/10$ in every degree $n\ge2$, and for $p\ge1$ in every degree $n\ge300$. The constant one is sharp in each degree. At $p=17/10$ a moment about a trial center controls the $11/7$-moment about the centroid with constant one. At $p=1$ balance of directions at a geometric median bounds the polynomial on a disk about that median. In both cases we integrate the derivative along the segment from a prescribed zero to the center. At $17/10$ we use finite certificates for degrees $4$--$299$. The first-moment proof also uses certificates, with a large-degree reduction at $6001$ whose final estimates apply to every $n\ge30001$. Both theorems have been verified in Lean~4.
 \end{abstract}
-\paragraph{AI Disclosure}
-I used GPT-5.6 Sol and GPT-6.2 Astra for substantial assistance with proof development, Lean formalization and writing. My setup gave the models access to Visual Studio Code, Wolfram Alpha and Exa. I verified the manuscript and take responsibility for its contents.
 \section{The distance from a prescribed zero}\label{sec:intro}
 
 Let $z_1,\ldots,z_n$ be the zeros of $P\in\C[z]$, counted with multiplicity. For real $1\le p<\infty$, write
@@ -47,13 +46,25 @@ If $\deg P\ge2$ and $P(a)=0$, then $d_P(a)\le\sigma_p(P)$ for every real $p\ge17
 If $\deg P\ge300$ and $P(a)=0$, then $d_P(a)\le\sigma_p(P)$ for every real $p\ge1$.
 \end{theorem}
 
-For any fixed center the normalized power means increase with $p$. Taking the infimum over centers preserves this ordering, so the two exponents to prove are $17/10$ and $1$. The quadratic case was proved by Zhang~\cite{Zhang} and by Bouthat and Fallat~\cite{BF}. The first-moment case for cubics goes back to Khavinson, Pereira, Putinar, Saff and Shimorin~\cite[\S4]{KPPSS}. In degree two the critical point is the midpoint of the zeros, and the triangle inequality gives the first-moment bound.
+For any fixed center the normalized power means increase with $p$. Taking the infimum over centers preserves this ordering, so the two exponents to prove are $17/10$ and $1$. Theorem~\ref{th:all} includes the quadratic theorem of Zhang~\cite{Zhang} and Bouthat and Fallat~\cite{BF}. When all zeros lie in the unit disk, the trial center zero gives $\sigma_2(P)\le1$. Thus the quadratic theorem in turn implies Sendov's conjecture, proved by Mazur~\cite{Mazur}. The first-moment case for cubics goes back to Khavinson, Pereira, Putinar, Saff and Shimorin~\cite[\S4]{KPPSS}. In degree two the critical point is the midpoint of the zeros, and the triangle inequality gives the first-moment bound.
 
-The possible cases left by these results for a general polynomial lie in $4\le n\le299$, $1\le p<17/10$.
+\paragraph{Why the quadratic estimate stops at \(p=2\).}
+Let $b=n^{-1}\sum_i z_i$. At exponent two the identity
+\[
+ \frac1n\sum_i|z_i-c|^2=\frac1n\sum_i|z_i-b|^2+|c-b|^2
+\]
+shows that $b$ minimizes the quadratic moment, with $\sigma_2(P)^2=n^{-1}\sum_i|z_i-b|^2$. The quadratic proofs give $d_P(a)\le\sigma_2(P)$, which extends at once to $p\ge2$. Below two the ordering reverses and $\sigma_p(P)\le\sigma_2(P)$. A disk of radius $\sigma_p(P)$ free of critical points can therefore be too small to contradict the quadratic theorem.
 
-Reflecting the example in \cite[Example~1]{KPPSS} gives $P(z)=z^{n-1}(z-1)$. Its centroid is $1/n$ and $\sigma_2(P)=\sqrt{n-1}/n$. The trial center zero gives $\sigma_p(P)\le n^{-1/p}$, so for fixed $p<2$ the ratio $\sigma_p(P)/\sigma_2(P)$ tends to zero. An estimate at the quadratic radius can therefore miss the required scale by an arbitrarily large factor. At the opposite extreme, for $P(z)=z^n-1$ the only critical point is zero. The function $c\mapsto\sum_i|z_i-c|^p$ is convex and invariant under rotation by $2\pi/n$. The average of the rotated centers is zero, so zero is a minimizing center and $\sigma_p(P)=1$. Thus the constant one is attained in every degree.
+This loss has no degree-independent bound. Take $P(z)=z^{n-1}(z-1)$, as in the reflected example of~\cite[Example~1]{KPPSS}. Then $b=1/n$ and $\sigma_2(P)=\sqrt{n-1}/n$, while the trial center zero gives $\sigma_p(P)\le n^{-1/p}$. For every fixed $1\le p<2$,
+\[
+ \frac{\sigma_2(P)}{\sigma_p(P)}
+ \ \ge\ n^{1/p-1/2}\sqrt{1-\frac1n}\ \longrightarrow\ \infty .
+\]
+Normalizing $\sigma_p(P)$ to one can thus leave the centered quadratic moment arbitrarily large. The segment identity of Section~\ref{sec:identity} still holds. What it needs is an estimate at the smaller radius. At $17/10$ we obtain one by carrying a lower moment to the centroid (Section~\ref{sec:centroid}). At $1$ we bound the polynomial directly at a geometric median (Sections~\ref{sec:median} and~\ref{sec:close}).
 
-At exponent two there is one distinguished center, the centroid. Below two a center minimizing the moment need not be the centroid. We will first isolate a derivative identity that works with either center. Section~\ref{sec:centroid} then shows how much moment can be carried to the centroid. Sections~\ref{sec:median} and~\ref{sec:close} explain what replaces this transfer at the first moment and how the degree enters the proof.
+For comparison, the quadratic proofs of Bouthat and Fallat and of Zhang use finite degree ranges through $2047$ and $100000$, respectively~\cite{BF,Zhang}. In our first-moment proof, increasing the degree strengthens the decay of the derivative along the segment. Appendix~\ref{app:tail} shows how this decay eventually gives estimates uniform in the degree. The cases for general polynomials left open by the present results lie in $4\le n\le299$, $1\le p<17/10$.
+
+The constant one is attained in every degree. For $P(z)=z^n-1$ the only critical point is zero. The function $c\mapsto\sum_i|z_i-c|^p$ is convex and invariant under rotation by $2\pi/n$. Averaging the rotated centers shows that zero is a minimizing center, so $d_P(a)=\sigma_p(P)=1$ at every zero.
 
 \section{An identity along the segment to a zero}\label{sec:identity}
 
@@ -117,25 +128,34 @@ For these exponents $C(x,y)\le1$. With $b=x^{1/7}$ and $d=y^{1/7}$ the required 
 To check it, put $w=(b-d)^2$ and $v=bd$. Substitution of $(b+d)^2=w+4v$ expresses the difference as a polynomial in $w,v$ with nonnegative coefficients. The expansion is checked over the integers in \code{SeventeenTenths}~\cite{formal}. Averaging the pair estimates and using $e/p<1$ now gives $\E_z|z|^e\le(\E_z|z-c|^p)^{e/p}$.
 \end{proof}
 
-Why does $11/7$ appear? In a pair of unequal weights the trial center can be chosen to give equality in the H\"older step, by taking $A/B=(y/x)^{1/(p-1)}$. Thus $C(x,y)$ is the exact cost of changing centers on this pair. Keep $p=17/10$, allow $e$ to vary in the formula for $C$, and put $x=(1+t)/2$, $y=(1-t)/2$. The logarithm of $C$ is even, is zero at $t=0$, and satisfies
+Why does $11/7$ appear? For any $p>1$ let $p'=p/(p-1)$ and use the same two-point coefficient $C(x,y)$ with exponent $e>0$. A trial center on the segment between the two sites attains equality in H\"older when $A/B=(y/x)^{1/(p-1)}$. Thus $C$ is the exact cost of moving the moment to the centroid on this pair. Set $x=(1+t)/2$, $y=(1-t)/2$. The function $L(t)=\log C(x,y)$ is even and $L(0)=0$. Since the second derivative of $\log(((1+t)^r+(1-t)^r)/2)$ at zero is $r(r-1)$, the three factors give
 \begin{equation}\label{eq:curvature}
- \left.\frac{d^2}{dt^2}\log C\bigl((1+t)/2,(1-t)/2\bigr)\right|_{t=0}
-       =e\left(e-\frac{11}{7}\right).
+ \begin{split}
+ L''(0)&=-2(1-e/p)+(e-1)(e-2)
+                +\frac{e}{p'}\,\frac{p'}p\left(\frac{p'}p-1\right)\\
+       &=e\bigl(e-e_*(p)\bigr),\qquad e_*(p)=\frac{3p-4}{p-1}.
+ \end{split}
 \end{equation}
-Indeed the second derivative at zero of $\log(((1+t)^r+(1-t)^r)/2)$ is $r(r-1)$. If $e>11/7$, arbitrarily small imbalances give $C>1$. Rational weights are realized by repeating the two sites. Thus no larger exponent admits this center transfer with constant one, even on a line. Lemma~\ref{lem:center} proves that the obstruction from nearly equal weights gives the correct exponent for every configuration.
+If $e>e_*(p)$, arbitrarily small imbalances give $C>1$. Rational weights are realized by repeating the two sites. Hence a transfer with constant one requires $e\le e_*(p)$. At $p=2$ the bound is $2$, attained since the centroid minimizes the quadratic moment. At $p=17/10$ it is $11/7$, attained by Lemma~\ref{lem:center}. At $p=3/2$ the bound drops to $1$, and for $1<p<3/2$ even $e=1$ fails. At $p=1$ the obstruction is visible without differentiation. For two sites a distance $\ell$ apart with weights $x>1/2$ and $y=1-x>0$, the heavier site is a median and has mean distance $y\ell$. The centroid has mean distance $2xy\ell>y\ell$. This is why the first-moment proof keeps the median as its center.
 
-A small gain appears when this moment passes to the critical points. Let $U=\E_z|z|^2$ and write $\E_\zeta$ for their average. Lemma~\ref{lem:center} puts every zero in the disk of radius $R=n^{7/11}$. On this disk $f(z)=|z|^e-K|z|^2$ is convex for $K=e(e-1)R^{e-2}/2$. Indeed its radial profile is increasing and convex. Critical-point majorization gives $\E_\zeta f(\zeta)\le\E_z f(z)$, and Schoenberg's centered inequality gives $\E_\zeta|\zeta|^2\le U-U/m$ \cite{Pereira,Zhang}. Adding the quadratic term back yields
+A small gain appears when this moment passes to the critical points. Let $U=\E_z|z|^2$ and write $\E_\zeta$ for the average over critical points. Lemma~\ref{lem:center} puts every zero in the disk of radius $r_n=n^{7/11}$. On this disk $f(z)=|z|^e-K|z|^2$ is convex for $e=11/7$ and $K=e(e-1)r_n^{e-2}/2$. Indeed its radial profile is increasing and convex. Critical-point majorization gives $\E_\zeta f(\zeta)\le\E_z f(z)$, and Schoenberg's centered inequality gives $\E_\zeta|\zeta|^2\le U-U/m$ \cite{Pereira,Zhang}. Adding the quadratic term back yields
 \begin{equation}\label{eq:gain}
  \E_\zeta|\zeta|^{11/7}\le 1-\frac{22}{49}\,n^{-3/11}\frac{U}{m}.
 \end{equation}
 Since $1-aq_j=-\zeta_j q_j$, H\"older with exponents $11/7,11/4$ bounds $k$ by the right-hand side of \eqref{eq:gain} to the power $7/11$, times $s^{4/11}$. Thus a moment at the \emph{ordinary} zeros controls the product at the \emph{critical} points in \eqref{eq:scalar}.
 
-Here is a finite-degree calculation showing what to do when the bound for $k$ alone is weak. Factoring $P'(a)$ at the simple zero $a=z_1$ gives
+The size of $P'(a)$ gives a second test. Factoring at the simple zero $a=z_1$ yields
 \[
  nD=\prod_{i=2}^n|a-z_i|,\qquad
  \log D\le\frac m2\log\!\left(\frac nm(U+a^2)\right)-\log n .
 \]
-The inequality is Jensen's applied to squared distances, using $\sum_i z_i=0$. For $M\ge1/2$ one has the additional bound $U\le1+1/n$ \cite{formal}. It comes from applying the convex deficit $x-1-\log x$ to $x_i=|z_i|^{19/13}$. Their sum is at most $n$ by Lemma~\ref{lem:center}, and their product is at least $2^{-19/13}$. Thus a large product restricts the radial dispersion. For $n=19$, $M\ge1/2$ and $a\le1/2$, these bounds give $19D\le(11/8)^9<19$, contradicting $D>1$. This excludes a whole region without resolving the angles of any of its points.
+The inequality follows by applying Jensen's inequality to the squared distances and using $\sum_i z_i=0$. A large value of $M$ restricts their radial dispersion further. Appendix~\ref{app:bounds} shows that $M\ge1/2$ implies $U\le1+1/n$.
+
+\paragraph{Example (degree 19).} The test excludes the entire region $M\ge1/2$, $a\le1/2$, independently of the angles of the zeros. Indeed, $D>1$ would contradict
+\[
+ 19D\le\left[\frac{19}{18}\left(1+\frac1{19}+\frac14\right)\right]^9
+       =(11/8)^9<19 .
+\]
 
 The finite calculations may assume $U\ge1$. If $0<U<1$ and the zero moduli differ, dilation by $1/\sqrt U$ makes $U=1$ and increases the critical distances. The strict power-mean inequality at the centroid keeps the $17/10$-moment below one.
 
@@ -150,11 +170,54 @@ The remaining configurations are organized by $(a,|\mu|,s,M)$. Bounds on individ
  m\mu=\frac{P''(a)}{P'(a)}
       =2\frac{Q'(a)}{Q(a)}=2\sum_{i=2}^n(a-z_i)^{-1}.
 \]
-It permits a bound on $\log|a-z_i|$ to retain a multiple of $\Rea((a-z_i)^{-1})$ before summation. In degrees $4$ through $299$, the finite exclusions in \cite{formal} cover the possible values of the four quantities. Each subdivision covers both closed halves of its parent. An upper enclosure strictly below one, for example, contradicts a necessary lower bound of one throughout that box. The degree assemblies for $4$--$23$, $24$--$37$, $38$--$99$, and $100$--$299$ are identified in Section~\ref{sec:verify}. This proves Theorem~\ref{th:all} below degree $300$. Theorem~\ref{th:end} will supply the remaining degrees.
+Thus a bound on $\log|a-z_i|$ can retain a multiple of $\Rea((a-z_i)^{-1})$ before summation.
+
+The four parameters lie in a compact box. Indeed $|\mu|^2\le s<1$, and
+the arithmetic--geometric mean inequality and Lemma~\ref{lem:center}
+give $M\le(\E_z|z|^{11/7})^{7n/11}\le1$. The same lemma already gives
+$0\le a\le n^{7/11}$. For the finite search, the exterior estimate in
+\code{SeventeenFiniteClosure} improves the upper bound for $a$ to
+$5,9/2,4,7/2,13/4,63/20$, respectively, in the six ranges with upper
+endpoints $20,32,60,100,140,299$. Thus $[0,5]\times[0,1]^3$ contains
+every finite-degree counterexample under consideration.
+
+The certificates divide this box into closed regions. Each terminal
+region comes with an inequality that holds throughout it. For example,
+if the lower endpoint of $|\mu|$, squared, exceeds the upper endpoint
+of $s$, there is no reciprocal family in the region. A second test
+compares the lower bound $\log D\ge-(m/2)\log s$ with the upper
+bound from Jensen's inequality above. A third uses a lower bound for
+$\Rea\mu$: it suffices for this to exceed the upper endpoint of
+$|\mu|$. When these tests leave room for a configuration, one can instead
+bound the right-hand side of \eqref{eq:id} in modulus by a number
+strictly below one. The certificate records the rational estimates for
+the factors and, when needed, the subdivision of the integration
+interval. At each split the two children cover the parent, so the
+calculation checks whole intervals, including their common boundary.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Degree & $4$--$6$ & $7$--$23$ & $24$--$37$ & $38$--$99$ & $100$--$299$\\
+\midrule
+Terminal regions & $113\,253$ & $1\,103\,331$ & $154\,778$ & $109\,003$ & $19\,039$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total is $1\,499\,404$. Each leaf of a final geometric subdivision is counted once.
+A tree used throughout a degree interval is counted once for the whole
+interval. Several leaves may invoke the same inequality. In degrees
+$24$--$37$ the six product intervals have consecutive endpoints
+$0,1/32,1/16,1/8,1/4,1/2,1$; a lower bound on $M$ sharpens the
+energy bound on each interval. The counts omit subsidiary arithmetic
+and quadrature inside a leaf. The degree assemblies are given in
+Section~\ref{sec:verify}.
+
+This proves Theorem~\ref{th:all} below degree $300$. Theorem~\ref{th:end} will supply the remaining degrees.
 
 \section{What the geometric median controls}\label{sec:median}
 
-At $p=1$ choose an actual minimizing center, a geometric median. Translate it to zero and divide all lengths by $\sigma_1(P)$. In a counterexample this radius is positive, the mean of the $|z_i|$ is now one, and every critical point is still at distance greater than one from the marked zero. Rotate again so that the mark is $a\ge0$. The normalization lemma in \cite{formal} gives $a>0$ and $a^2ms>7$ for the degrees considered here. In these coordinates the sum of the zeros need not vanish. The minimizing property instead balances the directions from the median to the zeros.
+At $p=1$ choose a minimizing center, a geometric median. Such a center exists because the sum of distances is continuous and tends to infinity at infinity. Translate it to zero and divide all lengths by $\sigma_1(P)$. This radius is positive in a counterexample, since otherwise all zeros coincide. Now $\E_z|z|=1$ and each critical point is still at distance greater than one from the mark. Rotate so that the mark is $a\ge0$. The median balances the directions from the origin to the zeros. This gives the following bound on $P$ and, as we show in Appendix~\ref{app:bounds}, forces $a>0$ and $a^2ms>7$.
 
 \begin{proposition}\label{prop:median}
 In the median normalization the monic polynomial satisfies
@@ -193,15 +256,17 @@ It follows by squaring the norm bound, using $\Rea(1-z)\le|1-z|\le1+a$. The fact
 
 \subsection*{How the degree enters an integral estimate}
 
-Put $W=ms$, $R=m\Rea\mu$, and $\rho=R/(aW)$. The logarithmic slope of $|F(t)|$ at zero is $-aR$. Thus $\rho$ measures the initial decrease against the quadratic scale $a^2W$. Let
+To keep track of the product along the segment, write
 \[
- G(t)=\sum_j |q_j|^2 |F_j(t)|.
+ W=ms,\qquad R=m\Rea\mu,\qquad Y=a^2W,\qquad
+ \rho=\frac R{aW},\qquad \omega=\frac1n\sum_i\bigl||z_i|-1\bigr|.
 \]
+Here $Y$ is the sum of the squared step lengths $|aq_j|^2$. The initial logarithmic slope of $|F(t)|$ is $-aR$, so $\rho$ is its rate of decrease divided by $Y$. The number $\omega$ measures how far the zero moduli are from their mean. To bound the integral in \eqref{eq:id}, set $G(t)=\sum_j |q_j|^2 |F_j(t)|$.
 Consider marks with $1\le a\le6$ and $n\ge300$. In this range the integral in \eqref{eq:id} must satisfy
 \begin{equation}\label{eq:floor}
  \frac{89}{100}\ \le\ a^2\int_0^1 tG(t)\,dt.
 \end{equation}
-To prove this, bound the two boundary terms separately. Proposition~\ref{prop:median} bounds $|F(1)|$ by $1/10$. For the middle term of \eqref{eq:id}, put $\omega=n^{-1}\sum_i\bigl||z_i|-1\bigr|$. The radial product estimate and the radial deviation bound in \cite{formal} give
+To prove this, bound the two boundary terms separately. Proposition~\ref{prop:median} bounds $|F(1)|$ by $1/10$. For the middle term of \eqref{eq:id}, Appendix~\ref{app:bounds} gives
 \[
  M^2\le e^{-n\omega^2/2},\qquad \omega>as/4 .
 \]
@@ -230,7 +295,7 @@ For instance, the box containing $21/10\le a\le9/4$, $13/50\le\rho\le7/20$ gives
 
 \section{Covering the possible marks}\label{sec:close}
 
-In median coordinates a violation in any degree $n\ge300$ would have $a<9/4$ and $\rho>1/6$. For $300\le n\le1001$ it would also have $a>1/5$. The radius and drift bounds are proved separately in \cite{formal}. In particular a violation would force the derivative modulus to decrease initially along the segment, since $(\log|F|)'(0)=-am\Rea\mu$.
+In median coordinates a violation in any degree $n\ge300$ would have $a<9/4$ and $\rho>1/6$. For $300\le n\le1001$ it would also have $a>1/5$. Appendix~\ref{app:bounds} derives these restrictions and identifies the rational tests they require. In particular the derivative modulus must initially decrease along the segment, since $(\log|F|)'(0)=-am\Rea\mu$.
 
 In the inner interval $1/5\le a\le19/50$, a useful freedom is to stop the integral at $T<1$. Put $w=a(1-T)$. The first two terms of the truncated version of \eqref{eq:id} combine \emph{before} taking absolute values. The resulting necessary inequality is
 \begin{equation}\label{eq:partial}
@@ -264,27 +329,291 @@ For $1001\le n\le6000$, start with the bound $a>21/200$, which \code{EndpointBri
 \]
 each exclude the full closed interval $21/200\le a\le19/50$. The fifth, for $4001\le n\le6001$, starts even lower, at $1/10$, and also reaches $19/50$. These are the five \code{EndpointInnerRatio} modules numbered by the lower value of $m=n-1$ in each degree interval~\cite{formal}. Thus every $a\le19/50$ is accounted for, including $a\le1/5$. For $a>19/50$ the middle- and high-drift certificates meet at $\rho=7/20$.
 
-For $n\ge6001$, \code{EndpointPositiveReduction} gives $\Rea\mu<as/6$ from the outer and large-drift bounds. This contradicts $\rho>1/6$ and completes the first-moment proof. Monotonicity gives Theorem~\ref{th:end} for all $p\ge1$ and supplies the remaining degrees of Theorem~\ref{th:all}.
+For $n\ge6001$ the middle- and high-drift estimates together rule out $\rho\ge1/6$. The reduction has three bounded degree ranges before the final estimates, valid for every $n\ge30001$. Appendix~\ref{app:tail} gives the division and the estimates for this last range. This contradicts $\rho>1/6$. Monotonicity gives Theorem~\ref{th:end} for all $p\ge1$ and supplies the remaining degrees of Theorem~\ref{th:all}.
 \end{proof}
 
 \section{Formal verification}\label{sec:verify}
 
-The companion Lean~4 sources~\cite{formal} export the following declarations for an arbitrary complex polynomial and a prescribed zero:
-\begin{center}\small
-\begin{tabular}{@{}ll@{}}
-Theorem~\ref{th:all} & \code{Borcea.polynomial\_seventeenTenths}\\
-Theorem~\ref{th:end} & \code{Borcea.polynomial\_endpoint\_from300}
-\end{tabular}
-\end{center}
-Both use the infimum over all complex centers and the multiset of roots. Lean proves the base cases at $p=1$. In \code{Analytic}, \code{degreeBound\_two\_endpoint} follows from the midpoint formula. In \code{Cubic}, a disk lemma for apolar quadratics gives \code{degreeBound\_three\_endpoint} for every cubic, including those with repeated zeros. The all-degree assembly applies monotonicity to both theorems.
+The following are the declarations in namespace \code{Borcea} in the companion sources~\cite{formal}. We reproduce the statement of each theorem up to the start of its proof and the complete definition of the variance on an indexed root family.
 
-The finite $17/10$ estimates adapt tests from the earlier checkpoint~\cite{checkpoint}. Degrees $4$--$23$ are assembled in \code{SeventeenTenthsAssembly} and $24$--$37$ in \code{MiddlePanelsRange}. Degrees $38$--$99$ use \code{SeventeenTenthsFinite} and $100$--$299$ use \code{SeventeenTenthsVerified}. The all-degree proof at $17/10$ has its own uniform argument from degree $300$.
+\begin{alltt}\footnotesize
+noncomputable def variance \symbol{123}n : \(\mathbb{N}\)\symbol{125} (p : \(\mathbb{R}\)) (z : Fin n \(\to\) \(\mathbb{C}\)) : \(\mathbb{R}\) :=
+  \(\mathop{\sqcap}\) c : \(\mathbb{C}\), ((\(\sum\) j, dist (z j) c ^ p) / (n : \(\mathbb{R}\))) ^ p\({}\sp{-1}\)
+\end{alltt}
+
+\begin{alltt}\footnotesize
+theorem polynomial_seventeenTenths \symbol{123}p : \(\mathbb{R}\)\symbol{125} (hp : 17/10 \(\le\) p)
+    \symbol{123}P : Polynomial \(\mathbb{C}\)\symbol{125} (hn : 2 \(\le\) P.natDegree) \symbol{123}a : \(\mathbb{C}\)\symbol{125} (ha : P.IsRoot a) :
+    \(\exists\) w : \(\mathbb{C}\), P.derivative.IsRoot w \(\wedge\) dist a w \(\le\) \(\mathop{\sqcap}\) c : \(\mathbb{C}\),
+      ((P.roots.map (fun b => dist b c ^ p)).sum / (P.natDegree : \(\mathbb{R}\))) ^ p\({}\sp{-1}\) :=
+\end{alltt}
+
+\begin{alltt}\footnotesize
+theorem polynomial_endpoint_from300 \symbol{123}p : \(\mathbb{R}\)\symbol{125} (hp : 1 \(\le\) p) \symbol{123}P : Polynomial \(\mathbb{C}\)\symbol{125}
+    (hn : 300 \(\le\) P.natDegree) \symbol{123}a : \(\mathbb{C}\)\symbol{125} (ha : P.IsRoot a) :
+    \(\exists\) w : \(\mathbb{C}\), P.derivative.IsRoot w \(\wedge\) dist a w \(\le\) \(\mathop{\sqcap}\) c : \(\mathbb{C}\),
+      ((P.roots.map (fun b => dist b c ^ p)).sum / (P.natDegree : \(\mathbb{R}\))) ^ p\({}\sp{-1}\) :=
+\end{alltt}
+
+In the last two declarations \code{P.roots} is the multiset of complex zeros with multiplicity. Its cardinality is \code{P.natDegree} under the displayed hypotheses. The infimum ranges over every $c\in\C$. Lean expresses $d_P(a)\le\sigma_p(P)$ by exhibiting a root $w$ of $P'$ with the required distance. These formulations are equivalent because in characteristic zero $P'$ has degree $n-1\ge1$, so its complex zero set is finite and nonempty and the minimum is attained.
+
+Lean also proves the two base cases at $p=1$. In \code{Analytic}, \code{degreeBound\_two\_endpoint} follows from the midpoint formula. In \code{Cubic}, a disk lemma for apolar quadratics gives \code{degreeBound\_three\_endpoint} for every cubic, including those with repeated zeros. Monotonicity then gives both cases at $p=17/10$.
+
+The finite $17/10$ estimates adapt tests from the earlier checkpoint~\cite{checkpoint}. Degrees $4$--$23$ are assembled in \code{SeventeenTenthsAssembly} and $24$--$37$ in \code{MiddlePanelsRange}. Degrees $38$--$99$ use \code{SeventeenTenthsFinite} and $100$--$299$ use \code{SeventeenTenthsVerified}. Above this finite range the proof given here invokes Theorem~\ref{th:end}. The declaration \code{polynomial\_seventeenTenths} predates the first-moment assembly and reaches the same conclusion using the earlier $17/10$ estimate in those degrees.
 
 For Theorem~\ref{th:end}, the degree-300 proof joins the result from degree 401 to Table~\ref{tab:cases}. Each numerical exclusion proves both that its boxes cover the stated parameter set and that the bound on each box applies to the polynomial. The supplement indexes the corresponding modules by row of the table.
 
-The calculation \eqref{eq:curvature} is checked separately in \code{CenterTransferCurvature}. The project pins Lean~4.34.0-rc2, mathlib and Zhang's quadratic formalization~\cite{ZhangLean}. The transitive axiom audit for both public theorems returns only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The source archive includes the dependency manifest, \code{Audit.lean}, and the audit transcript.
+The general curvature formula~\eqref{eq:curvature} has a separate Lean proof. The project uses the release candidate Lean~4.34.0-rc2, as specified in \code{lean-toolchain}. Its Lake manifest fixes the revisions of mathlib and Zhang's quadratic formalization~\cite{ZhangLean}. The transitive axiom audit of each public theorem and of the curvature formula returns only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The archive includes the transcripts and a script that reproduces the region counts in Section~\ref{sec:centroid}.
 
-\clearpage
+\appendix
+\section{Estimates used in the exclusions}\label{app:bounds}
+
+\subsection{The quadratic moment when the product is large}
+In centroid coordinates suppose $M\ge1/2$. Set $x_i=|z_i|^{19/13}$ and $k=26/19$, so that $x_i^k=|z_i|^2$. Lemma~\ref{lem:center} and the power-mean inequality give $\sum_i x_i\le n$, while $\prod_i x_i\ge2^{-19/13}$. For $L(x)=x-1-\log x$ this gives
+\[
+  0\le\sum_i L(x_i)\le (19/13)\log2<L(4).
+\]
+Since $L$ is increasing on $[1,\infty)$, every $x_i<4$. Put $H(x)=x^k-1-k(x-1)$. Both $H$ and $L$, and their first derivatives, vanish at $1$. The ratio $H''/L''=k(k-1)x^k$ is increasing. Integrating with positive weights, first from $1$ to $x$ for the first derivatives and then for the functions, shows that $H/L$ is increasing on each side of $1$ with common limit $k(k-1)$. In particular $H(x)\le (97/100)L(x)$ for $0<x\le4$. The endpoint check uses $4^{26/19}<667/100$ (raise to the nineteenth power) and $\log 2<0.6932$. Summing gives
+\[
+  n(U-1)=\sum_i H(x_i)+k\sum_i(x_i-1)
+       \le(97/100)(19/13)\log2<1 .
+\]
+
+\subsection{The lower bound for the reciprocal mass}
+Put $A=\sqrt{7/m}$. We show why a violation must have $a>A$ and
+$a^2ms>7$. For $0\le b\le A$, consider the $m$ unmarked sites with
+sum of moduli $n-b$. Suppose their projected median directions have sum
+$-x_i$, where $|x_i|\le1$. Since $A<6/25$ for $n\ge149$,
+multiplying the scalar inequality in Proposition~\ref{prop:median}
+over just these sites gives
+\[
+ \prod_{j\ne i}|b-z_j|
+ \le (1+b^2)^{m/2}
+       \exp\!\left(\frac{1-b+b x_i}{1+b^2}\right)
+ \le \exp(1+mb^2/2)\le e^{9/2}<n .
+\]
+If $a\le A$, take $b=a$. The product on the left is $nD>n$.
+Thus $a>A$, in particular $a>0$.
+
+For $a>A$ the desired estimate concerns the unmarked sites scaled by $A/a$.
+If $a=n$, all these sites are zero and their scaled product of distances
+to $A$ is $A^m<n$. For $a<n$, first enlarge them by
+$h=(n-A)/(n-a)\ge1$ so that their moduli sum to $n-A$.
+For each $|v|=1$ the sites $vhz_j$ still have projected directions
+of sum in $[-1,1]$, since the entire median configuration can be rotated
+and dilated. The preceding estimate at $b=A$ therefore bounds
+$|\prod_{j\ne i}(A-vhz_j)|$ on the unit circle.
+The maximum modulus principle gives the same bound at $v=A/(ah)$.
+In both cases $(A/a)^m nD<n$. The arithmetic--geometric mean inequality
+gives $(A/a)^m<D^{-1}\le s^{m/2}$. Squaring and taking the $m$th root
+gives $mA^2=7<ma^2s$. This radial continuation is the step in
+\code{CriticalMass} that replaces a bound on $a$ by a bound on all the
+reciprocal critical distances together~\cite{formal}.
+
+\subsection{Radial dispersion}
+Write $r_i=|z_i|$. Since $\sum_i r_i=n$, Cauchy--Schwarz gives
+\[
+ n\omega^2\le4\sum_i(\sqrt{r_i}-1)^2.
+\]
+Indeed $|r_i-1|=|\sqrt{r_i}-1|(\sqrt{r_i}+1)$ and
+$\sum_i(\sqrt{r_i}+1)^2\le4n$. If every $r_i>0$, then
+$2\sum_i\log r_i\le4\sum_i(\sqrt{r_i}-1)
+=-2\sum_i(\sqrt{r_i}-1)^2$. Exponentiating proves
+$M^2\le\exp(-n\omega^2/2)$. A zero radius gives $M=0$.
+
+The strict lower bound on $\omega$ uses the critical points.
+Let $g=1-m^{-1}\sum_j|1-aq_j|$. If $\omega\le as/4$, then
+\[
+   (8a+4)g\ge a^2s,\qquad
+   |as-\mu|\le\omega+2g .
+\]
+For the second inequality use
+$\overline q_j=(a-\zeta_j)|q_j|^2$. The two centroids agree and
+their common modulus is at most $\omega$ by the median direction
+balance. The remaining error is bounded by
+$m^{-1}\sum_j|\zeta_j|(1-|q_j|^2)\le2g$, using
+$m^{-1}\sum_j|\zeta_j|\le1$ and $|\zeta_j q_j|=|1-aq_j|$.
+For the first inequality expand $|a-\zeta_j|^2|q_j|^2=1$,
+use $(1-|\zeta_j q_j|)^2\ge0$ and
+$-\Rea\zeta_j(1-|q_j|^2)\le2|\zeta_j|(1-|q_j|)$, and average.
+This gives $a^2s\le2a\Rea(\E_z z)+(4a+2)g$.
+The assumption on $\omega$ bounds the first term by $a^2s/2$.
+
+The resulting factor deficit makes the deleted products small. Put
+$u=g/(a^2s)$ and let $v=3/4-2au$ so that $\Rea\mu\ge v as$.
+Let $f_j=|1-atq_j|$. Convexity gives $\E_j f_j\le1-tg$, and
+$\E_j f_j^2=1-2at\Rea\mu+a^2t^2s$. By Maclaurin's inequality the mean
+of the deleted products is at most $(\E_j f_j)^{m-1}$; we may also use
+$(\E_j f_j^2)^{(m-1)/2}$ by Cauchy--Schwarz. Using $|q_j|\le1$,
+$m-1\ge0.99m$ and the better of the two estimates gives
+\[
+ G(t)\le m\exp\!\left[-\tfrac{99}{100}Yt
+                  \max\{u,v-t/2\}\right].
+\]
+For example, on $1/5\le a\le17/20$, the necessary parameters satisfy
+$0.28\le s\le1$, $0\le u\le90$: here
+$s\ge(1+a)^{-2}$ and $g\le1$. On each box the proof bounds
+$|F(1)|\le(1-g)^m$, the middle term of \eqref{eq:id}, and the integral
+of this envelope on 32 equal subintervals. Their upper bounds sum to
+less than one, or the box contradicts a parameter bound.
+The other radial intervals meet this one at their endpoints. Their
+division points are $0,3/25,1/5,17/20,33/20,2,6$.
+The smaller radii also use bounds on $D$ to sharpen the real drift.
+The assembly in \code{EndpointLowSignedCertificates} therefore gives
+$\omega>as/4$ on the entire interval $0<a\le6$~\cite{formal}.
+
+\subsection{Where the radius and drift cutoffs come from}
+For $a\ge6$, the exterior argument separates $m/a\ge350$, where a
+sector estimate gives a critical point at distance at most one,
+from $m/a<350$. In the second case $(n/a,1/a)$ lies in a bounded
+rectangle, even when $n$ tends to infinity: $n/a<351$ and
+$0<1/a\le1/6$. The exterior certificates cover $a\ge13$ and
+$6\le a\le13$ separately. The remaining annulus $9/4\le a\le6$
+is split at $25/8,7/2,4,5$. For $m\le10000$ a preliminary exclusion
+forces $\Rea\mu>1/100$. The tests on these intervals bound either
+the integral of the deleted products or an integral weighted by an
+adjoint estimate when its angular moment is small. For larger $m$
+the uniform outer-annulus estimate applies. These are the two
+assemblies \code{EndpointArchiveExterior300} and
+\code{EndpointOuterAnnulus300}~\cite{formal}.
+
+At the other end, on $a\le1/10$ the bounded-degree test uses
+$X=ma^2$ and $I=m^{-1}\sum_j(\Im q_j)^2$. The remaining rectangle
+is $16\le X\le200$, $9/40\le I\le1$: a scalar bound gives $X>16$,
+and $X\le200$ follows from $m\le20000$. A Gaussian sector estimate
+covers $I\le9/40$ and the tail $m\ge20000$.
+For $1/10\le a\le21/200$, moderate drift is excluded separately,
+as is positive drift when $m\ge6000$. Otherwise the mass and drift
+bounds give $14.4\le X\le66.5$ and
+$0.164\le\Rea\mu/a\le0.75$. The 295 boxes in this rectangle
+subdivide eight strips in $X$. On each, the upper bound for the
+signed boundary term plus the integral in \eqref{eq:partial} is
+strictly less than one. For example, on $14.4\le X\le15.6$,
+$0.164\le\Rea\mu/a\le0.200$, six steps of length $1/16$
+and a terminal Cauchy estimate give at most $975155/10^6$.
+This proves $a>21/200$ in every degree
+under consideration~\cite{formal}.
+
+For $m\le1000$ the scalar bound $ma^2>14.4$ on
+$1/10\le a\le0.12$ contradicts $1000(0.12)^2=14.4$.
+The remaining intervals $[0.12,0.14]$, $[0.14,0.16]$,
+$[0.16,0.20]$ use \eqref{eq:partial}. After the moderate-drift
+exclusion the coordinates satisfy $1/6\le\rho\le3/4$ and
+$0\le D^{-1}\le1$. On the first interval a mass bound also forces
+$n\ge663$. Subdivision in these coordinates keeps the boundary
+term and integral in the same parameter range and yields $a>1/5$
+through degree $1001$ (\code{EndpointFifthThrough1001}).
+
+Finally suppose $\rho\le1/6$. With $1/10<a<9/4$ already known, the
+four radius bands meet at $7/25,2/5,3/2$. The first uses small-radius
+Gaussian and signed integral estimates. The next two use 159 and 283
+indexed cells, respectively. Their variables include $\sqrt W$, $R/\sqrt W$ and
+$\sum_j(\Im q_j)^2/W$, bounding either the deleted products directly
+or a weighted integral using their angular moment. The last band
+uses direct and weighted integral bounds for $m\le10000$ and the
+uniform moderate-drift estimate above that cutoff. This exhausts
+$\rho\le1/6$ (\code{EndpointModerateFrom300})~\cite{formal}.
+
+\subsection{Why the large-degree reduction closes}\label{app:tail}
+
+Write $m=n-1$. A violation has $1/10<a<6$, $\omega>as/4$ and
+$\rho>1/6$. The last division is at $\rho=7/20$.
+The proofs for $m\ge6000$ first cover
+$6000\le m<10000$, $10000\le m<15000$ and $15000\le m<30000$.
+On these three ranges the smaller radii use interpolation of $\log|F|$
+or the chord estimate, the middle ratios use Gaussian bounds for the
+deleted products, and the larger ratios use the primitive stopped short
+of the median. The two modules \code{EndpointBridgeMiddle6000} and
+\code{EndpointBridgeHigh6000} give the subdivisions and their rational
+inequalities~\cite{formal}.
+
+For example, in the first degree range take $.30\le a\le .33$ and
+$.21\le\rho\le .286$. The moment bounds give $as\ge .27$,
+$a^2s\ge .081$ and $s\ge .90$. In particular $Y\ge486$.
+Proposition~\ref{prop:median} bounds the derivative term by $.10$,
+and the radial product and $D^{-1}\le s^{m/2}$ bound the other boundary
+term by $.01$. Thus $I=a^2\int_0^1tG(t)\,dt$ must be at least $.89$.
+Split the integral at $t=B=.669$, and put $k=.21$,
+$c=(1-B)k^2/[2(1-k)]$ and $H=5B/(B-2\cdot .286)$. The estimates
+for the initial and final parts in \code{EndpointBridgeGaussianPrice} give
+\[
+ I\le\frac{4}{6000(.27k)^2}
+    +\frac{2 e^{-5999c\cdot .081}}{.90 k^2}
+    +\frac{3H}{2}e^{-6000\cdot .081 B^2/H}<.88 .
+\]
+This excludes the box. We now take $m\ge30000$.
+
+\paragraph{Inner radii.}
+Suppose $m\ge30000$ and $1/10\le a\le1/5$. Applying the scalar
+median estimate to the unmarked sites at $b=a$ gives
+$nD\le e(1+a^2)^{m/2}$. Also $2\log D\ge-m\log s\ge m(1-s)$.
+Together these give $2(\log n-1)\le m(s-1+\log(1+a^2))$, whence
+$s\ge1-a^2$ and $as\ge99/1000$. Proposition~\ref{prop:median} gives
+$|F(1)|\le1/100$. The radial product estimate and $\omega>as/4$
+give $M\le1/20$. Thus \eqref{eq:id} requires
+$I:=a^2\int_0^1tG(t)\,dt\ge94/100$.
+
+For $|z|\le a$, subtract $t^2\log(1-z)-(t-t^2)z$ from
+$\log(1-tz)$ and expand at zero. The linear and quadratic terms cancel.
+Since $1-t^{j-2}\le(j-2)(1-t)$ for $j\ge3$, the remainder has modulus
+at most $t^2(1-t)|z|^3/[3(1-a)^2]$. Apply this to $z=aq_j$,
+take real parts, and sum. Here $\sum_j|aq_j|^3\le aY$,
+$a\sum_j\Rea q_j\ge Y/6$, and $\log|F(1)|\le-9/2$.
+Deleting one factor costs at most $(1-a)^{-1}$. Consequently
+\[
+ (1-a)I\le \int_0^1 Yt
+ \exp\!\left(-\tfrac92t^2-Yt(1-t)(\tfrac16-Ct)\right)dt,
+ \qquad C\ge\frac{a}{3(1-a)^2}.
+\]
+Split the integral at $3/10$ and $13/20$. The following bounds are
+uniform in $Y\ge y$; all decimals denote exact rationals.
+\[
+\begin{array}{c|cc|ccc|ccc}
+ a & y&C&\ell&r&d&
+ [0,.30]&[.30,.65]&[.65,1]\\ \hline
+ {[.10,.14]}&297&1/15&.10&.025&.034&.34&.05&.35\\
+ {[.14,.20]}&560&5/48&.094&.020&.024&.21&.01&.49
+\end{array}
+\]
+Indeed, on the first interval $(1-t)(1/6-Ct)\ge\ell$, so its
+integral is at most $1/(y\ell^2)$. On the second,
+$t(1-t)(1/6-Ct)\ge r$; since $ry\ge1$, its integral is at most
+$(91/400)y e^{-ry}$. On the third, $Yt(1/6-Ct)\ge9+Yd$, so the
+integrand is at most $Ye^{-9/2}e^{-Yd(1-t)}$ and its integral is at
+most $1/(86d)$. The lower bounds for $Y=ma^2s$ follow from $as\ge.099$
+in the first row and $s\ge.96$ in the second. The row sums give
+$I\le .74/.86$ and $I\le .71/.80$, both less than $.94$.
+
+\paragraph{Outer radii.}
+For $1/5\le a\le6$ the moment bounds give $as\ge1/7$ and
+$a^2s\ge .036$, so $Y\ge1080$ throughout the unbounded range.
+For $1/6\le\rho\le7/20$, put $u=at$ and split $I$ at $u=Ba$.
+The chord estimate controls the first part; the final part is bounded by
+$\int_{Ba}^a3uW e^{-u^2 W/H}\,du\le(3H/2)e^{-B^2Y/H}$.
+Four choices of $(B,H)$ suffice: $(.60,42)$ for $\rho\le.20$;
+$(.72,63)$ and $(.85,80)$ for $a\le.50$, $\rho\ge.20$ on either
+side of $\rho=.28$; and $(.80,112)$ for $a\ge.50$, $\rho\ge.20$.
+In each case $B^2Y\ge7H$ (for $a\ge.50$ use
+$a^2s\ge a^2/(1+a)^2\ge1/9$). The final integral is at most $.168$.
+The corresponding bounds for the first parts are $.44,.32,.25,.75$.
+The full product is bounded by $1/380$ and $M$ by $1/50$ in these
+cases. Even the largest sum $1/380+1/50+.75+.168$ is below one.
+
+For $\rho\ge7/20$ put $d=\min(1/4,7as/20)$, $r=d/s$.
+Stop at $w=\varepsilon$, taking $\varepsilon=1/10$ for $s\le4/5$
+and $\varepsilon=as/20$ otherwise. The shifted primitive then requires
+\[
+ (1-g)^m+\frac{2a^2s}{d^2}(1-g)^{m-1}+\frac4{md^2}\ge\frac12,
+ \qquad g=\frac{\varepsilon rd}{2(a-r)} .
+\]
+Here $0\le g\le1$ and $d\ge1/20$. Bounding the powers by
+$e^{-(m-1)g}$ gives respective upper bounds $1/50,2/5,3/50$
+for the three terms in the displayed expression. Their sum is below
+$1/2$. The constants for the two outer cases are checked in
+\code{EndpointCompactRatioMid150} and \code{EndpointCompactRatioHigh150}
+in~\cite{formal}. Only lower bounds for $m$ enter the exponential decay
+and the $1/m$ term, so these estimates cover every $m\ge30000$.
+
 \begin{thebibliography}{9}
 \small\raggedright
 \bibitem{BF}
@@ -295,6 +624,9 @@ A.~W.~Goodman, Q.~I.~Rahman and J.~S.~Ratti, On the zeros of a polynomial and it
 D.~Khavinson, R.~Pereira, M.~Putinar, E.~B.~Saff and S.~Shimorin,
 Borcea's variance conjectures on the critical points of polynomials,
 in \emph{Notions of Positivity and the Geometry of Polynomials}, Trends in Mathematics, Springer Basel, 2011, 283--309. \href{https://doi.org/10.1007/978-3-0348-0142-3_16}{doi:10.1007/978-3-0348-0142-3\_16}.
+\bibitem{Mazur}
+L.~Mazur, \emph{A computer-assisted proof of Sendov's conjecture}, August 5, 2026.
+\href{https://www.proofatlas.ai/papers/sendov-conjecture/SENDOV_CONJECTURE_PROOF_AUGUST_5_2026.pdf}{Author's manuscript}.
 \bibitem{Pereira}
 R.~Pereira, Differentiators and the geometry of polynomials,
 \emph{J. Math. Anal. Appl.} \textbf{285} (2003), no.~1, 336--348.
