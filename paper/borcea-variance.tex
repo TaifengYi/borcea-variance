@@ -1,16 +1,17 @@
 \documentclass[11pt]{article}
-\usepackage{amsmath,amssymb,amsthm,array,booktabs,alltt}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,alltt,float}
 \usepackage[hidelinks]{hyperref}
 \setlength{\textwidth}{6.24in}
 \setlength{\oddsidemargin}{.13in}
 \setlength{\evensidemargin}{.13in}
-\setlength{\textheight}{8.84in}
+\setlength{\textheight}{9in}
 \setlength{\topmargin}{-.36in}
 \setlength{\headheight}{12pt}
 \setlength{\headsep}{18pt}
 \setlength{\footskip}{29pt}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{proposition}[lemma]{Proposition}
 \newcommand{\C}{\mathbb C}
@@ -28,7 +29,7 @@
 \noindent\textbf{AI disclosure.} I used GPT-5.6 Sol and GPT-6.2 Astra for substantial assistance with proof development, Lean formalization and writing. My setup gave the models access to Visual Studio Code, Wolfram Alpha and Exa. I verified the manuscript and take responsibility for its contents.
 
 \begin{abstract}
-Let $\sigma_p(P)$ be the least $p$th mean distance of the zeros of a complex polynomial $P$ from a common center. We prove that each zero lies within $\sigma_p(P)$ of a critical point for $p\ge17/10$ in every degree $n\ge2$, and for $p\ge1$ in every degree $n\ge300$. For polynomials with at most three distinct zeros, a short pen-and-paper proof gives the first-moment bound in every degree by adapting the cubic apolarity argument to arbitrary multiplicities. The constant one is sharp in each degree. For general polynomials our two proofs integrate the derivative along the segment from a prescribed zero to the center. At $p=17/10$ we can take the centroid because a moment about a trial center controls the $11/7$-moment about the centroid with constant one. At $p=1$ we instead use the balance of directions at a geometric median to bound the polynomial on a disk about that median. Rational interval certificates complete the two segment arguments. All three theorems have been verified in Lean~4.
+Let $\sigma_p(P)$ be the least $p$th mean distance of the zeros of a complex polynomial $P$ from a common center. We prove that each zero lies within $\sigma_p(P)$ of a critical point for $p\ge17/10$ in every degree $n\ge2$, and for $p\ge1$ in every degree $n\ge300$. In particular, the optimal constant at the first moment is exactly one in each degree from $300$ onward. For polynomials with at most three distinct zeros, a short pen-and-paper proof gives the first-moment bound in every degree by adapting the cubic apolarity argument to arbitrary multiplicities. Above each of these threshold exponents, equality forces the zeros to form a regular polygon or to coincide. For general polynomials our two proofs integrate the derivative along the segment from a prescribed zero to the center. At $p=17/10$ a trial moment controls the $11/7$-moment about the centroid with constant one. At $p=1$ the balance of directions at a geometric median bounds the polynomial on a disk about that median. Rational interval certificates complete the two segment arguments. The three main theorems have been verified in Lean~4.
 \end{abstract}
 \section{The distance from a prescribed zero}\label{sec:intro}
 
@@ -100,45 +101,47 @@ For comparison, the quadratic proofs of Bouthat and Fallat and of Zhang use fini
 
 The constant one is attained in every degree. For $P(z)=z^n-1$ the only critical point is zero. This is also the regular-polygon example in the extremal question of Phelps and Rodriguez~\cite{PR}. The function $c\mapsto\sum_i|z_i-c|^p$ is convex and invariant under rotation by $2\pi/n$. Averaging the rotated centers shows that zero is a minimizing center, so $d_P(a)=\sigma_p(P)=1$ at every zero.
 
-Table~\ref{tab:map} shows how the degree ranges in Theorems~\ref{th:all} and~\ref{th:end} fit together. The coordinates in the table are defined in Section~\ref{sec:identity} for the centroid and Section~\ref{sec:close} for the median.
+Write $h(P,P')=\max_{P(a)=0}d_P(a)$. Theorem~\ref{th:end} and the
+regular polygon give optimal constant one for $h(P,P')\le\sigma_p(P)$
+in each \emph{exact} degree $n\ge300$, for all $p\ge1$.
+Conjecture~3 of~\cite{KPPSS} asks for a constant $C_{N,p}\to1$ valid
+simultaneously for $2\le\deg P\le N$. Fixing $P$ and letting $N\to\infty$
+in that assertion gives $h(P,P')\le\sigma_p(P)$ for the fixed polynomial.
+Thus Theorem~\ref{th:all} settles its stated version for $p\ge17/10$.
+Below that exponent the low degrees still enter every sufficiently large $N$.
 
-\begin{table}[!htb]
-\centering\small
-\renewcommand{\arraystretch}{1.04}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.45\linewidth}@{}}
-\toprule
-Degree $n$ & Region to exclude & How the proof closes\\
-\midrule
-$2,3$ & All marked zeros, $p=1$ &
-At most three distinct zeros (Theorem~\ref{th:three}, Appendix~\ref{app:three}).\\[3pt]
-$4$--$299$ & Centroid, $p=17/10$.\newline
-Box in $(a,|\mu|,s,M)$. &
-Moment transfer, then a finite subdivision checked at every leaf
-(\S\ref{sec:finite}).\\[3pt]
-$300$--$400$ & Median, $p=1$.\newline
-$1/5<a<9/4$, $\rho>1/6$. &
-Stopped or full segment integral. Table~\ref{tab:cases}
-gives the finite cover in $(a,\rho)$.\\[3pt]
-$401$--$1000$ & $1/5<a<2/5$, $\rho>1/6$. &
-The same inner estimates suffice once the exterior bound
-shrinks the radius.\\[3pt]
-$1001$--$6000$ & $21/200<a<6$, $\rho>1/6$. &
-Inner-radius certificates through $a=19/50$, then two drift
-ranges meeting at $7/20$.\\[3pt]
-$6001$--$30000$ & $1/10<a<6$, $\rho>1/6$. &
-Three degree bands use chord, Gaussian and stopped-integral
-estimates (Appendix~\ref{app:tail}).\\[3pt]
-$n\ge30001$ & Same radius and drift bounds. &
-Finitely many estimates hold uniformly for every larger $n$
-(Appendix~\ref{app:tail}).\\
-\bottomrule
-\end{tabular}
-\caption{Proof by degree. In the median rows, $a$ is the distance to the median
-and $\rho=\Rea\mu/(as)$ measures the initial decrease of $|F|$.
-The regions shown remain after the preliminary exclusions. From
-degree four onward, each row uses checked interval inequalities.}
-\label{tab:map}
-\end{table}
+\begin{corollary}[Equality above a proved exponent]
+For $p>17/10$, equality $h(P,P')=\sigma_p(P)$ holds precisely for
+$P(z)=A(z-c)^n-B$, where $n=\deg P\ge2$ and $A\ne0$.
+The same characterization holds for every $p>1$ if $n\ge300$ or if
+$P$ has at most three distinct zeros.
+\end{corollary}
+\begin{proof}
+Choose $q<p$ at which one of the three theorems applies and let $c$ minimize
+the $p$th moment. Such a center exists by continuity and growth at infinity.
+The $q$th and $p$th power means of $|z_i-c|$ lie, in that order, between
+$h(P,P')$ and $\sigma_p(P)$. Equality forces all these distances to be equal.
+Radius zero gives $P(z)=A(z-c)^n$. Otherwise translate, rotate and scale so
+that the circle is the unit circle and a zero attaining equality is $z_1=1$.
+This zero is simple, and every critical point $\zeta_j$ satisfies
+$|1-\zeta_j|\ge1$. Logarithmic differentiation gives
+\[
+ \sum_{j=1}^{n-1}\frac1{1-\zeta_j}
+ =\frac{P''(1)}{P'(1)}
+ =2\sum_{i=2}^{n}\frac1{1-z_i}.
+\]
+Each term $(1-z_i)^{-1}$ has real part $1/2$ because $|z_i|=1$.
+The $n-1$ terms on the left have modulus at most one and real parts
+summing to $n-1$, so each is one. All critical points are therefore zero,
+and $P(1)=0$ gives $P(z)=A(z^n-1)$ in these coordinates. The regular-polygon
+example and the zero-radius case give the converse.
+\end{proof}
+This gives the equality cases in the indicated ranges of Conjecture~2
+of~\cite{KPPSS}. The circle calculation is the boundary case of the
+Phelps--Rodriguez result discussed by Tao~\cite{Tao}. At $p=17/10$ the
+argument leaves degrees $4$--$299$ with at least four distinct zeros.
+At $p=1$, the polynomial $z^{n-1}(z-1)$ above also attains equality:
+the zero $1$ has nearest critical distance $1/n$, and zero is a median.
 
 \section{An identity along the segment to a zero}\label{sec:identity}
 
@@ -180,14 +183,65 @@ For later use, let $M=|P(0)|$ and $\kappa=m^{-1}\sum_j|1-aq_j|$. If $\kappa\le K
 \end{equation}
 The arithmetic--geometric mean inequality bounds $|F(1)|$ by $\kappa^m$ and $D^{-1}=\prod|q_j|$ by $s^{m/2}$. For any omitted factor the other $m-1$ endpoint moduli have mean at most $mK/(m-1)$. Convexity of $|1-atq_j|$ in $t$ and another arithmetic--geometric mean give $|F_j(t)|\le(1-\delta t)^{m-1}$ for $0\le t\le1$. Extending the resulting integral to $1/\delta$ gives $\int_0^{1/\delta}t(1-\delta t)^{m-1}\,dt=1/(mn\delta^2)$. Substitution in \eqref{eq:id} proves \eqref{eq:scalar}.
 
-The next two sections give the arguments for choosing a
-center. Lemma~\ref{lem:center} transfers a moment to the centroid,
-and \eqref{eq:curvature} explains its limiting exponent.
-Proposition~\ref{prop:median} controls a whole disk about the median.
-Sections~\ref{sec:finite} and~\ref{sec:close} then use these estimates
-to exclude a counterexample. There we give the inequalities and one
-worked exclusion for each choice of center. The full lists of interval
-checks are part of the proof and are supplied electronically~\cite{formal}.
+Table~\ref{tab:map} shows where the interval checks enter the two
+segment arguments. In the centroid row $a$ is the distance to the
+center, $|\mu|$ is the modulus of the mean of the $q_j$, $s$ is
+their mean squared modulus, and $M=|P(0)|$. In the median rows $\rho$ records
+the initial decrease of the product. Sections~\ref{sec:finite}
+and~\ref{sec:close} give a worked exclusion for each center.
+The supplement contains the full interval checks~\cite{formal}.
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.45\linewidth}@{}}
+\toprule
+Degree $n$ & Region to exclude & How the proof closes\\
+\midrule
+$2,3$ & All marked zeros, $p=1$ &
+At most three distinct zeros (Theorem~\ref{th:three}, Appendix~\ref{app:three}).\\[3pt]
+$4$--$299$ & Centroid, $p=17/10$.\newline
+Box in $(a,|\mu|,s,M)$. &
+Moment transfer, then a finite subdivision checked at every leaf
+(\S\ref{sec:finite}).\\[3pt]
+$300$--$400$ & Median, $p=1$.\newline
+$1/5<a<9/4$, $\rho>1/6$. &
+Stopped or full segment integral. Table~\ref{tab:cases}
+gives the finite cover in $(a,\rho)$.\\[3pt]
+$401$--$1000$ & $1/5<a<2/5$, $\rho>1/6$. &
+The same inner estimates suffice once the exterior bound
+shrinks the radius.\\[3pt]
+$1001$--$6000$ & $21/200<a<6$, $\rho>1/6$. &
+Inner-radius certificates through $a=19/50$, then two drift
+ranges meeting at $7/20$.\\[3pt]
+$6001$--$30000$ & $1/10<a<6$, $\rho>1/6$. &
+Three degree bands use chord, Gaussian and stopped-integral
+estimates (Appendix~\ref{app:tail}).\\[3pt]
+$n\ge30001$ & Same radius and drift bounds. &
+Finitely many estimates hold uniformly for every larger $n$
+(Appendix~\ref{app:tail}).\\
+\bottomrule
+\end{tabular}
+\caption{Proof by degree. In the median rows, $a$ is the distance to the median
+and $\rho=\Rea\mu/(as)$ measures the initial decrease of $|F|$.
+The regions shown remain after the preliminary exclusions. From
+degree four onward, each row uses checked interval inequalities.}
+\label{tab:map}
+\end{table}
+
+\begin{samepage}
+\paragraph{Structure of the proof.}
+Both general bounds start from \eqref{eq:id}. At the centroid the issue
+is that the trial center can be elsewhere. Lemma~\ref{lem:center}
+reduces the change of center to two-point distributions.
+Their curvature in \eqref{eq:curvature} bounds the exponent of the
+centered moment. Critical-point majorization turns that moment into a bound
+on the factors of $F$. At a geometric median the directions to the
+zeros balance. Proposition~\ref{prop:median} uses this balance to bound
+$P$ on a disk, and the chord estimate \eqref{eq:chord} controls the
+integral along the segment. The proof for three distinct zeros takes a
+separate route through a quadratic and Grace's theorem (Appendix~\ref{app:three}).
+\par\end{samepage}
 
 \section{Moving a moment to the centroid}\label{sec:centroid}
 
@@ -200,6 +254,12 @@ If $\E_z z=0$ and $\E_z|z-c|^{17/10}\le1$ for some $c\in\C$, then $\E_z|z|^{11/7
 Write $p=17/10$, $e=11/7$ and $p'=17/7$, and rotate so that $c$ is real. Replace each nonzero point $z$ of modulus $u$ by the two real points $\pm u$, with probabilities $(1\pm\Rea z/u)/2$, leaving any mass at zero in place. This preserves the modulus and gives mean $\Rea z$. The mean square of the new distances to $c$ is exactly $|z-c|^2$, so concavity of $v^{p/2}$ bounds their mean $p$th power by $|z-c|^p$. The resulting real distribution has mean zero and no larger trial cost.
 
 Every such finite distribution is a mixture of centered pairs and a possible atom at zero. If $\alpha_i,\beta_j$ are its masses at $u_i>0$ and $-v_j<0$, put $S=\sum_i\alpha_i u_i=\sum_j\beta_j v_j$. For $S>0$, give the centered law on $\{u_i,-v_j\}$ weight $\alpha_i\beta_j(u_i+v_j)/S$. Summing its contributions recovers the original masses. If $S=0$, all mass is at zero.
+
+For example, put mass $1/3$ at each of $-3,1,2$. The centered law on
+$\{1,-3\}$ puts mass $3/4$ at $1$, and the one on $\{2,-3\}$ puts
+mass $3/5$ at $2$. Mixing them with weights $4/9$ and $5/9$ gives
+$(4/9)(3/4)=1/3$ at $1$ and $(5/9)(3/5)=1/3$ at $2$.
+The remaining third is at $-3$.
 
 For one pair let $x,y$ be its positive weights, $x+y=1$, and $\ell$ its separation. Its distances to zero are $y\ell,x\ell$. Its distances $A,B$ to the trial center satisfy $\ell\le A+B$. Two-term H\"older gives
 \[
@@ -248,11 +308,32 @@ $\E_z|z|^e\le(\E_z|z-c|^p)^{e/p}$.
 \end{equation}
 If $e>e_*(p)$, arbitrarily small imbalances give $\mathcal{C}>1$, even for rational weights, which we can realize by repeating the two sites. A transfer with constant one therefore requires $e\le e_*(p)$. The bound is attained at $p=2$, since the centroid minimizes the quadratic moment, and at $p=17/10$, where Lemma~\ref{lem:center} gives $e=11/7$. At $p=3/2$ it drops to $1$, and for $1<p<3/2$ even $e=1$ fails. At $p=1$ the obstruction is already visible for two sites a distance $\ell$ apart with weights $x>1/2$ and $y=1-x>0$. Moving the center from the heavier site, which is a median, to the centroid raises the mean distance from $y\ell$ to $2xy\ell$. The first-moment proof therefore works at the median itself.
 
-A small gain appears when this moment passes to the critical points. Let $U=\E_z|z|^2$ and write $\E_\zeta$ for the average over critical points. Lemma~\ref{lem:center} puts every zero in the disk of radius $r_n=n^{7/11}$. On this disk $f(z)=|z|^e-\lambda_n|z|^2$ is convex for $e=11/7$ and $\lambda_n=e(e-1)r_n^{e-2}/2$. Its radial profile is increasing and convex. Critical-point majorization gives $\E_\zeta f(\zeta)\le\E_z f(z)$, and the centered second-moment inequality conjectured by Schoenberg~\cite{Schoenberg} and proved by Pereira and Malamud gives $\E_\zeta|\zeta|^2\le U-U/m$ \cite{Pereira,Malamud}. Adding the quadratic term back yields
+A small gain appears when this moment passes to the critical points. Let $U=\E_z|z|^2$ and write $\E_\zeta$ for the average over critical points. Lemma~\ref{lem:center} puts every zero in the closed disk of radius $r_n=n^{7/11}$. By Gauss--Lucas every critical point is in their convex hull, hence in the same disk. There $f(z)=|z|^e-\lambda_n|z|^2$ is convex for $e=11/7$ and $\lambda_n=e(e-1)r_n^{e-2}/2$, since its radial profile is increasing and convex. Critical-point majorization expresses each critical point as a convex combination of zeros with average weight $1/n$ at each zero. Jensen's inequality on this disk therefore gives $\E_\zeta f(\zeta)\le\E_z f(z)$. The centered second-moment inequality conjectured by Schoenberg~\cite{Schoenberg} and proved by Pereira and Malamud gives $\E_\zeta|\zeta|^2\le U-U/m$ \cite{Pereira,Malamud}. Adding the quadratic term back yields
 \begin{equation}\label{eq:gain}
  \E_\zeta|\zeta|^{11/7}\le 1-\frac{22}{49}\,n^{-3/11}\frac{U}{m}.
 \end{equation}
 Since $1-aq_j=-\zeta_j q_j$, H\"older with exponents $11/7,11/4$ bounds $\kappa$ by the right-hand side of \eqref{eq:gain} to the power $7/11$, times $s^{4/11}$. This is where the gain at the ordinary zeros enters the critical-point product in \eqref{eq:scalar}.
+
+\paragraph{The cutoff at \(17/10\).}
+Formula~\eqref{eq:curvature} gives a necessary condition from nearly
+balanced pairs. One still has to bound $\mathcal C(x,y)$ for every pair
+and then exclude the resulting boxes. At $p=8/5$ the first step does
+work with $e=e_*(8/5)=4/3$. Put $u=x^{1/3}$, $v=y^{1/3}$.
+Since $u^3+v^3=1$, the bound $\mathcal C^2\le1$ follows from
+\[
+ (u^3+v^3)^3-uv(u+v)^2(u^5+v^5)
+   =(u-v)^4(u+v)^3(u^2+v^2)\ge0 .
+\]
+The loss comes next. H\"older now pairs $4/3$ with $4$, and
+$|q_j|<1$ gives $\E_j|q_j|^4\le s$. The resulting power in the
+bound for $\kappa$ is $s^{1/4}$, larger than $s^{4/11}$ for $0<s<1$.
+The coefficient $\lambda_n$ in the second-moment gain also falls from
+$(22/49)n^{-3/11}$ to $(2/9)n^{-1/2}$. Moreover, the finite
+exclusions use a centered $19/13$-moment to bound $U$ when $M\ge1/2$
+(Appendix~\ref{app:energy}). Since $19/13>4/3$, the same constant-one
+transfer already fails on nearly balanced pairs at $p=8/5$.
+At $p=3/2$ the ceiling is $e=1$, where this H\"older step supplies
+no positive power of $s$.
 
 \section{A disk estimate at the geometric median}\label{sec:median}
 
@@ -289,11 +370,15 @@ After cancellation of the terms in $x$, it suffices to prove
 \]
 The right side is at least $K_b r(\sqrt r-1)^2$, since
 $\log\sqrt r\le\sqrt r-1$. Now $\sqrt r+1\le4\sqrt r$ and
-$16b^2\le K_b$ on the stated disk. For $0\le r\le1/9$ one can check
-the two signs directly. If $x\le0$, then $Q\le(1/9+6/25)^2<e^{-2}$.
-If $x\ge0$, then $Q\le(1/9)^2+(6/25)^2<e^{-2(1+6/25)}$.
-In each case the last exponential is a lower bound for the right
-side of \eqref{eq:median-scalar}. The case $Q=0$ is immediate.
+$16b^2\le K_b$ on the stated disk.
+
+For $0\le r\le1/9$ and $x\le0$, we have $Q\le(r+b)^2\le(79/225)^2$
+and $r-1-bx\ge-1$. Since $K_b\ge1$, the right side of
+\eqref{eq:median-scalar} is at least $e^{-2}$, and $79/225<1/e$.
+For $x\ge0$ the cross term is nonpositive, so
+$Q\le1/81+36/625<1/13$. Now $r-1-bx\ge-31/25$, giving a lower
+bound $e^{-62/25}>1/13$ on the right. Both numerical comparisons
+follow from $e<11/4$ and $(11/4)^5<13^2$. The case $Q=0$ is immediate.
 
 Multiplication over the zeros now cancels the exponent and gives
 $|P(w)|^2\le K_b^n$. The rational radius $6/25$ makes the scalar
@@ -533,16 +618,12 @@ in degrees $n\ge300$.
 \section{The first-moment problem for quartics}
 
 The first degree in which the general first-moment problem remains is four. The two proofs encounter
-different obstacles below $17/10$. At the centroid,
-the two-point calculation \eqref{eq:curvature} gives
-$e_*(p)=3-1/(p-1)$. For $1<p<17/10$ this lies strictly below $11/7$.
-Consequently the constant-one transfer used in Lemma~\ref{lem:center}
-already fails on slightly unbalanced pairs. A smaller exponent
-would weaken the H\"older estimate for $\kappa$ in
-Section~\ref{sec:centroid} and would require new finite exclusions.
-The two-point obstruction concerns a transfer uniform in degree.
-A fixed degree allows only particular multiplicities, and the
-critical-point inequality itself could still hold down to $p=1$.
+different obstacles below $17/10$. At the centroid the calculation
+at $8/5$ in Section~\ref{sec:centroid} gives a weaker estimate for
+$\kappa$. The two-point obstruction \eqref{eq:curvature} concerns
+a transfer uniform in degree. A fixed degree allows only particular
+multiplicities, and the critical-point inequality itself could still
+hold down to $p=1$.
 
 At the median, the disk estimate in Proposition~\ref{prop:median}
 holds in every degree. The cutoff $n=300$ comes from several subsequent estimates. The
@@ -848,6 +929,8 @@ The three statements below, in namespace \code{Borcea}, appear in
 \proofsource{SeventeenTenthsAll}{\code{SeventeenTenthsAll}},
 \proofsource{EndpointAllP}{\code{EndpointAllP}} and
 \proofsource{ThreeSites}{\code{ThreeSites}}, in theorem order.
+The equality corollary in Section~\ref{sec:intro} is a pen-and-paper
+deduction from these statements.
 
 \noindent\begin{minipage}{\linewidth}
 \setlength{\topsep}{2pt}
