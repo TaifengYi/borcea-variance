@@ -18,19 +18,25 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\Rea}{\operatorname{Re}}
 \newcommand{\code}[1]{\texttt{#1}}
-\newcommand{\proofsource}[2]{\href{https://github.com/TaifengYi/borcea-variance/blob/1ba536b8eaaf88470c1aedd34143f50c1741c026/Borcea/#1.lean}{#2}}
 \hypersetup{pdftitle={Borcea's variance conjecture below the quadratic exponent},pdfauthor={Yi Taifeng}}
 \title{Borcea's variance conjecture below the quadratic exponent}
-\author{Yi Taifeng}
+\author{Yi Taifeng\\[3pt]
+\small Independent Researcher, Singapore\\
+\small Correspondence to \href{mailto:taifeng@gao-cap.com}{\nolinkurl{taifeng@gao-cap.com}}}
 \date{}
 
 \begin{document}
 \maketitle
-\noindent\textbf{AI disclosure.} We used GPT-5.6 Sol and GPT-6.2 Astra for substantial assistance with proof development, Lean formalization and writing. The models had access to Visual Studio Code, Wolfram Alpha and Exa. The author verified the manuscript and takes responsibility for its contents.
 
 \begin{abstract}
 Let $\sigma_p(P)$ be the least $p$th mean distance of the zeros of a complex polynomial $P$ from a common center. We prove that each zero lies within $\sigma_p(P)$ of a critical point for $p\ge17/10$ in every degree $n\ge2$, and for $p\ge1$ in every degree $n\ge300$. In particular, the optimal constant at the first moment is exactly one in each degree from $300$ onward. For polynomials with at most three distinct zeros, a short pen-and-paper proof gives the first-moment bound in every degree by adapting the cubic apolarity argument to arbitrary multiplicities. Above each of these threshold exponents, equality forces the zeros to form a regular polygon or to coincide. For general polynomials our two proofs integrate the derivative along the segment from a prescribed zero to the center. At $p=17/10$ a trial moment controls the $11/7$-moment about the centroid with constant one. At $p=1$ the balance of directions at a geometric median bounds the polynomial on a disk about that median. Rational interval certificates complete the two segment arguments. The three main theorems have been verified in Lean~4.
 \end{abstract}
+\begin{quote}\small
+\textbf{Keywords}\quad Borcea's variance conjecture, polynomial zeros,
+critical points, geometric median, Lean formalization\\[2pt]
+\textbf{Mathematics Subject Classification (2020)}\quad
+Primary 30C15, secondary 26C10 and 68V15.
+\end{quote}
 \section{The distance from a prescribed zero}\label{sec:intro}
 
 Let $z_1,\ldots,z_n$ be the zeros of $P\in\C[z]$, counted with multiplicity. For real $1\le p<\infty$, write
@@ -679,7 +685,7 @@ terms in \eqref{eq:id}. A stopped test uses \eqref{eq:partial} and
 encloses the combined boundary term at $w=a(1-T)$ on the same box.
 An upper sum strictly below the required lower bound excludes the
 box. The five closed interval covers and their rational comparisons
-are given in Appendix~\ref{sec:verify} and its linked proofs.
+are given in Appendix~\ref{sec:verify} and the Lean sources in Online Resource~1.
 \end{proof}
 
 \subsection*{How the regions cover all degrees}
@@ -1054,10 +1060,12 @@ finite nonempty set of zeros. In Theorem~\ref{th:three}, the hypothesis
 \code{P.roots.toFinset.card}~$\le3$ counts distinct zeros, while
 the mean still counts them with multiplicity.
 
+Online Resource~1 includes a \code{proof-guide.html} file that lists the
+Lean source for each result cited in this appendix, in order of appearance.
 The declarations below, in namespace \code{Borcea}, give the
-\proofsource{SeventeenTenthsAll}{all-degree bound for $p\ge17/10$},
-the \proofsource{EndpointAllP}{bound for $p\ge1$ from degree 300}
-and the \proofsource{ThreeSites}{bound for at most three distinct zeros}.
+all-degree bound for $p\ge17/10$,
+the bound for $p\ge1$ from degree 300
+and the bound for at most three distinct zeros.
 The equality corollary in Section~\ref{sec:intro} is a pen-and-paper
 deduction from these statements.
 
@@ -1087,14 +1095,14 @@ theorem polynomial_three_sites \symbol{123}P : Polynomial \(\mathbb{C}\)\symbol{
 \end{minipage}
 
 \paragraph{Centroid certificates.}
-The \proofsource{FiniteExterior}{two-zero exterior estimate} and the
-\proofsource{SeventeenFiniteClosure}{bounds on the marked radius}
+The two-zero exterior estimate and the
+bounds on the marked radius
 give the starting domain of Section~\ref{sec:finite}.
-The \proofsource{FiniteCells}{subdivision rule} proves that the two
-children cover their parent. The \proofsource{FastCover}{containment
-check} lets several leaves use the same verified inequality.
-For a concrete instance, the \proofsource{MiddlePanels24/Complete}{degree-24
-proof} joins six closed intervals for $M$ with endpoints
+The subdivision rule proves that the two
+children cover their parent. The containment
+check lets several leaves use the same verified inequality.
+For a concrete instance, the degree-24
+proof joins six closed intervals for $M$ with endpoints
 $0,1/32,1/16,1/8,1/4,1/2,1$.
 
 \begin{center}
@@ -1110,16 +1118,16 @@ Each terminal region is counted once, even when its tree serves a
 whole degree band. The count omits quadrature panels inside leaves.
 The script \code{verification/count\_finite\_regions.py} reproduces
 the table. The degree ranges are assembled in the
-\proofsource{SeventeenTenthsAll}{all-degree proof},
-\proofsource{MiddlePanelsRange}{degrees 24--37},
-\proofsource{SeventeenTenthsFinite}{degrees 38--99}, and
-\proofsource{SeventeenTenthsVerified}{higher finite degrees}.
+all-degree proof,
+degrees 24--37,
+degrees 38--99, and
+higher finite degrees.
 Some tests were adapted from earlier certificates at $33/20$.
 The supplement records their provenance and the corrections~\cite{formal}.
 
 The proof in this article uses Theorem~\ref{th:end} to obtain
 Theorem~\ref{th:all} for $n\ge300$. The library also has an independent
-\proofsource{SeventeenTenthsFrom300}{centroid proof for those degrees}.
+centroid proof for those degrees.
 A trial moment at $17/10$ controls the trial moment at $33/20$ and
 forces $a<4$ by the exterior estimate. For $a\le3/16$ the proof uses
 the endpoint factor deficit $1-\kappa$. Above $3/16$ two subdivision
@@ -1128,39 +1136,39 @@ from $M\le1/2$, where the polynomial term is already small.
 
 \paragraph{Median certificates.}
 In a violation with $n\ge300$ the mass satisfies
-\proofsource{CriticalMass}{$Y>7$} (Appendix~\ref{app:mass}).
-The \proofsource{EndpointArchiveExterior300}{exterior estimate} gives
-$a<6$, where the \proofsource{EndpointLowSignedCertificates}{dispersion
-bound} gives $\omega>as/4$ (Appendix~\ref{app:dispersion}).
+$Y>7$ (Appendix~\ref{app:mass}).
+The exterior estimate gives
+$a<6$, where the dispersion
+bound gives $\omega>as/4$ (Appendix~\ref{app:dispersion}).
 The outer estimates sharpen this to
-\proofsource{EndpointOuterAnnulus300}{$a<9/4$} and, for $n\ge401$, to
-\proofsource{EndpointOuterTwoFifths401}{$a<2/5$}. At the other end,
-\proofsource{EndpointFifthThrough1001}{$a>1/5$} for $300\le n\le1001$.
+$a<9/4$ and, for $n\ge401$, to
+$a<2/5$. At the other end,
+$a>1/5$ for $300\le n\le1001$.
 
 Three exclusions are given only in summary. For the inner radii in
 Appendix~\ref{app:cuts}, the stopped integral gives
-\proofsource{EndpointBridgeRadius105}{$a>21/200$} in every degree
+$a>21/200$ in every degree
 from $300$. The four radius bands in the small-drift test together
-give \proofsource{EndpointModerateFrom300}{$\rho>1/6$}. For
+give $\rho>1/6$. For
 Lemma~\ref{lem:inner-bands}, the inner interval $21/200\le a\le19/50$
 is checked in five bands of $m=n-1$,
 with lower endpoints
-\proofsource{EndpointInnerRatio1000}{$1000$},
-\proofsource{EndpointInnerRatio1500}{$1500$},
-\proofsource{EndpointInnerRatio2000}{$2000$},
-\proofsource{EndpointInnerRatio3500}{$3500$} and
-\proofsource{EndpointInnerRatio4000}{$4000$}.
-The linked proofs give the stopping times and inequalities for each box.
-The \proofsource{EndpointDegree300}{degree-300 proof} joins the
+$1000$,
+$1500$,
+$2000$,
+$3500$ and
+$4000$.
+The five source files give the stopping times and inequalities for each box.
+The degree-300 proof joins the
 regions of Table~\ref{tab:cases}. For $n\ge6001$ the
-\proofsource{EndpointPositiveReduction}{large-degree case split}
-uses separate \proofsource{EndpointBridgeMiddle6000}{intermediate-drift}
-and \proofsource{EndpointBridgeHigh6000}{high-drift} estimates. Their
-uniform cases are the \proofsource{EndpointCompactRatioMid150}{Gaussian tail}
-and \proofsource{EndpointCompactRatioHigh150}{stopped integral} bounds.
+large-degree case split
+uses separate intermediate-drift
+and high-drift estimates. Their
+uniform cases are the Gaussian tail
+and stopped integral bounds.
 
 To reproduce the quadrature example in Section~\ref{sec:close},
-the \proofsource{EndpointOuterChordGrid}{panel formula} uses the
+the panel formula uses the
 distance coordinate $x=at\sqrt W$. Take panels of width $1/4$ up
 to $x=16$, then one final panel up to $46$, which exceeds $a\sqrt W$.
 With the exact endpoints and $X_0$ from Section~\ref{sec:close},
@@ -1178,18 +1186,24 @@ round upwards to a multiple of $10^{-8}$, then square ten times,
 rounding upwards after each square. Multiply the upper bound for $G/W$
 by $(x_+^2-x_-^2)/2$ and round upwards to a multiple of $10^{-6}$. Groups of panels are stored with
 rational upper bounds on their sums. The
-\proofsource{EndpointOuterChordRows7}{five partial sums} and the
-\proofsource{EndpointOuterChordCover}{cover of all 36 boxes} give the
+five partial sums and the
+cover of all 36 boxes give the
 two bounds quoted in the text.
 
-The project uses Lean~4.34.0-rc2. Its Lake manifest pins mathlib and
-Zhang's quadratic formalization~\cite{ZhangLean}. The three theorems
-and \eqref{eq:curvature} (\code{CenterTransferCurvature.lean}) use only
-\code{propext}, \code{Classical.choice} and \code{Quot.sound}. The archive's
-\code{verification} directory contains the axiom reports for
-Theorems~\ref{th:all} and~\ref{th:end} (\code{ManuscriptAudit.log}),
-Theorem~\ref{th:three} (\href{https://github.com/TaifengYi/borcea-variance/blob/0f4a8b6525e5071e78ca4e81b66328371fe57094/verification/ThreeSitesAudit.log}{\code{ThreeSitesAudit.log}}) and
-\eqref{eq:curvature} (\code{CenterTransferCurvature.log}).
+The project retains Lean~4.34.0-rc2, the release candidate used to check these
+proofs, so that the verification can be reproduced with the same compiler
+and matching mathlib release. The Lake manifest pins mathlib and Zhang's
+quadratic formalization~\cite{ZhangLean}.
+
+The proofs of the three main theorems and of \eqref{eq:curvature}
+(\code{CenterTransferCurvature.lean}) contain no \code{sorry} and use
+neither \code{native\_decide} nor \code{Lean.ofReduceBool}. Their transitive
+axiom dependencies are exactly \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}. In the \code{verification} directory,
+\code{ManuscriptAudit.log} lists the axioms for Theorems~\ref{th:all}
+and~\ref{th:end}. The other two reports are \code{ThreeSitesAudit.log}
+for Theorem~\ref{th:three} and \code{CenterTransferCurvature.log}
+for the curvature formula.
 
 \section{The first moment for three distinct zeros}\label{app:three}
 
@@ -1236,6 +1250,20 @@ Consequently $d_P(0)\le R_d/n$ for every $d$, and taking the infimum
 over $d$ proves the result.
 \end{proof}
 
+\section*{Statements and Declarations}
+\paragraph{Funding.} The author received no external funding for this work.
+\paragraph{Competing interests.} The author has no relevant financial or
+non-financial competing interests to disclose.
+\paragraph{Data and code availability.} Online Resource~1 contains the
+Lean proof sources, rational certificates, pinned dependency manifest,
+build instructions and axiom-audit transcripts for the three main theorems.
+The study used no empirical data.
+\paragraph{Author contribution and AI use.} Yi Taifeng used GPT-5.6 Sol
+and GPT-6.2 Astra for substantial assistance with proof development, Lean
+formalization and writing. The models had access to Visual Studio Code,
+Wolfram Alpha and Exa. The author verified the manuscript and takes
+responsibility for its contents.
+
 \begin{thebibliography}{99}
 \small\raggedright
 \bibitem{BF}
@@ -1277,13 +1305,12 @@ I.~J.~Schoenberg, A conjectured analogue of Rolle's theorem for polynomials
 with real or complex coefficients, \emph{Amer. Math. Monthly} \textbf{93}
 (1986), 8--13. \href{https://doi.org/10.1080/00029890.1986.11971734}{doi:10.1080/00029890.1986.11971734}.
 \bibitem{formal}
-Yi Taifeng, \emph{Lean sources for Borcea's variance conjecture below the quadratic exponent}, electronic supplement to this article, 2026.
-\url{https://github.com/TaifengYi/borcea-variance}, revision
-\code{0f4a8b6525e5}, archive
-\href{https://github.com/TaifengYi/borcea-variance/blob/0f4a8b6525e5071e78ca4e81b66328371fe57094/paper/borcea-variance-lean.zip}{\code{borcea-variance-lean.zip}}.
-The enclosed \href{https://github.com/TaifengYi/borcea-variance/blob/0f4a8b6525e5071e78ca4e81b66328371fe57094/MANUSCRIPT_DISCREPANCIES.md}{\code{MANUSCRIPT\_DISCREPANCIES.md}} identifies the earlier
-\emph{All degrees at $33/20$} certificate collection and records the corrections
-used in the present proof.
+Yi Taifeng, \emph{Lean sources for Borcea's variance conjecture below the
+quadratic exponent}, Online Resource~1 accompanying this article (2026).
+The archive includes the audited proof sources from revision
+\code{0f4a8b6525e5}. The enclosed \code{MANUSCRIPT\_DISCREPANCIES.md}
+identifies the earlier \emph{All degrees at $33/20$} certificate
+collection and records the corrections used in the present proof.
 \bibitem{TaoHigh}
 T.~Tao, Sendov's conjecture for sufficiently-high-degree polynomials,
 \emph{Acta Math.} \textbf{229} (2022), 347--392.
