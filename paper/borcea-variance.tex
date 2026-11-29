@@ -103,7 +103,7 @@ This loss has no degree-independent bound. Take $P(z)=z^{n-1}(z-1)$, as in the r
 \]
 Even after normalizing $\sigma_p(P)$ to one, the centered quadratic moment can be arbitrarily large. From the quadratic proof we retain the integral of $P'$ from the prescribed zero to the center. At $17/10$ we can still use the centroid because a lower moment survives the change of center with constant one (Section~\ref{sec:centroid}). At the first moment we take the geometric median as center. The balance of directions there bounds $P$ on a disk, just where Cauchy's estimate needs it to control the derivative at the end of the segment (Section~\ref{sec:median}).
 
-For comparison, the quadratic proofs of Bouthat and Fallat and of Zhang use finite degree ranges through $2047$ and $100000$, respectively~\cite{BF,Zhang}. In our first-moment proof, increasing the degree strengthens the decay of the derivative along the segment. Appendix~\ref{app:tail} shows how this decay eventually gives estimates uniform in the degree. The cases left open by these theorems have at least four distinct zeros, $4\le n\le299$ and $1\le p<17/10$.
+For comparison, the quadratic proof of Bouthat and Fallat~\cite{BF} uses finite checks through degree $2047$, and Zhang's proof~\cite{Zhang} uses them through degree $100000$. In our first-moment proof, increasing the degree strengthens the decay of the derivative along the segment. Appendix~\ref{app:tail} shows how this decay eventually gives estimates uniform in the degree. The cases left open by these theorems have at least four distinct zeros, $4\le n\le299$ and $1\le p<17/10$.
 
 The constant one is attained in every degree. For $P(z)=z^n-1$ the only critical point is zero. This is also the regular-polygon example in the extremal question of Phelps and Rodriguez~\cite{PR}. The function $c\mapsto\sum_i|z_i-c|^p$ is convex and invariant under rotation by $2\pi/n$. Averaging the rotated centers shows that zero is a minimizing center, so $d_P(a)=\sigma_p(P)=1$ at every zero.
 
@@ -471,7 +471,7 @@ prescribed zero to $1$. As in Section~\ref{sec:intro}, each
 $(1-z_i)^{-1}$ for $i\ne1$ has real part $1/2$, so the mean of
 $(1-\zeta_j)^{-1}$ has real part one. At least one of these reciprocals
 has modulus at least one, which proves the required unit-circle case
-of Sendov's theorem~\cite{GRR,KPPSS}. A repeated zero is already critical,
+of Sendov's theorem~\cite{KPPSS,GRR}. A repeated zero is already critical,
 including the case $r=0$.
 
 Lemma~\ref{lem:center} gives $a\le n^{7/11}$ and, by the
@@ -1052,6 +1052,9 @@ source of the parameter choices and the comparisons.
 
 \section{Formal verification and certificate sources}\label{sec:verify}
 
+The author used GPT-5.6 Sol and GPT-6.2 Astra to develop the proofs,
+formalize them in Lean and draft the manuscript.
+
 In Lean, \code{P.roots} is a multiset, so its sum counts roots with
 multiplicity. The infimum is over all complex centers and the
 exponent $p^{-1}$ is the reciprocal $1/p$. Exhibiting such a $w$
@@ -1105,7 +1108,8 @@ For a concrete instance, the degree-24
 proof joins six closed intervals for $M$ with endpoints
 $0,1/32,1/16,1/8,1/4,1/2,1$.
 
-\begin{center}
+\begin{table}[!htb]
+\centering
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Degree & $4$--$6$ & $7$--$23$ & $24$--$37$ & $38$--$99$ & $100$--$299$\\
@@ -1113,15 +1117,14 @@ Degree & $4$--$6$ & $7$--$23$ & $24$--$37$ & $38$--$99$ & $100$--$299$\\
 Terminal regions & $113\,253$ & $1\,103\,331$ & $154\,778$ & $109\,003$ & $19\,039$\\
 \bottomrule
 \end{tabular}
-\end{center}
+\caption{Terminal regions in the centroid certificates for degrees 4--299.}
+\label{tab:centroid-counts}
+\end{table}
 Each terminal region is counted once, even when its tree serves a
-whole degree band. The count omits quadrature panels inside leaves.
-The script \code{verification/count\_finite\_regions.py} reproduces
-the table. The degree ranges are assembled in the
-all-degree proof,
-degrees 24--37,
-degrees 38--99, and
-higher finite degrees.
+whole degree band. Table~\ref{tab:centroid-counts} excludes quadrature panels within leaves.
+The script \code{count\_finite\_regions.py} in the \code{verification}
+directory reproduces the table. The proof guide identifies the all-degree assembly and the
+files for degrees 24--37, 38--99 and the remaining finite degrees.
 Some tests were adapted from earlier certificates at $33/20$.
 The supplement records their provenance and the corrections~\cite{formal}.
 
@@ -1169,8 +1172,11 @@ and stopped integral bounds.
 
 To reproduce the quadrature example in Section~\ref{sec:close},
 the panel formula uses the
-distance coordinate $x=at\sqrt W$. Take panels of width $1/4$ up
-to $x=16$, then one final panel up to $46$, which exceeds $a\sqrt W$.
+distance coordinate $x=at\sqrt W$. For the worked box, take 64 panels
+of width $1/4$ up to $x=16$, then one final panel up to $46$, which
+exceeds $a\sqrt W$. Across the 36 boxes the certificate uses 64 such
+equal panels in two boxes, 128 in seventeen and 256 in seventeen,
+each time followed by the final panel from $16$ to $46$.
 With the exact endpoints and $X_0$ from Section~\ref{sec:close},
 put $u_*=\min(a_+,x_+/X_0)$ and $g_*=\rho_-a_-X_0$ on $[x_-,x_+]$.
 The chord bound on this panel is
@@ -1185,10 +1191,10 @@ $y\ge0$, enclose $e^{-y/1024}$ from above by $(1+y/1024)^{-1}$,
 round upwards to a multiple of $10^{-8}$, then square ten times,
 rounding upwards after each square. Multiply the upper bound for $G/W$
 by $(x_+^2-x_-^2)/2$ and round upwards to a multiple of $10^{-6}$. Groups of panels are stored with
-rational upper bounds on their sums. The
-five partial sums and the
-cover of all 36 boxes give the
-two bounds quoted in the text.
+rational upper bounds on their sums. For the worked box the rounded
+panel contributions sum to $724772/10^6$, and the five group bounds
+sum to $724782/10^6$. The largest group-bound total over all 36 boxes
+is $884580/10^6$.
 
 The project retains Lean~4.34.0-rc2, the release candidate used to check these
 proofs, so that the verification can be reproduced with the same compiler
@@ -1265,45 +1271,44 @@ Wolfram Alpha and Exa. The author verified the manuscript and takes
 responsibility for its contents.
 
 \begin{thebibliography}{99}
-\small\raggedright
-\bibitem{BF}
-L.~Bouthat and S.~Fallat, A proof of Borcea's quadratic variance conjecture, 2026. \href{https://arxiv.org/abs/2610.12499}{arXiv:2610.12499}.
-\bibitem{Chalebgwa}
-T.~P.~Chalebgwa, Sendov's conjecture: a note on a paper of D\'egot,
-\emph{Anal. Math.} \textbf{46} (2020), no.~3, 447--463.
-\href{https://doi.org/10.1007/s10476-020-0050-x}{doi:10.1007/s10476-020-0050-x}.
-\bibitem{Degot}
-J.~D\'egot, Sendov conjecture for high degree polynomials,
-\emph{Proc. Amer. Math. Soc.} \textbf{142} (2014), 1337--1349.
-\href{https://doi.org/10.1090/S0002-9939-2014-11888-0}{doi:10.1090/S0002-9939-2014-11888-0}.
-\bibitem{GRR}
-A.~W.~Goodman, Q.~I.~Rahman and J.~S.~Ratti, On the zeros of a polynomial and its derivative, \emph{Proc. Amer. Math. Soc.} \textbf{21} (1969), no.~2, 273--274. \href{https://doi.org/10.2307/2036982}{doi:10.2307/2036982}.
+\small\raggedright\setlength{\itemsep}{2pt}
 \bibitem{KPPSS}
 D.~Khavinson, R.~Pereira, M.~Putinar, E.~B.~Saff and S.~Shimorin,
 Borcea's variance conjectures on the critical points of polynomials,
 in \emph{Notions of Positivity and the Geometry of Polynomials}, Trends in Mathematics, Springer Basel, 2011, 283--309. \href{https://doi.org/10.1007/978-3-0348-0142-3_16}{doi:10.1007/978-3-0348-0142-3\_16}.
-\bibitem{Malamud}
-S.~M.~Malamud, Inverse spectral problem for normal matrices and a
-generalization of the Gauss--Lucas theorem, 2003.
-\href{https://arxiv.org/abs/math/0304158}{arXiv:math/0304158}.
+\bibitem{Zhang}
+T.~Zhang, Borcea's $2$-variance conjecture, 2026. \href{https://arxiv.org/abs/2610.02035}{arXiv:2610.02035}.
+\bibitem{BF}
+L.~Bouthat and S.~Fallat, A proof of Borcea's quadratic variance conjecture, 2026. \href{https://arxiv.org/abs/2610.12499}{arXiv:2610.12499}.
+\bibitem{Degot}
+J.~D\'egot, Sendov conjecture for high degree polynomials,
+\emph{Proc. Amer. Math. Soc.} \textbf{142} (2014), 1337--1349.
+\href{https://doi.org/10.1090/S0002-9939-2014-11888-0}{doi:10.1090/S0002-9939-2014-11888-0}.
+\bibitem{Chalebgwa}
+T.~P.~Chalebgwa, Sendov's conjecture: a note on a paper of D\'egot,
+\emph{Anal. Math.} \textbf{46} (2020), no.~3, 447--463.
+\href{https://doi.org/10.1007/s10476-020-0050-x}{doi:10.1007/s10476-020-0050-x}.
+\bibitem{TaoHigh}
+T.~Tao, Sendov's conjecture for sufficiently-high-degree polynomials,
+\emph{Acta Math.} \textbf{229} (2022), 347--392.
+\href{https://doi.org/10.4310/acta.2022.v229.n2.a3}{doi:10.4310/acta.2022.v229.n2.a3}.
 \bibitem{Mazur}
 L.~Mazur, \emph{A computer-assisted proof of Sendov's conjecture}, August 5, 2026.
 ProofAtlas. \url{https://www.proofatlas.ai/papers/sendov-conjecture/SENDOV_CONJECTURE_PROOF_AUGUST_5_2026.pdf}.
-\bibitem{Pereira}
-R.~Pereira, Differentiators and the geometry of polynomials,
-\emph{J. Math. Anal. Appl.} \textbf{285} (2003), no.~1, 336--348.
-\href{https://doi.org/10.1016/S0022-247X(03)00465-7}{doi:10.1016/S0022-247X(03)00465-7}.
+\bibitem{Schmeisser}
+G.~Schmeisser, On Ilieff's conjecture, \emph{Math. Z.} \textbf{156}
+(1977), 165--173. \href{https://doi.org/10.1007/BF01178761}{doi:10.1007/BF01178761}.
+\bibitem{ZhangHull}
+T.~Zhang, A proof of Schmeisser's conjecture, 2026.
+\href{https://arxiv.org/abs/2611.19084}{arXiv:2611.19084}.
 \bibitem{PR}
 D.~Phelps and R.~S.~Rodriguez, Some properties of extremal polynomials
 for the Ilieff conjecture, \emph{Kodai Math. Sem. Rep.} \textbf{24}
 (1972), 172--175. \href{https://doi.org/10.2996/kmj/1138846519}{doi:10.2996/kmj/1138846519}.
-\bibitem{Schmeisser}
-G.~Schmeisser, On Ilieff's conjecture, \emph{Math. Z.} \textbf{156}
-(1977), 165--173. \href{https://doi.org/10.1007/BF01178761}{doi:10.1007/BF01178761}.
-\bibitem{Schoenberg}
-I.~J.~Schoenberg, A conjectured analogue of Rolle's theorem for polynomials
-with real or complex coefficients, \emph{Amer. Math. Monthly} \textbf{93}
-(1986), 8--13. \href{https://doi.org/10.1080/00029890.1986.11971734}{doi:10.1080/00029890.1986.11971734}.
+\bibitem{Tao}
+T.~Tao, \emph{A digestion of the proof of Sendov's conjecture},
+August 12, 2026. \emph{What's new}.
+\url{https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/}.
 \bibitem{formal}
 Yi Taifeng, \emph{Lean sources for Borcea's variance conjecture below the
 quadratic exponent}, Online Resource~1 accompanying this article (2026).
@@ -1311,19 +1316,20 @@ The archive includes the audited proof sources from revision
 \code{0f4a8b6525e5}. The enclosed \code{MANUSCRIPT\_DISCREPANCIES.md}
 identifies the earlier \emph{All degrees at $33/20$} certificate
 collection and records the corrections used in the present proof.
-\bibitem{TaoHigh}
-T.~Tao, Sendov's conjecture for sufficiently-high-degree polynomials,
-\emph{Acta Math.} \textbf{229} (2022), 347--392.
-\href{https://doi.org/10.4310/acta.2022.v229.n2.a3}{doi:10.4310/acta.2022.v229.n2.a3}.
-\bibitem{Tao}
-T.~Tao, \emph{A digestion of the proof of Sendov's conjecture},
-August 12, 2026. \emph{What's new}.
-\url{https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/}.
-\bibitem{Zhang}
-T.~Zhang, Borcea's $2$-variance conjecture, 2026. \href{https://arxiv.org/abs/2610.02035}{arXiv:2610.02035}.
-\bibitem{ZhangHull}
-T.~Zhang, A proof of Schmeisser's conjecture, 2026.
-\href{https://arxiv.org/abs/2611.19084}{arXiv:2611.19084}.
+\bibitem{Schoenberg}
+I.~J.~Schoenberg, A conjectured analogue of Rolle's theorem for polynomials
+with real or complex coefficients, \emph{Amer. Math. Monthly} \textbf{93}
+(1986), 8--13. \href{https://doi.org/10.1080/00029890.1986.11971734}{doi:10.1080/00029890.1986.11971734}.
+\bibitem{Pereira}
+R.~Pereira, Differentiators and the geometry of polynomials,
+\emph{J. Math. Anal. Appl.} \textbf{285} (2003), no.~1, 336--348.
+\href{https://doi.org/10.1016/S0022-247X(03)00465-7}{doi:10.1016/S0022-247X(03)00465-7}.
+\bibitem{Malamud}
+S.~M.~Malamud, Inverse spectral problem for normal matrices and the
+Gauss--Lucas theorem, \emph{Trans. Amer. Math. Soc.} \textbf{357} (2005),
+no.~10, 4043--4064. \url{https://doi.org/10.1090/S0002-9947-04-03649-9}.
+\bibitem{GRR}
+A.~W.~Goodman, Q.~I.~Rahman and J.~S.~Ratti, On the zeros of a polynomial and its derivative, \emph{Proc. Amer. Math. Soc.} \textbf{21} (1969), no.~2, 273--274. \href{https://doi.org/10.2307/2036982}{doi:10.2307/2036982}.
 \bibitem{ZhangLean}
 T.~Zhang, \emph{Lean 4 formalization of Borcea's 2-variance conjecture}.
 \url{https://github.com/zhangteng2000/Borcea-2-variance-conjecture-Lean-4/tree/31ab9f78ec58c6c7bd1e8c35ec2e4b1292404b40}.
