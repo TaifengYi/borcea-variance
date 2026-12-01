@@ -73,8 +73,8 @@ inequality already gives the first-moment bound.
 For each trial center the power means increase with $p$, and taking the
 infimum preserves the order. It therefore suffices to prove the three
 theorems at $17/10$, $1$ and $1$, respectively. Theorem~\ref{th:all}
-includes the quadratic theorem of Zhang~\cite{Zhang} and Bouthat and
-Fallat~\cite{BF}. For zeros in the unit disk, taking zero as the trial
+includes the quadratic theorem of Zhang (\href{https://arxiv.org/abs/2610.02035}{arXiv:2610.02035}) and Bouthat and
+Fallat (\href{https://arxiv.org/abs/2610.12499}{arXiv:2610.12499}). For zeros in the unit disk, taking zero as the trial
 center gives $\sigma_2(P)\le1$, so the quadratic theorem implies Sendov's
 unit-distance bound.
 
@@ -82,10 +82,10 @@ In the unit-disk problem D\'egot proved the bound for a prescribed zero
 of fixed modulus $0<a<1$ in sufficiently high degree~\cite{Degot}.
 Chalebgwa made the dependence on $a$ explicit~\cite{Chalebgwa}, and
 Tao obtained a single degree threshold valid for every zero~\cite{TaoHigh}.
-Mazur subsequently proved the bound in all degrees~\cite{Mazur}.
+Mazur subsequently proved the bound in all degrees in \href{https://www.proofatlas.ai/papers/sendov-conjecture/SENDOV_CONJECTURE_PROOF_AUGUST_5_2026.pdf}{\emph{A computer-assisted proof of Sendov's conjecture}} (ProofAtlas, 2026).
 Schmeisser asked for a critical point within unit distance of every
 point in the convex hull of the zeros~\cite{Schmeisser}, a strengthening
-proved by Zhang~\cite{ZhangHull}. The question here keeps the prescribed
+proved by Zhang (\href{https://arxiv.org/abs/2611.19084}{arXiv:2611.19084}). The question here keeps the prescribed
 point at a zero and asks how far the radius can be reduced when the
 distribution of the other zeros is taken into account.
 
@@ -103,7 +103,7 @@ This loss has no degree-independent bound. Take $P(z)=z^{n-1}(z-1)$, as in the r
 \]
 Even after normalizing $\sigma_p(P)$ to one, the centered quadratic moment can be arbitrarily large. From the quadratic proof we retain the integral of $P'$ from the prescribed zero to the center. At $17/10$ we can still use the centroid because a lower moment survives the change of center with constant one (Section~\ref{sec:centroid}). At the first moment we take the geometric median as center. The balance of directions there bounds $P$ on a disk, just where Cauchy's estimate needs it to control the derivative at the end of the segment (Section~\ref{sec:median}).
 
-For comparison, the quadratic proof of Bouthat and Fallat~\cite{BF} uses finite checks through degree $2047$, and Zhang's proof~\cite{Zhang} uses them through degree $100000$. In our first-moment proof, increasing the degree strengthens the decay of the derivative along the segment. Appendix~\ref{app:tail} shows how this decay eventually gives estimates uniform in the degree. The cases left open by these theorems have at least four distinct zeros, $4\le n\le299$ and $1\le p<17/10$.
+For comparison, the quadratic proof of Bouthat and Fallat uses finite checks through degree $2047$, and Zhang's proof uses them through degree $100000$. In our first-moment proof, increasing the degree strengthens the decay of the derivative along the segment. Appendix~\ref{app:tail} shows how this decay eventually gives estimates uniform in the degree. The cases left open by these theorems have at least four distinct zeros, $4\le n\le299$ and $1\le p<17/10$.
 
 The constant one is attained in every degree. For $P(z)=z^n-1$ the only critical point is zero. This is also the regular-polygon example in the extremal question of Phelps and Rodriguez~\cite{PR}. The function $c\mapsto\sum_i|z_i-c|^p$ is convex and invariant under rotation by $2\pi/n$. Averaging the rotated centers shows that zero is a minimizing center, so $d_P(a)=\sigma_p(P)=1$ at every zero.
 
@@ -145,7 +145,7 @@ example and the zero-radius case give the converse.
 \end{proof}
 This gives the equality cases in the indicated ranges of Conjecture~2
 of~\cite{KPPSS}. The circle calculation is the boundary case of the
-Phelps--Rodriguez result discussed by Tao~\cite{Tao}. At $p=17/10$ it
+Phelps--Rodriguez result discussed by Tao in \href{https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/}{\emph{A digestion of the proof of Sendov's conjecture}} (2026). At $p=17/10$ it
 remains open whether any other equality cases occur in degrees $4$--$299$
 among polynomials with at least four distinct zeros.
 At $p=1$, the polynomial $z^{n-1}(z-1)$ above also attains equality:
@@ -172,7 +172,7 @@ In particular the other zeros determine the initial slope of the
 normalized derivative below, since $F'(0)=-am\mu$.
 The unit disk about $a$ contains no critical point, so $|q_j|<1$ and
 $|\mu|^2\le s<1$. As in the quadratic proofs of Bouthat and
-Fallat~\cite[\S3]{BF} and Zhang~\cite[\S3]{Zhang}, evaluate the derivative on the segment from $a$ to the origin:
+Fallat and of Zhang (in \S3 of each preprint), evaluate the derivative on the segment from $a$ to the origin:
 \[
  F(t)=\frac{P'(a-at)}{P'(a)}=\prod_{j=1}^m(1-atq_j),
  \qquad F_j(t)=\prod_{k\ne j}(1-atq_k).
@@ -185,7 +185,7 @@ We have $F(0)=1$, while $F(1)$ and the integral of $F$ determine $P'(0)$ and $P(
 The middle equality follows by integrating $P'$ and using $P(a)=0$.
 The same product $F$ appears in Tao's exposition of Mazur's proof of
 Sendov's conjecture. His two origin identities evaluate $P(0)$ and
-$P'(0)$ in terms of $F$ \cite[Lemma~6]{Tao}. In the unit-disk problem
+$P'(0)$ in terms of $F$ (Lemma~6 of that exposition). In the unit-disk problem
 each ordinary zero has modulus at most one. Here the hypothesis
 controls a mean distance, and individual zeros can be much farther
 away. The change of center in Section~\ref{sec:centroid} and the median
@@ -209,7 +209,7 @@ center, $|\mu|$ is the modulus of the mean of the $q_j$, $s$ is
 their mean squared modulus, and $M=|P(0)|$. In the median rows $\rho$ records
 the initial decrease of the product. Sections~\ref{sec:finite}
 and~\ref{sec:close} give a worked exclusion for each center.
-The supplement contains the full interval checks~\cite{formal}.
+Online Resource~1 contains the full interval checks.
 
 \begin{table}[!ht]
 \centering\small
@@ -1126,7 +1126,7 @@ The script \code{count\_finite\_regions.py} in the \code{verification}
 directory reproduces the table. The proof guide identifies the all-degree assembly and the
 files for degrees 24--37, 38--99 and the remaining finite degrees.
 Some tests were adapted from earlier certificates at $33/20$.
-The supplement records their provenance and the corrections~\cite{formal}.
+Online Resource~1 includes the audited sources from revision \code{0f4a8b6525e5}. Its \code{MANUSCRIPT\_DISCREPANCIES.md} file identifies the earlier \emph{All degrees at $33/20$} certificate collection and records the corrections.
 
 The proof in this article uses Theorem~\ref{th:end} to obtain
 Theorem~\ref{th:all} for $n\ge300$. The library also has an independent
@@ -1199,7 +1199,7 @@ is $884580/10^6$.
 The project retains Lean~4.34.0-rc2, the release candidate used to check these
 proofs, so that the verification can be reproduced with the same compiler
 and matching mathlib release. The Lake manifest pins mathlib and Zhang's
-quadratic formalization~\cite{ZhangLean}.
+\href{https://github.com/zhangteng2000/Borcea-2-variance-conjecture-Lean-4/tree/31ab9f78ec58c6c7bd1e8c35ec2e4b1292404b40}{quadratic formalization}.
 
 The proofs of the three main theorems and of \eqref{eq:curvature}
 (\code{CenterTransferCurvature.lean}) contain no \code{sorry} and use
@@ -1275,63 +1275,39 @@ responsibility for its contents.
 \bibitem{KPPSS}
 D.~Khavinson, R.~Pereira, M.~Putinar, E.~B.~Saff and S.~Shimorin,
 Borcea's variance conjectures on the critical points of polynomials,
-in \emph{Notions of Positivity and the Geometry of Polynomials}, Trends in Mathematics, Springer Basel, 2011, 283--309. \href{https://doi.org/10.1007/978-3-0348-0142-3_16}{doi:10.1007/978-3-0348-0142-3\_16}.
-\bibitem{Zhang}
-T.~Zhang, Borcea's $2$-variance conjecture, 2026. \href{https://arxiv.org/abs/2610.02035}{arXiv:2610.02035}.
-\bibitem{BF}
-L.~Bouthat and S.~Fallat, A proof of Borcea's quadratic variance conjecture, 2026. \href{https://arxiv.org/abs/2610.12499}{arXiv:2610.12499}.
+in \emph{Notions of Positivity and the Geometry of Polynomials}, Trends in Mathematics, Springer Basel, 2011, 283--309. \url{https://doi.org/10.1007/978-3-0348-0142-3_16}.
 \bibitem{Degot}
 J.~D\'egot, Sendov conjecture for high degree polynomials,
 \emph{Proc. Amer. Math. Soc.} \textbf{142} (2014), 1337--1349.
-\href{https://doi.org/10.1090/S0002-9939-2014-11888-0}{doi:10.1090/S0002-9939-2014-11888-0}.
+\url{https://doi.org/10.1090/S0002-9939-2014-11888-0}.
 \bibitem{Chalebgwa}
 T.~P.~Chalebgwa, Sendov's conjecture: a note on a paper of D\'egot,
 \emph{Anal. Math.} \textbf{46} (2020), no.~3, 447--463.
-\href{https://doi.org/10.1007/s10476-020-0050-x}{doi:10.1007/s10476-020-0050-x}.
+\url{https://doi.org/10.1007/s10476-020-0050-x}.
 \bibitem{TaoHigh}
 T.~Tao, Sendov's conjecture for sufficiently-high-degree polynomials,
 \emph{Acta Math.} \textbf{229} (2022), 347--392.
-\href{https://doi.org/10.4310/acta.2022.v229.n2.a3}{doi:10.4310/acta.2022.v229.n2.a3}.
-\bibitem{Mazur}
-L.~Mazur, \emph{A computer-assisted proof of Sendov's conjecture}, August 5, 2026.
-ProofAtlas. \url{https://www.proofatlas.ai/papers/sendov-conjecture/SENDOV_CONJECTURE_PROOF_AUGUST_5_2026.pdf}.
+\url{https://doi.org/10.4310/acta.2022.v229.n2.a3}.
 \bibitem{Schmeisser}
 G.~Schmeisser, On Ilieff's conjecture, \emph{Math. Z.} \textbf{156}
-(1977), 165--173. \href{https://doi.org/10.1007/BF01178761}{doi:10.1007/BF01178761}.
-\bibitem{ZhangHull}
-T.~Zhang, A proof of Schmeisser's conjecture, 2026.
-\href{https://arxiv.org/abs/2611.19084}{arXiv:2611.19084}.
+(1977), 165--173. \url{https://doi.org/10.1007/BF01178761}.
 \bibitem{PR}
 D.~Phelps and R.~S.~Rodriguez, Some properties of extremal polynomials
 for the Ilieff conjecture, \emph{Kodai Math. Sem. Rep.} \textbf{24}
-(1972), 172--175. \href{https://doi.org/10.2996/kmj/1138846519}{doi:10.2996/kmj/1138846519}.
-\bibitem{Tao}
-T.~Tao, \emph{A digestion of the proof of Sendov's conjecture},
-August 12, 2026. \emph{What's new}.
-\url{https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/}.
-\bibitem{formal}
-Yi Taifeng, \emph{Lean sources for Borcea's variance conjecture below the
-quadratic exponent}, Online Resource~1 accompanying this article (2026).
-The archive includes the audited proof sources from revision
-\code{0f4a8b6525e5}. The enclosed \code{MANUSCRIPT\_DISCREPANCIES.md}
-identifies the earlier \emph{All degrees at $33/20$} certificate
-collection and records the corrections used in the present proof.
+(1972), 172--175. \url{https://doi.org/10.2996/kmj/1138846519}.
 \bibitem{Schoenberg}
 I.~J.~Schoenberg, A conjectured analogue of Rolle's theorem for polynomials
 with real or complex coefficients, \emph{Amer. Math. Monthly} \textbf{93}
-(1986), 8--13. \href{https://doi.org/10.1080/00029890.1986.11971734}{doi:10.1080/00029890.1986.11971734}.
+(1986), 8--13. \url{https://doi.org/10.1080/00029890.1986.11971734}.
 \bibitem{Pereira}
 R.~Pereira, Differentiators and the geometry of polynomials,
 \emph{J. Math. Anal. Appl.} \textbf{285} (2003), no.~1, 336--348.
-\href{https://doi.org/10.1016/S0022-247X(03)00465-7}{doi:10.1016/S0022-247X(03)00465-7}.
+\url{https://doi.org/10.1016/S0022-247X(03)00465-7}.
 \bibitem{Malamud}
 S.~M.~Malamud, Inverse spectral problem for normal matrices and the
 Gauss--Lucas theorem, \emph{Trans. Amer. Math. Soc.} \textbf{357} (2005),
 no.~10, 4043--4064. \url{https://doi.org/10.1090/S0002-9947-04-03649-9}.
 \bibitem{GRR}
-A.~W.~Goodman, Q.~I.~Rahman and J.~S.~Ratti, On the zeros of a polynomial and its derivative, \emph{Proc. Amer. Math. Soc.} \textbf{21} (1969), no.~2, 273--274. \href{https://doi.org/10.2307/2036982}{doi:10.2307/2036982}.
-\bibitem{ZhangLean}
-T.~Zhang, \emph{Lean 4 formalization of Borcea's 2-variance conjecture}.
-\url{https://github.com/zhangteng2000/Borcea-2-variance-conjecture-Lean-4/tree/31ab9f78ec58c6c7bd1e8c35ec2e4b1292404b40}.
+A.~W.~Goodman, Q.~I.~Rahman and J.~S.~Ratti, On the zeros of a polynomial and its derivative, \emph{Proc. Amer. Math. Soc.} \textbf{21} (1969), no.~2, 273--274. \url{https://doi.org/10.2307/2036982}.
 \end{thebibliography}
 \end{document}
